@@ -1,17 +1,9 @@
-## DownAccess 0.2.10
-
-### New
-
-- **ici.fr (formerly France Bleu)**: paste the address of an episode to download it, or the address of a programme to get the list of all its episodes.
-- **Preview in playlists**: the new "Preview" button in the selection window lets you listen to an item before downloading it.
-- **Failure summary at the end of the queue**: when several downloads fail, DownAccess waits for the queue to finish and shows a single window, with failures grouped by cause. One report is enough to send them all.
+## DownAccess 0.2.11
 
 ### Improvements
 
-- Live stream that has just ended: DownAccess explains that the replay is not ready yet and suggests trying again later with F2.
-- BBC iPlayer: DownAccess clearly states that the site restricts its programmes to the United Kingdom.
-- Errors that need immediate action (sign-in required, disk full, anti-bot check) are still shown right away, without waiting for the queue to finish.
+- **Search (Ctrl+F)**: the window remembers the last site you used. If you searched on Arte or france.tv, it reopens on that site instead of going back to YouTube, and your screen reader announces the selected site as soon as the window opens.
 
 ### Fixes
 
-- The browser chosen in Preferences did not always open: another browser, left running in the background after earlier use, could take its place.
+- **Podcasts**: episodes of some podcasts (Europe 1, in particular) were saved under a name made of letters and numbers. They now carry the episode title, the one shown in search and subscriptions, and this title is also written into the MP3 file.
