@@ -58,7 +58,7 @@ _log = logging.getLogger("downaccess.queue_store")
 _CHAMPS = (
     "url", "format_spec", "format_id", "audio_groups",
     "playlist_title", "playlist_number", "use_cookies",
-    "subtitles_override", "section", "restore_attempts",
+    "subtitles_override", "section", "restore_attempts", "title_hint",
 )
 
 # Garde-fou : une file monstrueuse (une chaine entiere enfilee par erreur) ne

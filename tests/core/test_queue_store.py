@@ -49,6 +49,12 @@ class TestCeQuiSeConserve:
         assert d["playlist_number"] == 3
         assert d["subtitles_override"] is True
 
+    def test_le_titre_du_flux_survit_a_la_fermeture(self):
+        """Sans lui, un episode repris au lancement retomberait sur le nom
+        technique de son fichier MP3."""
+        d = queue_store.to_dict(item(title_hint="Destins extraordinaires"))
+        assert d["title_hint"] == "Destins extraordinaires"
+
     def test_les_evenements_ne_sont_jamais_ecrits(self):
         """Ils ne se serialisent pas et n'auraient aucun sens d'une session a
         l'autre."""

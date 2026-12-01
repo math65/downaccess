@@ -116,6 +116,40 @@ def _display_title(info: dict, url: str = "") -> str:
     return title
 
 
+def uses_title_hint(info: dict) -> bool:
+    """Vrai si le titre de l'extracteur ne vaut pas celui connu a l'ajout.
+
+    Un episode de podcast se telecharge par l'adresse de son fichier MP3
+    (l'« enclosure » du flux RSS). Aucun extracteur dedie ne la reconnait :
+    c'est l'extracteur generique qui la traite, et il prend pour titre le nom
+    du fichier dans l'adresse. Chez Audiomeans (Europe 1 et bien d'autres),
+    c'est un identifiant : « 3bd7c59a-7fc7-469d-bc86-ec7a03849dd5.mp3 »
+    (remarque de Muriel, 2026-12-01). Le flux, lui, donnait le vrai titre.
+    """
+    return (info.get("extractor_key") or info.get("extractor") or "").lower() == "generic"
+
+
+class _TitleHintPP(yt_dlp.postprocessor.PostProcessor):
+    """Remplace le titre de l'extracteur generique par celui connu a l'ajout.
+
+    Execute en « pre_process » : avant le calcul du nom de fichier ET avant
+    l'ecriture des metadonnees, donc le fichier comme son etiquette ID3
+    portent le titre de l'episode. Sans effet sur les autres extracteurs,
+    dont le titre est le bon.
+    """
+
+    def __init__(self, downloader=None, title: str = ""):
+        super().__init__(downloader)
+        self._title = title
+
+    def run(self, info):
+        if self._title and uses_title_hint(info):
+            _log.info("Titre du flux retenu : %r au lieu de %r",
+                      self._title, info.get("title"))
+            info["title"] = self._title
+        return [], info
+
+
 def _normalize_youtube_channel_url(url: str) -> str:
     """Réécrit les URLs de chaîne YouTube vers l'onglet « Vidéos ».
 
@@ -1225,6 +1259,7 @@ class Downloader:
         use_cookies: bool = False,
         subtitles_override: bool | None = None,
         section: tuple[float, float] | None = None,
+        title_hint: str | None = None,
     ) -> str | None:
         """
         Télécharge l'URL dans le dossier configuré.
@@ -1234,6 +1269,8 @@ class Downloader:
         on_verbose_log : appelé avec le log complet en fin de téléchargement
         playlist_title : titre de la playlist parente (pour l'organisation en sous-dossier)
         section        : (debut, fin) en secondes — ne telecharge que cet extrait
+        title_hint     : titre connu a l'ajout (flux RSS, playlist), retenu
+                         quand l'extracteur generique n'a qu'un nom de fichier
         """
         _log.info("Démarrage téléchargement id=%s url=%s format=%s", download_id, url, format_spec)
         dest = self._settings.get("download_folder", ".")
@@ -1465,6 +1502,9 @@ class Downloader:
 
         def _run_download(active_opts: dict) -> None:
             with _open_ydl(active_opts) as ydl:
+                if title_hint:
+                    ydl.add_post_processor(
+                        _TitleHintPP(ydl, title_hint), when="pre_process")
                 if burn_subs:
                     ydl.add_post_processor(
                         _BurnSubtitlesPP(

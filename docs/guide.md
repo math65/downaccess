@@ -199,17 +199,19 @@ Cette fenêtre comporte plusieurs réglages :
 
 1. **Recherche** : saisissez ce que vous cherchez (le titre d'une chanson, le nom d'une vidéo, un artiste...).
 2. **Site** : choisissez où chercher. Quatre sites sont proposés :
-   - **YouTube** (réglage par défaut)
+   - **YouTube** (choisi à la première ouverture)
    - **SoundCloud**
    - **france.tv**
    - **Arte**
+
+   La fenêtre retient le dernier site utilisé : si vous avez cherché sur Arte, elle s'ouvre sur Arte la fois suivante. **Pensez donc à choisir le site avant de valider** : une recherche lancée sur YouTube ne renvoie que des résultats YouTube, même pour un film diffusé sur Arte ou france.tv.
 3. **Catégorie à parcourir** : pour **france.tv** et **Arte** uniquement. Voir la section suivante.
 4. **Type** : pour YouTube uniquement, vous pouvez restreindre la recherche à un type de résultat — **Tous types**, **Vidéos**, **Playlists** ou **Chaînes**. Pour les autres sites, ce réglage n'a pas d'effet.
 5. **Résultats par page** : indiquez combien de résultats afficher à la fois, de 1 à 50. La valeur par défaut est **8**.
 
 Validez avec le bouton **OK**, ou appuyez simplement sur **Entrée** depuis le champ de recherche.
 
-> Note d'accessibilité : à l'ouverture, votre lecteur d'écran annonce le rôle de la fenêtre et vous rappelle les réglages. Le focus démarre directement dans le champ de saisie, vous pouvez taper aussitôt.
+> Note d'accessibilité : à l'ouverture, votre lecteur d'écran annonce le rôle de la fenêtre, vous rappelle les réglages et vous dit sur quel site la recherche va porter. Le focus démarre directement dans le champ de saisie, vous pouvez taper aussitôt.
 
 ### Parcourir un catalogue sans rien chercher (france.tv, Arte)
 

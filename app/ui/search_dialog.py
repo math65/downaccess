@@ -59,13 +59,23 @@ class SearchDialog(wx.Dialog):
     exact d'une émission (demande utilisateur).
     """
 
-    def __init__(self, parent):
+    def __init__(self, parent, site: str = ""):
+        """`site` : cle interne du site a preselectionner (le dernier utilise).
+
+        Toujours repartir sur YouTube faisait croire que france.tv et Arte ne
+        donnaient rien : il fallait penser a changer le site a chaque
+        recherche (remarque de Muriel, 2026-12-01).
+        """
         super().__init__(parent, title=_("Rechercher des médias"), style=wx.DEFAULT_DIALOG_STYLE)
         self._build_ui()
+        cles = [s[1] for s in _SITES]
+        if site in cles:
+            self.choice_site.SetSelection(cles.index(site))
         self._on_site_change(None)
         self.txt_query.SetFocus()
         speech.speak(
             _("Fenêtre de recherche. Saisissez votre requête, choisissez le site, le type et le nombre de résultats.")
+            + " " + _("Site : {site}.").format(site=self.get_site_label())
         )
 
     def _build_ui(self) -> None:

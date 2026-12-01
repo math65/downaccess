@@ -350,3 +350,59 @@ class TestCollectionArteNommee:
         entries = [{"url": "https://www.arte.tv/fr/videos/133232-001-A/speed/"}]
         _enrich_arte_collection_titles(self.COLLECTION, entries)
         assert not entries[0].get("title")
+
+
+class TestTitreDuFluxPourUnFichierNu:
+    """Episode de podcast telecharge par l'adresse de son MP3.
+
+    L'extracteur generique nomme le fichier d'apres l'adresse : chez
+    Audiomeans (Europe 1), un identifiant — « 3bd7c59a-....mp3 ». Le titre de
+    l'episode, connu du flux, doit l'emporter (remarque de Muriel, 2026-12-01).
+    """
+
+    UUID = "3bd7c59a-7fc7-469d-bc86-ec7a03849dd5"
+    TITRE = "Michel Simon : « J'ai fait le premier film parlant en 1926 »"
+
+    def _resoudre(self, extracteur, titre_flux):
+        """Fait passer un resultat d'extraction par yt-dlp, comme au
+        telechargement, et rend le nom de fichier calcule."""
+        import yt_dlp
+        from app.core.downloader import _TitleHintPP
+
+        info = {
+            "id": self.UUID, "title": self.UUID, "ext": "mp3",
+            "url": f"https://audio.audiomeans.fr/file/x/{self.UUID}.mp3",
+            "extractor": extracteur.lower(), "extractor_key": extracteur,
+            "webpage_url": f"https://audio.audiomeans.fr/file/x/{self.UUID}.mp3",
+        }
+        opts = {"quiet": True, "simulate": True, "outtmpl": "%(title)s.%(ext)s"}
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            ydl.add_post_processor(_TitleHintPP(ydl, titre_flux), when="pre_process")
+            resultat = ydl.process_ie_result(info, download=False)
+            return ydl.prepare_filename(resultat), resultat
+
+    def test_le_nom_du_fichier_prend_le_titre_du_flux(self):
+        nom, resultat = self._resoudre("Generic", self.TITRE)
+        assert nom.startswith("Michel Simon")
+        assert self.UUID not in nom
+        # Meme titre pour l'etiquette ID3, ecrite plus tard depuis `title`.
+        assert resultat["title"] == self.TITRE
+
+    def test_un_extracteur_dedie_garde_son_titre(self):
+        """YouTube, Arte, france.tv : leur titre est le bon, on n'y touche pas."""
+        _nom, resultat = self._resoudre("Youtube", self.TITRE)
+        assert resultat["title"] == self.UUID
+
+    def test_sans_titre_connu_rien_ne_change(self):
+        _nom, resultat = self._resoudre("Generic", "")
+        assert resultat["title"] == self.UUID
+
+    @pytest.mark.parametrize("info,attendu", [
+        ({"extractor_key": "Generic"}, True),
+        ({"extractor": "generic"}, True),
+        ({"extractor_key": "Youtube"}, False),
+        ({}, False),
+    ])
+    def test_seul_l_extracteur_generique_est_concerne(self, info, attendu):
+        from app.core.downloader import uses_title_hint
+        assert uses_title_hint(info) is attendu

@@ -45,6 +45,8 @@ DEFAULTS: dict = {
     "organize_by_site": False,
     "organize_by_playlist": False,
     "playlist_numbering": 0,       # 0=original, 1=séquentiel, 2=aucun
+    "search_last_site": "ytsearch",  # site de la derniere recherche (Ctrl+F) :
+                                     # la fenetre le repropose a l'ouverture
     "playlist_full_harvest_auto": False,  # récupérer auto les playlists plafonnées
                                           # via le navigateur (sans redemander)
     "download_announcements": "always",  # always | foreground | never

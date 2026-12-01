@@ -9,6 +9,7 @@ from app.core.downloader import (
     BotCheckError, Downloader, DownloadError, DownloadInfo, DownloadProgress,
     LoginRequiredError,
     accepts_audio_only, destination_unreachable, estimate_total_bytes,
+    uses_title_hint,
 )
 
 _log = logging.getLogger("downaccess.queue")
@@ -33,6 +34,8 @@ class QueueItem:
                                         # = ne télécharger que cet extrait
     restore_attempts: int = 0           # reprises depuis une session precedente
                                         # (garde-fou boucle, voir queue_store)
+    title_hint: str | None = None       # titre connu a l'ajout (flux, playlist)
+                                        # si l'extracteur n'a qu'un nom de fichier
     stop_event:  threading.Event = field(default_factory=threading.Event)
     pause_event: threading.Event = field(default_factory=threading.Event)
 
@@ -229,7 +232,8 @@ class QueueManager:
             skip_info: bool = False,
             subtitles_override: bool | None = None,
             section: tuple[float, float] | None = None,
-            restore_attempts: int = 0) -> str:
+            restore_attempts: int = 0,
+            title_hint: str | None = None) -> str:
         """Ajoute une URL à la file. Retourne le download_id."""
         dl_id = str(uuid.uuid4())
         item = QueueItem(
@@ -248,6 +252,7 @@ class QueueManager:
             subtitles_override=subtitles_override,
             section=section,
             restore_attempts=restore_attempts,
+            title_hint=title_hint or None,
         )
         with self._lock:
             self._queue.append(item)
@@ -602,6 +607,10 @@ class QueueManager:
                     _log.info("Playlist détectée id=%s url=%s", dl_id, item.url)
                     self._post(self._on_playlist or self._on_info, info)
                     return
+                if item.title_hint and uses_title_hint({"extractor_key": info.site}):
+                    # Episode de podcast : la liste affiche le titre du flux,
+                    # pas l'identifiant du fichier MP3 (cf. uses_title_hint).
+                    info.title = item.title_hint
                 self._post(self._on_info, info)
             except DownloadError as exc:
                 if item.stop_event.is_set():
@@ -657,6 +666,7 @@ class QueueManager:
                 use_cookies=item.use_cookies,
                 subtitles_override=item.subtitles_override,
                 section=item.section,
+                title_hint=item.title_hint,
             )
             if warning and self._on_warning:
                 self._post(self._on_warning, dl_id, warning)

@@ -328,7 +328,7 @@ class MainWindow(wx.Frame):
         self._gauge_dl_id: str | None = None
         # Mise à jour yt-dlp en cours au démarrage → bloquer les téléchargements
         self._updater_running: bool = True
-        self._pending_downloads: list[tuple[str, str, str | None, str | None]] = []
+        self._pending_downloads: list[tuple[str, str, str | None, str | None, str | None]] = []
         # Nouveautes d'abonnements relevees au demarrage, en attente que
         # l'utilisateur ouvre la fenetre (Ctrl+B).
         self._pending_new_items: dict = {}
@@ -506,7 +506,8 @@ class MainWindow(wx.Frame):
         if default_fmt == "none":
             default_fmt = "auto"
         for _source, entry, fmt in chosen:
-            self._enqueue_url(entry.url, fmt or default_fmt)
+            self._enqueue_url(entry.url, fmt or default_fmt,
+                              title_hint=entry.title)
 
         # Telecharge ou non, ce qui a ete montre est considere comme vu : les
         # entrees ecartees sont un choix, pas un oubli.
@@ -590,7 +591,8 @@ class MainWindow(wx.Frame):
                 continue
             if sub.auto_download:
                 for entry in entries:
-                    self._enqueue_url(entry.url, sub.format_spec or default_fmt)
+                    self._enqueue_url(entry.url, sub.format_spec or default_fmt,
+                                      title_hint=entry.title)
                     auto_count += 1
                 subs_mod.mark_seen(sub, entries)
             else:
@@ -1034,6 +1036,7 @@ class MainWindow(wx.Frame):
             cookies=data.get("cookies"),
             playlist_title=data.get("playlist_title"),
             playlist_number=data.get("playlist_number"),
+            title_hint=data.get("title_hint"),
         )
         self.set_status(_("Téléchargement relancé en MP3."))
         wx.CallAfter(self.download_list.SetFocus)
@@ -1098,6 +1101,7 @@ class MainWindow(wx.Frame):
             playlist_title=data.get("playlist_title"),
             playlist_number=data.get("playlist_number"),
             use_cookies=True,
+            title_hint=data.get("title_hint"),
         )
         label = data.get("format_spec", "auto").upper()
         if label == "AUTO":
@@ -1116,6 +1120,7 @@ class MainWindow(wx.Frame):
             "site": data.get("site", ""),
             "playlist_title": data.get("playlist_title"),
             "playlist_number": data.get("playlist_number"),
+            "title_hint": data.get("title_hint"),
             "use_cookies": True,
         }
         self.set_count(self.download_list.count())
@@ -1801,7 +1806,8 @@ class MainWindow(wx.Frame):
             else:
                 num = None
             self._enqueue_url(url, fmt_choice, playlist_title=info.title,
-                              playlist_number=num, announce=False)
+                              playlist_number=num, announce=False,
+                              title_hint=entry.get("title"))
             enfiles += 1
 
         self.set_status(
@@ -2115,9 +2121,15 @@ class MainWindow(wx.Frame):
     # ------------------------------------------------------------------
 
     def _on_search(self, _event) -> None:
-        with SearchDialog(self) as dlg:
+        with SearchDialog(self, site=self.settings.get("search_last_site", "")) as dlg:
             if dlg.ShowModal() != wx.ID_OK:
                 return
+            if dlg.get_site_prefix() != self.settings.get("search_last_site"):
+                self.settings["search_last_site"] = dlg.get_site_prefix()
+                try:
+                    cfg.save(self.settings)
+                except Exception:
+                    _log.exception("Site de recherche non memorise")
             ctx = {
                 "query":       dlg.get_query(),
                 "category":    dlg.get_category(),
@@ -2443,7 +2455,8 @@ class MainWindow(wx.Frame):
                      skip_info: bool = False,
                      subtitles_override: bool | None = None,
                      section: tuple[float, float] | None = None,
-                     announce: bool = True) -> None:
+                     announce: bool = True,
+                     title_hint: str | None = None) -> None:
         """Ajoute une URL à la file et sa ligne dans la liste.
 
         `announce=False` pour un ajout en lot : enfiler une playlist de deux
@@ -2459,7 +2472,8 @@ class MainWindow(wx.Frame):
 
         # Si la mise à jour yt-dlp est en cours, mettre en attente
         if self._updater_running:
-            self._pending_downloads.append((url, format_spec, format_id, playlist_title))
+            self._pending_downloads.append(
+                (url, format_spec, format_id, playlist_title, title_hint))
             self.set_status(_("URL en file d'attente — mise à jour yt-dlp en cours…"))
             speech.speak(
                 _("URL ajoutée. Le téléchargement démarrera après la mise à jour de yt-dlp."),
@@ -2474,7 +2488,8 @@ class MainWindow(wx.Frame):
                                 playlist_number=playlist_number,
                                 skip_info=skip_info,
                                 subtitles_override=subtitles_override,
-                                section=section)
+                                section=section,
+                                title_hint=title_hint)
         self.download_list.add_item(dl_id, url, site="—",
                                     fmt=self._format_label(format_spec, track_label))
         # Stocker pour retry et rapport d'erreur
@@ -2483,6 +2498,7 @@ class MainWindow(wx.Frame):
             "audio_groups": audio_groups, "track_label": track_label,
             "referer": referer, "cookies": cookies, "site": "",
             "playlist_title": playlist_title, "playlist_number": playlist_number,
+            "title_hint": title_hint,
         }
         self._dl_data["__last_fmt__"] = format_spec
         self.set_count(self.download_list.count())
@@ -2890,6 +2906,7 @@ class MainWindow(wx.Frame):
             cookies=data.get("cookies"),
             playlist_title=data.get("playlist_title"),
             playlist_number=data.get("playlist_number"),
+            title_hint=data.get("title_hint"),
         )
         return True
 
@@ -3472,6 +3489,7 @@ class MainWindow(wx.Frame):
                 "site": "",
                 "playlist_title": entree.get("playlist_title"),
                 "playlist_number": entree.get("playlist_number"),
+                "title_hint": entree.get("title_hint"),
             }
         if repris:
             self.set_count(self.download_list.count())
@@ -3606,8 +3624,9 @@ class MainWindow(wx.Frame):
             else:
                 msg = _("Démarrage de {count} téléchargement en attente.").format(count=n)
             speech.speak(msg, interrupt=False)
-            for url, fmt, fid, plt in pending:
-                self._enqueue_url(url, fmt, fid, playlist_title=plt)
+            for url, fmt, fid, plt, hint in pending:
+                self._enqueue_url(url, fmt, fid, playlist_title=plt,
+                                  title_hint=hint)
 
     def set_status(self, message: str) -> None:
         """Met à jour le premier panneau de la barre de statut (lu par NVDA)."""

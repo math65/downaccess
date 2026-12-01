@@ -199,17 +199,19 @@ This window has several settings:
 
 1. **Search**: type what you are looking for (a song title, the name of a video, an artist...).
 2. **Site**: choose where to search. Four sites are available:
-   - **YouTube** (default setting)
+   - **YouTube** (selected the first time)
    - **SoundCloud**
    - **france.tv**
    - **Arte**
+
+   The window remembers the last site you used: if you searched on Arte, it opens on Arte next time. **So remember to choose the site before confirming**: a search run on YouTube only returns YouTube results, even for a film broadcast on Arte or france.tv.
 3. **Category to browse**: for **france.tv** and **Arte** only. See the next section.
 4. **Type**: for YouTube only, you can narrow the search to a result type — **All types**, **Videos**, **Playlists** or **Channels**. For the other sites, this setting has no effect.
 5. **Results per page**: specify how many results to display at a time, from 1 to 50. The default value is **8**.
 
 Confirm with the **OK** button, or simply press **Enter** from the search field.
 
-> Accessibility note: when the window opens, your screen reader announces its role and reminds you of the settings. The focus starts directly in the input field, so you can type right away.
+> Accessibility note: when the window opens, your screen reader announces its role, reminds you of the settings and tells you which site the search will run on. The focus starts directly in the input field, so you can type right away.
 
 ### Browsing a catalogue without searching (france.tv, Arte)
 
