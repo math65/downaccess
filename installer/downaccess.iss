@@ -1,6 +1,6 @@
 [Setup]
 AppName=DownAccess
-AppVersion=0.2.11
+AppVersion=0.2.12
 AppPublisher=math65
 AppPublisherURL=https://github.com/math65/downaccess
 AppSupportURL=https://github.com/math65/downaccess/issues
