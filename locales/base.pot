@@ -412,7 +412,7 @@ msgstr ""
 msgid "Annuler tous les téléchargements et vider la liste"
 msgstr ""
 
-#: app/core/downloader.py:1715 app/core/downloader.py:1718
+#: app/core/downloader.py:1717 app/core/downloader.py:1720
 msgid "Annulé par l'utilisateur"
 msgstr ""
 
@@ -728,7 +728,7 @@ msgstr ""
 msgid "Ce flux ne contient aucune entrée exploitable."
 msgstr ""
 
-#: app/core/transcript.py:206
+#: app/core/transcript.py:207
 msgid "Ce média ne propose aucun sous-titre."
 msgstr ""
 
@@ -1435,11 +1435,11 @@ msgid "Erreur de vérification"
 msgstr ""
 
 #: app/core/error_reporter.py:178 app/core/error_reporter.py:221
-#: app/core/updater.py:207
+#: app/core/updater.py:214
 msgid "Erreur inconnue."
 msgstr ""
 
-#: app/core/downloader.py:2363
+#: app/core/downloader.py:2365
 msgid "Erreur incrustation : {error}"
 msgstr ""
 
@@ -1887,7 +1887,7 @@ msgid ""
 "Vérifiez votre connexion et réessayez."
 msgstr ""
 
-#: app/core/updater.py:168
+#: app/core/updater.py:172
 msgid "Impossible de vérifier la version (connexion indisponible)."
 msgstr ""
 
@@ -1895,7 +1895,7 @@ msgstr ""
 msgid "Inclus dans le conteneur (piste désactivable)"
 msgstr ""
 
-#: app/core/downloader.py:2351
+#: app/core/downloader.py:2353
 msgid "Incrustation des sous-titres échouée : {error}"
 msgstr ""
 
@@ -2322,7 +2322,7 @@ msgid ""
 "très longs enregistrements, mais le fichier entier n'est alors pas conservé."
 msgstr ""
 
-#: app/core/transcript.py:211
+#: app/core/transcript.py:212
 msgid "Les sous-titres de ce média sont vides."
 msgstr ""
 
@@ -4040,8 +4040,8 @@ msgstr ""
 msgid "Vérifier maintenant"
 msgstr ""
 
-#: app/core/updater.py:239
-msgid "Wheel yt-dlp introuvable sur PyPI."
+#: app/core/updater.py:252
+msgid "Wheel {project} introuvable sur PyPI."
 msgstr ""
 
 #: app/ui/main_window.py:1713
@@ -4091,7 +4091,7 @@ msgstr ""
 msgid "ffmpeg trouvé."
 msgstr ""
 
-#: app/core/downloader.py:2214
+#: app/core/downloader.py:2216
 msgid "fin"
 msgstr ""
 

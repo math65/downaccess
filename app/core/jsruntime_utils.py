@@ -4,7 +4,9 @@ Résolution du moteur JavaScript pour yt-dlp.
 Depuis 2026, yt-dlp EXIGE un moteur JS externe pour résoudre le challenge de
 signature/`n` de YouTube (sinon « Only images available » / « Requested format
 is not available »). On embarque QuickJS-ng (`qjs.exe`, ~2 Mo) — le solveur
-`yt-dlp-ejs` est déjà fourni par yt-dlp, il ne manque que l'exécutable.
+Le solveur lui-même (paquet `yt-dlp-ejs`) doit être à la version exacte
+qu'exige yt-dlp : l'updater l'installe à côté de la copie AppData de yt-dlp
+(voir `updater.ensure_ejs`), et `remote_components` sert de filet.
 
 Priorité :
   1. Bundle PyInstaller : _internal/qjs.exe (à côté de l'exe)
@@ -39,3 +41,16 @@ def get_js_runtimes_opt() -> dict:
     if path:
         return {"quickjs": {"path": path}}
     return {"node": {}, "deno": {}, "quickjs": {}}
+
+
+def get_remote_components_opt() -> list[str]:
+    """Valeur pour l'option yt-dlp `remote_components`.
+
+    Filet de sécurité : si le paquet `yt-dlp-ejs` disponible n'est pas la
+    version qu'exige yt-dlp (nightly plus récent que le solveur installé),
+    yt-dlp télécharge le solveur correspondant depuis les releases GitHub de
+    yt-dlp/ejs (empreinte vérifiée, puis mis en cache). Il n'est utilisé
+    qu'à défaut du paquet local : sans lui, toutes les vidéos YouTube
+    échouaient en « Requested format is not available » (décembre 2026).
+    """
+    return ["ejs:github"]

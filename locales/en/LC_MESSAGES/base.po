@@ -2242,7 +2242,7 @@ msgstr "Failed"
 msgid "⚠ Mode manuel disponible pour une seule URL à la fois."
 msgstr "⚠ Manual mode is available for only one URL at a time."
 
-#: app/core/downloader.py:1715 app/core/downloader.py:1718
+#: app/core/downloader.py:1717 app/core/downloader.py:1720
 msgid "Annulé par l'utilisateur"
 msgstr "Cancelled by user"
 
@@ -2256,11 +2256,11 @@ msgid "Erreur HTTP {code}."
 msgstr "HTTP error {code}."
 
 #: app/core/error_reporter.py:178 app/core/error_reporter.py:221
-#: app/core/updater.py:207
+#: app/core/updater.py:214
 msgid "Erreur inconnue."
 msgstr "Unknown error."
 
-#: app/core/downloader.py:2363
+#: app/core/downloader.py:2365
 msgid "Erreur incrustation : {error}"
 msgstr "Burn-in error: {error}"
 
@@ -2288,11 +2288,11 @@ msgstr ""
 "Unable to retrieve the checksum (SHA-256) of the new version.\n"
 "Update cancelled for safety — try again later."
 
-#: app/core/updater.py:168
+#: app/core/updater.py:172
 msgid "Impossible de vérifier la version (connexion indisponible)."
 msgstr "Unable to check the version (connection unavailable)."
 
-#: app/core/downloader.py:2351
+#: app/core/downloader.py:2353
 msgid "Incrustation des sous-titres échouée : {error}"
 msgstr "Subtitle burn-in failed: {error}"
 
@@ -2653,10 +2653,6 @@ msgstr "Checking for updates."
 #: app/ui/main_window.py:1260
 msgid "Vérification de la version…"
 msgstr "Checking for updates…"
-
-#: app/core/updater.py:239
-msgid "Wheel yt-dlp introuvable sur PyPI."
-msgstr "yt-dlp wheel not found on PyPI."
 
 #: app/ui/main_window.py:3381
 msgid "Guide d'utilisation"
@@ -3425,11 +3421,11 @@ msgstr "Download an &extract...\tCtrl+E"
 msgid "Télécharger un extrait"
 msgstr "Download an extract"
 
-#: app/core/downloader.py:2214
+#: app/core/downloader.py:2216
 msgid "fin"
 msgstr "end"
 
-#: app/core/transcript.py:206
+#: app/core/transcript.py:207
 msgid "Ce média ne propose aucun sous-titre."
 msgstr "This media has no subtitles."
 
@@ -3489,7 +3485,7 @@ msgstr ""
 "\n"
 "{error}"
 
-#: app/core/transcript.py:211
+#: app/core/transcript.py:212
 msgid "Les sous-titres de ce média sont vides."
 msgstr "The subtitles for this media are empty."
 
@@ -4882,3 +4878,7 @@ msgstr "Preview is not available for this item."
 #: app/ui/search_dialog.py:78
 msgid "Site : {site}."
 msgstr "Site: {site}."
+
+#: app/core/updater.py:252
+msgid "Wheel {project} introuvable sur PyPI."
+msgstr "{project} wheel not found on PyPI."

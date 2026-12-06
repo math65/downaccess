@@ -18,7 +18,7 @@ import tempfile
 import yt_dlp
 
 from app.core.i18n import _translate as _
-from app.core.jsruntime_utils import get_js_runtimes_opt
+from app.core.jsruntime_utils import get_js_runtimes_opt, get_remote_components_opt
 
 _log = logging.getLogger("downaccess.transcript")
 
@@ -171,6 +171,7 @@ def fetch_transcript(settings: dict, url: str,
             "quiet":            True,
             "no_warnings":      True,
             "js_runtimes":      get_js_runtimes_opt(),
+            "remote_components": get_remote_components_opt(),
             "socket_timeout":   30,
             "retries":          10,
         }
