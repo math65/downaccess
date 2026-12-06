@@ -1,9 +1,5 @@
-## DownAccess 0.2.11
-
-### Improvements
-
-- **Search (Ctrl+F)**: the window remembers the last site you used. If you searched on Arte or france.tv, it reopens on that site instead of going back to YouTube, and your screen reader announces the selected site as soon as the window opens.
+## DownAccess 0.2.12
 
 ### Fixes
 
-- **Podcasts**: episodes of some podcasts (Europe 1, in particular) were saved under a name made of letters and numbers. They now carry the episode title, the one shown in search and subscriptions, and this title is also written into the MP3 file.
+- **YouTube**: since December 6, many YouTube videos failed with the message "Requested format is not available", especially if you are signed in to your YouTube account. An update of the download tool required a newer component than the one shipped with DownAccess. This component is now updated together with the tool, and DownAccess can fetch the right version if the one on your computer does not fit. Videos download normally again.
