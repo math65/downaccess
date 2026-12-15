@@ -37,7 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from app.core.updater import _version_key, is_install_complete  # noqa: E402
+from app.core.updater import _version_key, is_install_complete
 
 STARTED = "yt-dlp effectif"
 START_TIMEOUT = 120    # s : premier lancement d'un exe PyInstaller + antivirus

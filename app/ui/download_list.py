@@ -136,7 +136,7 @@ class DownloadList(wx.ListCtrl):
     # Public API
     # ------------------------------------------------------------------
 
-    def add_item(self, download_id: str, title: str, site: str, fmt: str = "") -> int:
+    def add_item(self, download_id: str, title: str, site: str, fmt: str = "", *, select: bool = True) -> int:
         """Ajoute un item dans la liste. Retourne l'index de la ligne."""
         idx = self.GetItemCount()
         self.InsertItem(idx, title)
@@ -147,8 +147,9 @@ class DownloadList(wx.ListCtrl):
         self.SetItem(idx, COL_SIZE,  "")
         self._items[download_id] = idx
         self._status_codes[download_id] = STATUS_PENDING
-        # Sélectionner le nouvel item → NVDA l'annonce
-        self._select_only(idx)
+        # Un lot ou un ajout automatique ne doit pas déplacer la sélection.
+        if select or idx == 0:
+            self._select_only(idx)
         return idx
 
     def update_info(self, download_id: str, title: str, site: str, fmt: str = "") -> None:

@@ -3,6 +3,7 @@ Détection du navigateur Chromium disponible sur le système.
 Utilisé par l'extraction guidée et le dialogue de connexion.
 """
 import logging
+import ntpath
 import os
 import socket
 import time
@@ -144,7 +145,8 @@ def _user_data_dir_of(cmdline: list[str]) -> str | None:
 
 
 def _same_dir(a: str, b: str) -> bool:
-    return os.path.normcase(os.path.normpath(a)) == os.path.normcase(os.path.normpath(b))
+    paths = ntpath if ntpath.splitdrive(a)[0] else os.path
+    return paths.normcase(paths.normpath(a)) == paths.normcase(paths.normpath(b))
 
 
 def release_dedicated_profile() -> int:

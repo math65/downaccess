@@ -63,7 +63,9 @@ def test_le_rapport_groupe_tient_en_un_seul_envoi():
         extra_sections={"Échecs regroupés": report_details(groupes)},
         subject_label="20 échecs regroupés")
     assert "20 échecs regroupés" in rapport["subject_hint"]
-    assert "https://x/b5" in rapport["sections"]["Échecs regroupés"]
+    details = rapport["sections"]["Échecs regroupés"]
+    assert "https://x/b5" not in details
+    assert details.splitlines().count("  x") == 20
     # Un rapport ordinaire ne change pas.
     simple = error_reporter.build_report(
         url="u", site="X", format_spec="", error_message="e", verbose_log="",

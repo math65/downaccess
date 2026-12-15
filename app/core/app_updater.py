@@ -205,11 +205,32 @@ def download_and_install(new_version: str, on_progress, on_error,
     une fois l'installeur lancé, elle est sans effet.
     """
     cancel_event = threading.Event()
+    launch_lock = threading.Lock()
+    launching = False
+
+    def cancel() -> bool:
+        with launch_lock:
+            if launching:
+                return False
+            cancel_event.set()
+            return True
 
     def _run():
+        nonlocal launching
         tmp_path  = os.path.join(tempfile.gettempdir(), ASSET_NAME + ".tmp")
         dest_path = os.path.join(tempfile.gettempdir(), ASSET_NAME)
         start_time = time.monotonic()
+
+        def cancelled(path):
+            if not cancel_event.is_set():
+                return False
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+            if on_cancel:
+                on_cancel()
+            return True
 
         # Nettoyer un éventuel résidu de téléchargement précédent
         for path in (tmp_path, dest_path):
@@ -244,6 +265,8 @@ def download_and_install(new_version: str, on_progress, on_error,
                                 last_pct = pct
 
         except Exception as exc:
+            if cancelled(tmp_path):
+                return
             # Supprimer le fichier partiel
             try:
                 os.remove(tmp_path)
@@ -252,16 +275,7 @@ def download_and_install(new_version: str, on_progress, on_error,
             on_error(_("Téléchargement échoué : {error}").format(error=exc))
             return
 
-        # Annulation demandée pendant le téléchargement : les gestionnaires de
-        # contexte ont déjà fermé la connexion et le fichier -> on nettoie le
-        # fichier partiel et on s'arrête sans lancer l'installeur.
-        if cancel_event.is_set():
-            try:
-                os.remove(tmp_path)
-            except OSError:
-                pass
-            if on_cancel:
-                on_cancel()
+        if cancelled(tmp_path):
             return
 
         # Vérifier que le fichier n'est pas vide
@@ -278,6 +292,8 @@ def download_and_install(new_version: str, on_progress, on_error,
 
         # Vérification d'intégrité SHA-256 (toujours requise — refus si absent)
         expected_sha = _fetch_expected_sha256()
+        if cancelled(tmp_path):
+            return
         if not expected_sha:
             try:
                 os.remove(tmp_path)
@@ -291,7 +307,14 @@ def download_and_install(new_version: str, on_progress, on_error,
             )
             return
 
-        actual_sha = _file_sha256(tmp_path)
+        try:
+            actual_sha = _file_sha256(tmp_path)
+        except OSError as exc:
+            if not cancelled(tmp_path):
+                on_error(_("Impossible de finaliser le fichier : {error}").format(error=exc))
+            return
+        if cancelled(tmp_path):
+            return
         if actual_sha != expected_sha:
             try:
                 os.remove(tmp_path)
@@ -310,6 +333,12 @@ def download_and_install(new_version: str, on_progress, on_error,
             os.rename(tmp_path, dest_path)
         except OSError as exc:
             on_error(_("Impossible de finaliser le fichier : {error}").format(error=exc))
+            return
+
+        # Une annulation acceptée avant ce point interdit le lancement.
+        with launch_lock:
+            launching = not cancel_event.is_set()
+        if cancelled(dest_path):
             return
 
         # Lancer l'installeur en mode silencieux :
@@ -334,4 +363,4 @@ def download_and_install(new_version: str, on_progress, on_error,
             on_quit()
 
     threading.Thread(target=_run, daemon=True).start()
-    return cancel_event.set
+    return cancel

@@ -1019,6 +1019,8 @@ Before opening the form, DownAccess checks that no newer version is available. T
 
 At the top, the **Send an error report** form reminds you of the address (URL) and the site concerned, then explains that DownAccess will **restart the download in diagnostic mode** to capture detailed technical information.
 
+The report includes your email, comment, affected domains, errors, format, HTTP codes, queue counts and details about your system and screen reader. DownAccess leaves out the full log and the list of queued addresses. Avoid including private details in your comment.
+
 You will then find:
 
 1. **Your email (required, so we can reply to you)**: essential so that we can get back to you. If you have already entered your address before, it is pre-filled. Focus is placed on this field when the window opens.
@@ -1035,7 +1037,7 @@ After you start sending, the application shows **Diagnostic in progress…**. Du
 This is an important step to understand:
 
 - Many failures are **temporary**, caused by a brief outage or short-term network instability.
-- By restarting, DownAccess resumes where the download had stopped. **If it succeeds this time**, it means the original error was only temporary: the file is then **actually recovered and completed**, and the corresponding line in your list returns to the "completed" state.
+- DownAccess retries with the original download options. **If it succeeds this time**, it means the original error was only temporary: the file is then **actually recovered and completed**, and the corresponding line in your list returns to the "completed" state.
 - Whether the restart succeeds or not, the detailed report is sent to us so that we can analyse what happened.
 
 At the end, the result is shown in the window (for example "Report sent successfully."), and the button changes to **Close**. The result is announced by your screen reader.

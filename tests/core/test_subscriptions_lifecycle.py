@@ -115,14 +115,28 @@ class TestReleve:
         subs.mark_seen(sub, nouveaux)
         assert len(sub.seen_ids) == len(set(sub.seen_ids)) == 3
 
-    def test_plafond_des_identifiants_memorises(self):
-        """Un abonnement suivi pendant des annees ne doit pas faire enfler le
-        fichier de configuration sans fin."""
-        sub = abonnement(seen_ids=[str(i) for i in range(subs.MAX_SEEN_IDS + 200)])
-        subs.mark_seen(sub, [])
-        assert len(sub.seen_ids) == subs.MAX_SEEN_IDS
-        # Ce sont les plus RECENTS qu'on garde.
-        assert sub.seen_ids[-1] == str(subs.MAX_SEEN_IDS + 199)
+    def test_catalogue_long_sans_rotation_des_nouveautes(self, appdata, monkeypatch, flux_fige):
+        flux = [subs.FeedEntry(entry_id=str(i)) for i in range(701)]
+        monkeypatch.setattr(subs, "fetch_entries", lambda *a: ("titre", flux))
+        sub = subs.create("https://www.youtube.com/feeds/videos.xml?channel_id=UC1")
+        assert subs.check(sub) == []
+        flux.insert(0, subs.FeedEntry(entry_id="nouveau"))
+        assert subs.check(sub) == flux[:1]
+        subs.mark_seen(sub, flux[:1])
+        subs.save([sub])
+        assert subs.check(subs.load()[0]) == []
+
+    def test_fusion_du_releve_et_des_modifications(self, appdata):
+        avant = [abonnement(sub_id="a"), abonnement(sub_id="b")]
+        subs.touch(avant[0])
+        subs.save([abonnement(sub_id="a", format_spec="mp3", seen_ids=["1"]),
+                   abonnement(sub_id="c")])
+        flux = [subs.FeedEntry(entry_id=str(i)) for i in (1, 2)]
+        apres, fresh = subs.merge_check(avant, {"a": flux, "b": flux})
+        assert [s.sub_id for s in apres] == ["a", "c"]
+        assert apres[0].format_spec == "mp3"
+        assert apres[0].last_checked == avant[0].last_checked
+        assert fresh == {"a": flux[1:]}
 
     def test_horodatage_de_verification(self, flux_fige):
         sub = abonnement()

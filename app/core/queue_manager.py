@@ -133,6 +133,7 @@ class QueueManager:
         self._queue:   list[QueueItem]        = []
         self._active:  dict[str, QueueItem]   = {}   # download_id → item
         self._lock     = threading.Lock()
+        self._updating = False
 
     def _notify_change(self) -> None:
         """Signale que la file a change. Ne leve jamais, et jamais sous verrou.
@@ -400,9 +401,24 @@ class QueueManager:
         self._try_start_next()
         return not self._held
 
+    def start(self) -> None:
+        """Réévaluer les départs autorisés, y compris si le dossier est revenu."""
+        self._try_start_next()
+
+    def set_updating(self, updating: bool) -> int:
+        """Suspend uniquement les départs. Les demandes restent visibles et sauvegardables."""
+        with self._lock:
+            if self._updating == updating:
+                return 0
+            self._updating = updating
+            count = len(self._queue)
+        if not updating:
+            self._try_start_next()
+        return count
+
     def _try_start_next(self) -> None:
         with self._lock:
-            if self._pause_until > time.monotonic():
+            if self._updating or self._pause_until > time.monotonic():
                 return      # pause anti-robot : le minuteur relancera la file
             attente = bool(self._queue) and len(self._active) < self._slots()
         if attente:
@@ -419,6 +435,8 @@ class QueueManager:
                 return
         delai = self.start_delay
         with self._lock:
+            if self._updating or self._pause_until > time.monotonic():
+                return
             while len(self._active) < self._slots() and self._queue:
                 if delai > 0 and self._last_start is not None:
                     reste = self._last_start + delai - time.monotonic()
@@ -668,6 +686,8 @@ class QueueManager:
                 section=item.section,
                 title_hint=item.title_hint,
             )
+            if item.stop_event.is_set():
+                return
             if warning and self._on_warning:
                 self._post(self._on_warning, dl_id, warning)
             _log.info("Terminé avec succès id=%s url=%s", dl_id, item.url)

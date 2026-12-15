@@ -1019,6 +1019,8 @@ Avant d'ouvrir le formulaire, DownAccess vérifie qu'aucune version plus récent
 
 Le formulaire **Envoyer un rapport d'erreur** rappelle en haut l'adresse (URL) et le site concernés, puis vous explique que DownAccess va **relancer le téléchargement en mode diagnostic** pour capturer des informations techniques détaillées.
 
+Le rapport inclut votre adresse email, votre commentaire, les domaines concernés, les erreurs, le format, les codes HTTP, les compteurs de la file et des informations sur votre système et votre lecteur d’écran. DownAccess ne joint ni le journal complet ni la liste des adresses de la file. Évitez de saisir des informations confidentielles dans le commentaire.
+
 Vous trouverez ensuite :
 
 1. **Votre email (obligatoire, pour qu'on puisse vous répondre)** : indispensable pour que nous puissions revenir vers vous. Si vous avez déjà saisi votre adresse auparavant, elle est pré-remplie. Le focus est placé sur ce champ à l'ouverture.
@@ -1035,7 +1037,7 @@ Après avoir lancé l'envoi, l'application affiche **Diagnostic en cours…**. P
 C'est une étape importante à comprendre :
 
 - Beaucoup d'échecs sont **passagers**, dus à une coupure ou une instabilité temporaire du réseau.
-- En relançant, DownAccess reprend là où le téléchargement s'était arrêté. **S'il réussit cette fois-ci**, c'est que l'erreur initiale n'était que transitoire : le fichier est alors **bel et bien récupéré et terminé**, et la ligne correspondante dans votre liste repasse à l'état « terminé ».
+- DownAccess réessaie avec les options du téléchargement initial. **S'il réussit cette fois-ci**, c'est que l'erreur initiale n'était que transitoire : le fichier est alors **bel et bien récupéré et terminé**, et la ligne correspondante dans votre liste repasse à l'état « terminé ».
 - Que la relance réussisse ou non, le rapport détaillé nous est envoyé afin que nous puissions analyser ce qui s'est produit.
 
 À la fin, le résultat s'affiche dans la fenêtre (par exemple « Rapport envoyé avec succès. »), et le bouton se transforme en **Fermer**. Le résultat est annoncé par votre lecteur d'écran.

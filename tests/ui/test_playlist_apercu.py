@@ -25,7 +25,7 @@ def test_bouton_apercu_etiquete_et_dans_l_ordre_de_tabulation(frame):
     dlg = PlaylistDialog(frame, "Programme", ENTREES)
     assert dlg.btn_preview.GetLabel() and dlg.btn_preview.GetName()
     # Juste apres les boutons de selection, avant les reglages.
-    ordre = [c for c in dlg.btn_preview.GetParent().GetChildren()]
+    ordre = list(dlg.btn_preview.GetParent().GetChildren())
     assert ordre.index(dlg.btn_preview) == ordre.index(dlg.btn_invert) + 1
     assert dlg.FindFocus() is dlg.lst, "le focus reste sur la liste"
     dlg.Destroy()

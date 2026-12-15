@@ -1,5 +1,6 @@
 import io
 import logging
+import ntpath
 import os
 import re
 import shutil
@@ -245,6 +246,7 @@ class DownloadInfo:
     raw_formats: list = field(default_factory=list)
     is_playlist: bool = False
     playlist_entries: list = field(default_factory=list)
+    playlist_options: dict = field(default_factory=dict)
     playlist_count: int = 0   # total réel annoncé par YouTube (peut dépasser
                               # len(playlist_entries) si yt-dlp est plafonné)
 
@@ -637,12 +639,15 @@ def free_space_bytes(path: str) -> int:
     """Octets libres sur le volume de `path`. Remonte vers le premier parent
     existant (le dossier de destination n'est cree qu'au telechargement) et
     retourne -1 si le volume reste introuvable (lecteur reseau deconnecte)."""
-    current = os.path.abspath(path or ".")
+    # Un chemin Windows ne doit pas remonter au volume du répertoire
+    # courant lorsque son lecteur est absent.
+    paths = ntpath if ntpath.splitdrive(path or "")[0] else os.path
+    current = paths.abspath(path or ".")
     while True:
         try:
             return shutil.disk_usage(current).free
         except OSError:
-            parent = os.path.dirname(current)
+            parent = paths.dirname(current)
             if not parent or parent == current:
                 return -1
             current = parent
@@ -1462,6 +1467,21 @@ class Downloader:
         if subtitles_override is not None:
             eff_settings["auto_subtitles"] = subtitles_override
         if format_spec == "subtitles_only":
+            # En mode skip_download, yt-dlp déplace les sous-titres sans
+            # appeler les post_hooks habituels. Retenir la destination réelle.
+            def subtitle_moved(event):
+                if event.get("status") != "finished" or event.get("postprocessor") != "MoveFiles":
+                    return
+                info = event["info_dict"]
+                moved = info.get("__files_to_move", {})
+                for sub in (info.get("requested_subtitles") or {}).values():
+                    src = sub.get("filepath")
+                    path = moved.get(src) or src
+                    if path and os.path.isfile(path) and os.path.getsize(path):
+                        hook_state["subtitle_file"] = path
+                        break
+
+            opts["postprocessor_hooks"].append(subtitle_moved)
             eff_settings["auto_subtitles"] = True
             opts["skip_download"] = True
 
@@ -1507,7 +1527,7 @@ class Downloader:
                 if title_hint:
                     ydl.add_post_processor(
                         _TitleHintPP(ydl, title_hint), when="pre_process")
-                if burn_subs:
+                if burn_subs and active_opts.get("writesubtitles"):
                     ydl.add_post_processor(
                         _BurnSubtitlesPP(
                             downloader=ydl,
@@ -1567,16 +1587,21 @@ class Downloader:
                             while _wait > 0 and not stop_event.is_set():
                                 time.sleep(0.2)
                                 _wait -= 0.2
+                            if stop_event.is_set():
+                                raise
                             continue
                         raise
             except yt_dlp.utils.DownloadError as exc:
+                if stop_event.is_set():
+                    raise DownloadError(str(exc)) from exc
                 err_msg = str(exc)
                 if log_buf is not None and on_verbose_log is not None:
                     on_verbose_log(log_buf.getvalue())
                 _log.error("Échec téléchargement id=%s url=%s — %s", download_id, url, err_msg)
                 # Sous-titres inaccessibles → réessayer sans sous-titres,
                 # mais conserver l'erreur comme warning reportable.
-                if "subtitles" in err_msg.lower() and opts.get("writesubtitles"):
+                if (format_spec != "subtitles_only" and "subtitles" in err_msg.lower()
+                        and opts.get("writesubtitles")):
                     opts_retry = {k: v for k, v in opts.items()
                                   if k not in ("writesubtitles", "writeautomaticsub",
                                                "subtitleslangs", "subtitlesformat")}
@@ -1586,8 +1611,7 @@ class Downloader:
                             if pp.get("key") != "FFmpegSubtitlesConvertor"
                         ]
                     try:
-                        with _open_ydl(opts_retry) as ydl:
-                            ydl.download([url])
+                        _run_download(opts_retry)
                         subtitle_warning = err_msg
                     except yt_dlp.utils.DownloadError as exc2:
                         _raise_download_error(str(exc2), exc2, dest, url=url)
@@ -1637,6 +1661,14 @@ class Downloader:
 
         if log_buf is not None and on_verbose_log is not None:
             on_verbose_log(log_buf.getvalue())
+
+        if format_spec == "subtitles_only":
+            path = hook_state.get("subtitle_file")
+            if not path or not os.path.isfile(path):
+                raise DownloadError(_("Aucun fichier de sous-titres disponible dans les langues demandées."))
+            on_progress(DownloadProgress(download_id=download_id, status="located",
+                                         filepath=path, percent=100.0))
+            return None
 
         already_present = _looks_already_present(
             skip_download=bool(opts.get("skip_download")),
@@ -1820,15 +1852,29 @@ class Downloader:
            barre (pondérée par `expected_bytes`). S'efface dès que de vrais hooks
            arrivent (ex. l'audio DASH), pour ne pas se télescoper avec eux.
         2. Annulation : `stop_event` n'interrompt pas ffmpeg (le hook ne tourne
-           pas) ; on tue alors les processus ffmpeg enfants.
+           pas) ; on arrête uniquement les processus ffmpeg de cet élément.
         """
-        def _kill_ffmpeg_children() -> None:
+        def _kill_own_ffmpeg() -> None:
+            # FFmpeg peut être lancé par yt-dlp avec un chemin « file: »
+            # ou par le post-traitement avec un répertoire courant dédié.
+            root = os.path.normcase(os.path.abspath(temp_dir))
+
+            def belongs_to_download(path):
+                path = path.removeprefix("file:")
+                if not os.path.isabs(path):
+                    return False
+                path = os.path.normcase(os.path.abspath(path))
+                return path == root or path.startswith(root + os.sep)
+
             try:
                 import psutil
                 me = psutil.Process()
                 for child in me.children(recursive=True):
                     try:
-                        if "ffmpeg" in (child.name() or "").lower():
+                        if "ffmpeg" not in (child.name() or "").lower():
+                            continue
+                        if (any(belongs_to_download(arg) for arg in child.cmdline()[1:])
+                                or belongs_to_download(child.cwd())):
                             child.kill()
                     except psutil.Error:
                         pass
@@ -1853,12 +1899,9 @@ class Downloader:
             return total
 
         def run() -> None:
-            killed = False
-            while not monitor_stop.is_set():
-                monitor_stop.wait(0.5)
-                if stop_event.is_set() and not killed:
-                    _kill_ffmpeg_children()
-                    killed = True
+            while not monitor_stop.wait(0.5):
+                if stop_event.is_set():
+                    _kill_own_ffmpeg()
                     continue
                 # Repli progression : seulement si aucun hook récent (<2 s), qu'on
                 # connaît la taille cible, et que la fusion ffmpeg n'a pas commence

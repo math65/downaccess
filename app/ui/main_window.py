@@ -6,7 +6,6 @@ import sys
 import time
 import uuid
 import webbrowser
-from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -212,12 +211,11 @@ class _AppDownloadDialog(wx.Frame):
         pct = int(min(max(percent, 0), 100))
         self._gauge.SetValue(pct)
         self._lbl_pct.SetLabel(f"{pct} %")
-        if pct >= 100:
-            self._lbl.SetLabel(_("Installation en cours…"))
+        if pct >= 100 and not self._cancelling:
+            message = _("Vérification du fichier téléchargé…")
+            self._lbl.SetLabel(message)
             self._lbl_eta.SetLabel("")
-            speech.speak(_("Téléchargement terminé. Installation en cours."))
-            # Trop tard pour annuler une fois l'installation lancée.
-            self._btn_cancel.Enable(False)
+            speech.speak(message)
 
     def set_eta(self, eta_seconds: int | None) -> None:
         """Met à jour l'affichage du temps restant estimé."""
@@ -255,7 +253,9 @@ class _AppDownloadDialog(wx.Frame):
         self._cancelling = True
         self._btn_cancel.Enable(False)
         self._lbl.SetLabel(_("Annulation en cours…"))
-        self._cancel_handler()
+        if self._cancel_handler() is False:
+            self._lbl.SetLabel(_("Installation en cours…"))
+            return False
         return True
 
     def _on_cancel_btn(self, _event) -> None:
@@ -287,6 +287,15 @@ class _URLDropTarget(wx.TextDropTarget):
     def OnDropText(self, x, y, text):
         wx.CallAfter(self._on_drop, text)
         return True
+
+
+def _retry_options(data: dict) -> dict:
+    """Options du téléchargement initial, sans état d'exécution ni analyse périmée."""
+    return {k: data[k] for k in (
+        "format_id", "audio_groups", "track_label", "referer", "cookies",
+        "playlist_title", "playlist_number", "title_hint", "use_cookies",
+        "subtitles_override", "section", "skip_info",
+    ) if k in data}
 
 
 class MainWindow(wx.Frame):
@@ -330,10 +339,11 @@ class MainWindow(wx.Frame):
         # Mise à jour yt-dlp en cours au démarrage → bloquer les téléchargements
         self._updater_running: bool = True
         self.mi_update_ydl.Enable(False)
-        self._pending_downloads: list[Callable[[], None]] = []
         # Nouveautes d'abonnements relevees au demarrage, en attente que
         # l'utilisateur ouvre la fenetre (Ctrl+B).
         self._pending_new_items: dict = {}
+        self._editing_subscriptions = False
+        self._deferred_check = None
         # Etat de la derniere recherche (contexte + page affichee) et URL de
         # playlist qui en proviennent : permet de revenir aux resultats depuis
         # la selection des videos d'une playlist.
@@ -367,6 +377,7 @@ class MainWindow(wx.Frame):
             on_bot_resume=self._on_bot_resume,
             on_requeued=self._on_requeued,
         )
+        self._queue.set_updating(True)
         self._bot_pause_explained = False   # fenetre de pause : une par session
         # File retenue (disque de destination introuvable) : on reessaie a
         # intervalle regulier, et la file repart seule au retour du disque.
@@ -470,9 +481,16 @@ class MainWindow(wx.Frame):
     def _on_subscriptions(self, _event) -> None:
         dlg = SubscriptionsDialog(self, on_new_items=self._show_new_items,
                                   pending=self._pending_new_items)
-        dlg.ShowModal()
-        dlg.Destroy()
+        self._editing_subscriptions = True
+        try:
+            dlg.ShowModal()
+        finally:
+            dlg.Destroy()
+            self._editing_subscriptions = False
         wx.CallAfter(self.download_list.SetFocus)
+        if self._deferred_check is not None:
+            result, self._deferred_check = self._deferred_check, None
+            self._merge_startup_check(*result)
 
     def _show_new_items(self, fresh: dict, subs_list: list) -> None:
         """Presente les nouveautes relevees et met en file ce qui est choisi.
@@ -509,7 +527,11 @@ class MainWindow(wx.Frame):
             default_fmt = "auto"
         for _source, entry, fmt in chosen:
             self._enqueue_url(entry.url, fmt or default_fmt,
-                              title_hint=entry.title)
+                              title_hint=entry.title, announce=len(chosen) == 1)
+        if chosen:
+            self._save_queue_now()
+            if len(chosen) > 1:
+                speech.speak(_("{count} vidéos ajoutées à la file.").format(count=len(chosen)))
 
         # Telecharge ou non, ce qui a ete montre est considere comme vu : les
         # entrees ecartees sont un choix, pas un oubli.
@@ -569,13 +591,22 @@ class MainWindow(wx.Frame):
                 fresh, _errors = subs_mod.check_all(subs_list)
             except Exception:
                 _log.exception("Releve des abonnements interrompu")
-            try:
-                subs_mod.save(subs_list)
-            except Exception:
-                _log.exception("Abonnements non enregistres apres le releve")
-            wx.CallAfter(self._on_subscriptions_checked, fresh, subs_list)
+            wx.CallAfter(self._merge_startup_check, fresh, subs_list)
 
         threading.Thread(target=worker, daemon=True).start()
+
+    def _merge_startup_check(self, fresh: dict, checked: list) -> None:
+        from app.core import subscriptions as subs_mod
+
+        if self._editing_subscriptions:
+            self._deferred_check = fresh, checked
+            return
+        current, pending = subs_mod.merge_check(checked, fresh)
+        try:
+            subs_mod.save(current)
+        except OSError:
+            _log.exception("Abonnements non enregistrés après le relevé")
+        self._on_subscriptions_checked(pending, current)
 
     def _on_subscriptions_checked(self, fresh: dict, subs_list: list) -> None:
         from app.core import subscriptions as subs_mod
@@ -594,13 +625,18 @@ class MainWindow(wx.Frame):
             if sub.auto_download:
                 for entry in entries:
                     self._enqueue_url(entry.url, sub.format_spec or default_fmt,
-                                      title_hint=entry.title)
+                                      title_hint=entry.title, announce=False)
                     auto_count += 1
                 subs_mod.mark_seen(sub, entries)
             else:
                 manual[sub_id] = entries
         if auto_count:
-            subs_mod.save(subs_list)
+            # Sauvegarder la file avant d'inscrire les épisodes comme vus.
+            self._save_queue_now()
+            try:
+                subs_mod.save(subs_list)
+            except OSError:
+                _log.exception("Impossible de mémoriser les épisodes téléchargés")
 
         self._pending_new_items = manual
         pending = sum(len(v) for v in manual.values())
@@ -1032,14 +1068,10 @@ class MainWindow(wx.Frame):
         self.download_list.remove_item(download_id)
         self._dl_data.pop(download_id, None)
         self.set_count(self.download_list.count())
-        self._enqueue_url(
-            data["url"], "mp3",
-            referer=data.get("referer"),
-            cookies=data.get("cookies"),
-            playlist_title=data.get("playlist_title"),
-            playlist_number=data.get("playlist_number"),
-            title_hint=data.get("title_hint"),
-        )
+        options = _retry_options(data)
+        # L'ancien identifiant peut désigner une piste vidéo.
+        options.pop("format_id", None)
+        self._enqueue_url(data["url"], "mp3", **options)
         self.set_status(_("Téléchargement relancé en MP3."))
         wx.CallAfter(self.download_list.SetFocus)
 
@@ -1090,43 +1122,10 @@ class MainWindow(wx.Frame):
         if not data:
             self.set_status(_("Impossible de réessayer : données introuvables."))
             return
-        # Supprimer l'item échoué et relancer avec cookies
-        self.download_list.remove_item(download_id)
-        self._dl_data.pop(download_id, None)
-        url = data["url"]
-        dl_id = self._queue.add(
-            url,
-            format_spec=data.get("format_spec", "auto"),
-            format_id=data.get("format_id"),
-            audio_groups=data.get("audio_groups"),
-            referer=data.get("referer"),
-            cookies=data.get("cookies"),
-            playlist_title=data.get("playlist_title"),
-            playlist_number=data.get("playlist_number"),
-            use_cookies=True,
-            title_hint=data.get("title_hint"),
-        )
-        label = data.get("format_spec", "auto").upper()
-        if label == "AUTO":
-            label = _("Auto")
-        if data.get("track_label"):
-            label = f"{label} — {data['track_label']}"
-        self.download_list.add_item(dl_id, url, site="—", fmt=label)
-        self._dl_data[dl_id] = {
-            "url": url,
-            "format_spec": data.get("format_spec", "auto"),
-            "format_id": data.get("format_id"),
-            "audio_groups": data.get("audio_groups"),
-            "track_label": data.get("track_label"),
-            "referer": data.get("referer"),
-            "cookies": data.get("cookies"),
-            "site": data.get("site", ""),
-            "playlist_title": data.get("playlist_title"),
-            "playlist_number": data.get("playlist_number"),
-            "title_hint": data.get("title_hint"),
-            "use_cookies": True,
-        }
-        self.set_count(self.download_list.count())
+        self._forget_items([download_id])
+        options = _retry_options(data)
+        options["use_cookies"] = True
+        self._enqueue_url(data["url"], data.get("format_spec", "auto"), **options)
         self.set_status(_("Reprise du téléchargement après connexion..."))
         speech.speak(_("Reprise du téléchargement."))
 
@@ -1296,7 +1295,7 @@ class MainWindow(wx.Frame):
             wx.CallAfter(self.download_list.SetFocus)
 
     def _diagnostic_rerun(self, url, format_spec, format_id, referer, cookies,
-                          error_message, stop_evt, pause_evt):
+                          error_message, stop_evt, pause_evt, data=None):
         """Rejoue le telechargement en mode verbeux pour le rapport d'erreur.
 
         Retourne `(log, chemin_recupere)` — `chemin_recupere` non nul quand la
@@ -1331,13 +1330,14 @@ class MainWindow(wx.Frame):
         recovered = {"ok": False, "filepath": ""}
 
         def _diag_progress(p):
-            if p.status == "finished" and p.filepath:
+            if p.filepath and (p.status in ("located", "already_downloaded")
+                               or (p.status == "finished" and not recovered["filepath"])):
                 recovered["filepath"] = p.filepath
 
         try:
             downloader = Downloader(self.settings)
             downloader.download(
-                download_id="diagnostic",
+                download_id=str(uuid.uuid4()),
                 url=url,
                 on_progress=_diag_progress,
                 stop_event=stop_evt,
@@ -1348,6 +1348,9 @@ class MainWindow(wx.Frame):
                 cookies=cookies,
                 verbose=True,
                 on_verbose_log=lambda txt: log.append(txt),
+                **{k: v for k, v in _retry_options(data or {}).items() if k in (
+                    "audio_groups", "playlist_title", "playlist_number", "use_cookies",
+                    "subtitles_override", "section", "title_hint")},
             )
             # La relance de diagnostic reprend le .part laisse par l'echec.
             # Si elle aboutit sans lever d'erreur, c'est que l'echec initial
@@ -1358,7 +1361,7 @@ class MainWindow(wx.Frame):
             pass
 
         verbose = log[0] if log else ""
-        if not recovered["ok"]:
+        if not recovered["ok"] or not recovered["filepath"]:
             return verbose, None
 
         # Qualifier honnetement l'erreur d'origine plutot que de supposer
@@ -1418,7 +1421,7 @@ class MainWindow(wx.Frame):
                         journal, recupere = self._diagnostic_rerun(
                             echec.url, d.get("format_spec", "auto"),
                             d.get("format_id"), d.get("referer"),
-                            d.get("cookies"), echec.message, stop_evt, pause_evt)
+                            d.get("cookies"), echec.message, stop_evt, pause_evt, d)
                         if recupere is not None:
                             wx.CallAfter(self._on_diagnostic_recovered,
                                          echec.download_id, recupere)
@@ -1429,7 +1432,7 @@ class MainWindow(wx.Frame):
                     return
                 verbose, recovered = self._diagnostic_rerun(
                     url, format_spec, format_id, referer, cookies,
-                    error_message, stop_evt, pause_evt)
+                    error_message, stop_evt, pause_evt, dl_data)
                 if recovered is not None:
                     wx.CallAfter(self._on_diagnostic_recovered,
                                  download_id, recovered)
@@ -1442,10 +1445,6 @@ class MainWindow(wx.Frame):
                 import locale as _locale
                 import shutil as _shutil
                 import subprocess as _sp
-
-                # Préférences filtrées (sans données sensibles)
-                _SENSITIVE = {"proxy_http", "proxy_socks", "user_agent", "user_email"}
-                prefs = {k: v for k, v in self.settings.items() if k not in _SENSITIVE}
 
                 # État de la file
                 queue_state = self._queue.get_state()
@@ -1525,7 +1524,6 @@ class MainWindow(wx.Frame):
                     verbose_log=verbose_log_holder[0] if verbose_log_holder else "",
                     user_comment=comment,
                     email=email,
-                    preferences=prefs,
                     queue_state=queue_state,
                     system_info=system_info,
                     extra_sections=(
@@ -1570,8 +1568,13 @@ class MainWindow(wx.Frame):
         """Playlist détectée — supprimer l'item placeholder puis, selon le cas,
         récupérer la liste complète via le navigateur (si yt-dlp est plafonné)
         ou afficher directement le dialogue de sélection."""
+        data = self._dl_data.pop(info.download_id, None)
+        if data is None:
+            return  # Annulation pendant l'analyse.
+        info.playlist_options = {k: data[k] for k in (
+            "format_spec", "subtitles_override", "section", "use_cookies"
+        ) if k in data}
         self.download_list.remove_item(info.download_id)
-        self._dl_data.pop(info.download_id, None)
         self.set_count(self.download_list.count())
 
         # Plafonné = YouTube annonce plus de vidéos que yt-dlp n'en a extraites.
@@ -1796,7 +1799,7 @@ class MainWindow(wx.Frame):
         """
         from app.ui.playlist_dialog import NUMBER_ORIGINAL, NUMBER_SEQUENTIAL
 
-        fmt_choice = self._dl_data.get("__last_fmt__", "auto")
+        options = info.playlist_options
         enfiles = 0
         for seq, (orig_idx, entry) in enumerate(entries, start=1):
             url = entry.get("url") or entry.get("webpage_url") or entry.get("id")
@@ -1808,7 +1811,7 @@ class MainWindow(wx.Frame):
                 num = seq
             else:
                 num = None
-            self._enqueue_url(url, fmt_choice, playlist_title=info.title,
+            self._enqueue_url(url, **options, playlist_title=info.title,
                               playlist_number=num, announce=False,
                               title_hint=entry.get("title"))
             enfiles += 1
@@ -2379,6 +2382,9 @@ class MainWindow(wx.Frame):
             fmt     = dlg.get_format_choice()
             subs    = dlg.get_subtitles()
             section = dlg.get_section()
+        if fmt == FORMAT_MANUAL and len(urls) == 1:
+            self._enqueue_with_format_selection(urls[0], subtitles_override=subs, section=section)
+            return
         for url in urls:
             self._enqueue_url(url, fmt, subtitles_override=subs, section=section)
 
@@ -2459,7 +2465,8 @@ class MainWindow(wx.Frame):
                      subtitles_override: bool | None = None,
                      section: tuple[float, float] | None = None,
                      announce: bool = True,
-                     title_hint: str | None = None) -> None:
+                     title_hint: str | None = None,
+                     use_cookies: bool = False) -> bool:
         """Ajoute une URL à la file et sa ligne dans la liste.
 
         `announce=False` pour un ajout en lot : enfiler une playlist de deux
@@ -2471,51 +2478,40 @@ class MainWindow(wx.Frame):
         if not playlist_title and "list=" in url and ("watch?" in url or "/watch/" in url):
             url = self._ask_video_or_playlist(url)
             if url is None:
-                return
+                return False
 
-        # Garder l'ajout complet en mémoire, y compris les options de la
-        # fenêtre. La reprise ne redemande pas le choix vidéo ou playlist.
-        def add_to_queue() -> None:
-            dl_id = self._queue.add(url, format_spec=format_spec, format_id=format_id,
-                                    audio_groups=audio_groups,
-                                    prefetched_info=prefetched_info,
-                                    referer=referer, cookies=cookies,
-                                    playlist_title=playlist_title,
-                                    playlist_number=playlist_number,
-                                    skip_info=skip_info,
-                                    subtitles_override=subtitles_override,
-                                    section=section,
-                                    title_hint=title_hint)
-            self.download_list.add_item(dl_id, url, site="—",
-                                        fmt=self._format_label(format_spec, track_label))
-            # Stocker pour retry et rapport d'erreur
-            self._dl_data[dl_id] = {
-                "url": url, "format_spec": format_spec, "format_id": format_id,
-                "audio_groups": audio_groups, "track_label": track_label,
-                "referer": referer, "cookies": cookies, "site": "",
-                "playlist_title": playlist_title, "playlist_number": playlist_number,
-                "title_hint": title_hint,
-            }
-            self._dl_data["__last_fmt__"] = format_spec
-            self.set_count(self.download_list.count())
-            self.set_status(_("URL ajoutée : {url}").format(url=url))
-
+        # Une seule file même pendant la vérification yt-dlp : seul le
+        # démarrage des workers est suspendu, pas l'affichage ni la sauvegarde.
+        options = {
+            "format_spec": format_spec, "format_id": format_id,
+            "audio_groups": audio_groups, "referer": referer, "cookies": cookies,
+            "playlist_title": playlist_title, "playlist_number": playlist_number,
+            "skip_info": skip_info, "subtitles_override": subtitles_override,
+            "section": section, "title_hint": title_hint, "use_cookies": use_cookies,
+        }
+        dl_id = self._queue.add(url, prefetched_info=prefetched_info, **options)
+        self.download_list.add_item(dl_id, url, site="—",
+                                    fmt=self._format_label(format_spec, track_label),
+                                    select=announce)
+        self._dl_data[dl_id] = dict(options, url=url, track_label=track_label, site="")
+        self.set_count(self.download_list.count())
         if self._updater_running:
-            self._pending_downloads.append(add_to_queue)
             self.set_status(_("URL en file d'attente — mise à jour yt-dlp en cours…"))
             if announce:
                 speech.speak(
                     _("URL ajoutée. Le téléchargement démarrera après la mise à jour de yt-dlp."),
                     interrupt=False,
                 )
-            return
+            return True
 
-        add_to_queue()
+        self.set_status(_("URL ajoutée : {url}").format(url=url))
         if announce:
             speech.speak(_("Ajouté à la file."), interrupt=False)
+        return True
 
     def _enqueue_with_format_selection(self, url: str,
-                                       subtitles_override: bool | None = None) -> None:
+                                       subtitles_override: bool | None = None,
+                                       section: tuple[float, float] | None = None) -> None:
         """Fetch info → FormatDialog → enqueue avec format_id."""
         self.set_status(_("Récupération des formats disponibles…"))
         speech.speak(_("Récupération des formats disponibles."))
@@ -2523,7 +2519,7 @@ class MainWindow(wx.Frame):
         import threading
         from app.core.downloader import Downloader, DownloadError
 
-        result = {"subs": subtitles_override}
+        result = {"subs": subtitles_override, "section": section}
 
         def fetch():
             try:
@@ -2557,7 +2553,7 @@ class MainWindow(wx.Frame):
         formats = info.raw_formats if hasattr(info, "raw_formats") else []
         if not formats:
             # Pas de formats détaillés → enqueue en auto
-            self._enqueue_url(url, "auto", subtitles_override=subs)
+            self._enqueue_url(url, "auto", subtitles_override=subs, section=result.get("section"))
             self.set_status(_("Formats non disponibles, téléchargement en qualité auto."))
             return
 
@@ -2565,7 +2561,7 @@ class MainWindow(wx.Frame):
             if dlg.ShowModal() == wx.ID_OK:
                 fmt_id = dlg.get_format_id()
                 self._enqueue_url(url, "manual", format_id=fmt_id,
-                                  subtitles_override=subs)
+                                  subtitles_override=subs, section=result.get("section"))
             else:
                 self.set_status(_("Sélection de format annulée."))
 
@@ -2727,11 +2723,14 @@ class MainWindow(wx.Frame):
             self.set_status(texte)
             speech.speak(texte)
             return
-        # Sera connecté au QueueManager en Phase 2
-        wx.MessageBox(
-            _("Démarrage de la file disponible en Phase 2."),
-            APP_NAME, wx.OK | wx.ICON_INFORMATION,
-        )
+        if self._updater_running:
+            texte = _("Vérification de la version yt-dlp…")
+        else:
+            self._queue.start()
+            texte = _("En cours : {count}").format(count=self._queue.active_count)
+            texte += ". " + _("En attente : {count}").format(count=self._queue.pending_count)
+        self.set_status(texte)
+        speech.speak(texte)
 
     # Statuts d'un element que la file fait encore avancer : le retirer de la
     # liste doit aussi l'annuler, sinon il continue en arriere-plan, invisible.
@@ -2853,11 +2852,10 @@ class MainWindow(wx.Frame):
             self.set_status(_("La liste est déjà vide."))
             return
         # Vérifier s'il y a des téléchargements en cours
-        active = self.download_list.count_by_status(STATUS_ACTIVE)
-        pending = self.download_list.count_by_status(STATUS_PENDING)
-        if active + pending > 0:
+        unfinished = sum(self.download_list.count_by_status(s) for s in self._UNFINISHED)
+        if unfinished:
             msg = _("Il y a {count} téléchargement(s) en cours ou en attente.\n\nTout annuler et vider la liste ?").format(
-                count=active + pending
+                count=unfinished
             )
         else:
             msg = _("Vider toute la liste ?")
@@ -2880,6 +2878,11 @@ class MainWindow(wx.Frame):
             self.set_status(_("Aucun téléchargement sélectionné."))
             return
         if len(ids) == 1:
+            if self.download_list.get_status(ids[0]) != STATUS_ERROR:
+                texte = _("Aucun téléchargement en erreur dans la sélection.")
+                self.set_status(texte)
+                speech.speak(texte)
+                return
             if self._retry_one(ids[0]):
                 self.set_status(_("Téléchargement relancé."))
             else:
@@ -2890,7 +2893,7 @@ class MainWindow(wx.Frame):
         # de Brad apres son disque debranche : Ctrl+A puis F2.
         echecs = [i for i in ids
                   if self.download_list.get_status(i) == STATUS_ERROR]
-        relances = sum(1 for i in echecs if self._retry_one(i))
+        relances = sum(1 for i in echecs if self._retry_one(i, announce=False))
         if relances:
             texte = _("{count} téléchargements relancés.").format(count=relances)
         else:
@@ -2898,24 +2901,14 @@ class MainWindow(wx.Frame):
         self.set_status(texte)
         speech.speak(texte)
 
-    def _retry_one(self, dl_id: str) -> bool:
+    def _retry_one(self, dl_id: str, announce: bool = True) -> bool:
         """Retire l'element et le remet en file. Faux sans donnees."""
         data = self._dl_data.get(dl_id)
         if not data:
             return False
         self._forget_items([dl_id])
-        self._enqueue_url(
-            data["url"],
-            data.get("format_spec", "auto"),
-            format_id=data.get("format_id"),
-            audio_groups=data.get("audio_groups"),
-            track_label=data.get("track_label"),
-            referer=data.get("referer"),
-            cookies=data.get("cookies"),
-            playlist_title=data.get("playlist_title"),
-            playlist_number=data.get("playlist_number"),
-            title_hint=data.get("title_hint"),
-        )
+        self._enqueue_url(data["url"], data.get("format_spec", "auto"),
+                          announce=announce, **_retry_options(data))
         return True
 
     def _on_move_up(self, _event) -> None:
@@ -3086,20 +3079,23 @@ class MainWindow(wx.Frame):
             speech.speak(_("Aucune URL dans le presse-papiers."))
             return
         default_fmt = self._default_format()
+        n = 0
         for url in urls:
             if _is_bare_domain(url):
-                self.set_status(_("URL ignorée (domaine seul) : {url}").format(url=url))
                 continue
             if is_custom_site_url(url):
-                # Site personnalisé : proposer le choix de piste audio
+                # La mise en file dépend encore du choix de piste.
                 self._enqueue_with_audio_track_selection(url, default_fmt)
-            else:
-                self._enqueue_url(url, default_fmt)
-        n = len(urls)
+            elif self._enqueue_url(url, default_fmt, announce=False):
+                n += 1
         if n > 1:
             msg = _("{count} URLs ajoutées depuis le presse-papiers.").format(count=n)
-        else:
+        elif n:
             msg = _("{count} URL ajoutée depuis le presse-papiers.").format(count=n)
+        elif all(_is_bare_domain(url) for url in urls):
+            msg = _("Aucune URL valide dans le presse-papiers.")
+        else:
+            return
         self.set_status(msg)
         speech.speak(msg)
 
@@ -3142,7 +3138,7 @@ class MainWindow(wx.Frame):
             return
         self._clip_last = text
         urls = _URL_RE.findall(text)
-        new_urls = [u for u in urls if u not in self._clip_seen]
+        new_urls = [u for u in dict.fromkeys(urls) if u not in self._clip_seen]
         default_fmt = self._default_format()
         for url in new_urls:
             self._clip_seen.add(url)
@@ -3150,8 +3146,9 @@ class MainWindow(wx.Frame):
                 continue
             if is_custom_site_url(url):
                 self._enqueue_with_audio_track_selection(url, default_fmt)
-            else:
-                self._enqueue_url(url, default_fmt)
+                continue
+            if not self._enqueue_url(url, default_fmt, announce=False):
+                continue
             msg = _("URL détectée et ajoutée : {url}").format(url=url)
             self.set_status(msg)
             speech.speak(msg)
@@ -3253,7 +3250,8 @@ class MainWindow(wx.Frame):
         self.set_status(_("Téléchargement de la mise à jour… {percent} %").format(percent=int(percent)))
         if hasattr(self, "_app_dl_progress_dlg") and self._app_dl_progress_dlg:
             self._app_dl_progress_dlg.update(percent)
-            self._app_dl_progress_dlg.set_eta(eta_seconds)
+            if percent < 100:
+                self._app_dl_progress_dlg.set_eta(eta_seconds)
 
     def _on_app_dl_error(self, message: str) -> None:
         self.mi_update_app.Enable(True)
@@ -3347,6 +3345,7 @@ class MainWindow(wx.Frame):
         if self._updater_running:
             return
         self._updater_running = True
+        self._queue.set_updating(True)
         self.set_status(_("Vérification de la version yt-dlp…"))
         speech.speak(_("Vérification en cours."))
         self.mi_update_ydl.Enable(False)
@@ -3491,17 +3490,8 @@ class MainWindow(wx.Frame):
             url = entree.get("url", "")
             format_spec = entree.get("format_spec") or "auto"
             self.download_list.add_item(dl_id, url, site="—",
-                                        fmt=self._format_label(format_spec))
-            self._dl_data[dl_id] = {
-                "url": url, "format_spec": format_spec,
-                "format_id": entree.get("format_id"),
-                "audio_groups": entree.get("audio_groups"),
-                "track_label": None, "referer": None, "cookies": None,
-                "site": "",
-                "playlist_title": entree.get("playlist_title"),
-                "playlist_number": entree.get("playlist_number"),
-                "title_hint": entree.get("title_hint"),
-            }
+                                        fmt=self._format_label(format_spec), select=False)
+            self._dl_data[dl_id] = dict(entree, format_spec=format_spec, site="")
         if repris:
             self.set_count(self.download_list.count())
             self.set_status(
@@ -3589,16 +3579,13 @@ class MainWindow(wx.Frame):
         if from_menu:
             self._show_ytdlp_update_result(status, info)
 
-        pending, self._pending_downloads = self._pending_downloads, []
-        if pending:
-            n = len(pending)
+        n = self._queue.set_updating(False)
+        if n:
             if n > 1:
                 msg = _("Démarrage de {count} téléchargements en attente.").format(count=n)
             else:
                 msg = _("Démarrage de {count} téléchargement en attente.").format(count=n)
-            speech.speak(msg, interrupt=False)
-            for add_to_queue in pending:
-                add_to_queue()
+            self._announce_download(msg, interrupt=False)
 
     def _show_ytdlp_update_result(self, status: str, info: str) -> None:
         # Déclenchement manuel depuis le menu

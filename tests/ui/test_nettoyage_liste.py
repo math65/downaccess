@@ -191,8 +191,16 @@ class TestReessayerSelection:
         assert f.relances == ["https://a/a", "https://a/b"]
         assert f.titres() == ["Titre fini", "Titre c"]
 
-    def test_un_seul_element_comme_avant(self, frame):
-        f = FausseFenetre(frame, {"a": STATUS_DONE, "b": STATUS_ERROR})
+    @pytest.mark.parametrize("statut", [STATUS_DONE, STATUS_ACTIVE, STATUS_PENDING])
+    def test_un_seul_element_sans_erreur_est_preserve(self, frame, statut):
+        f = FausseFenetre(frame, {"a": statut, "b": STATUS_ERROR})
+        f.selectionner("a")
+        f._on_retry(None)
+        assert not f.relances
+        assert f.titres() == ["Titre a", "Titre b"]
+
+    def test_un_seul_echec(self, frame):
+        f = FausseFenetre(frame, {"a": STATUS_ERROR, "b": STATUS_DONE})
         f.selectionner("a")
         f._on_retry(None)
         assert f.relances == ["https://a/a"]

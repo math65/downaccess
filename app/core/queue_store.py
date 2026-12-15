@@ -61,11 +61,6 @@ _CHAMPS = (
     "subtitles_override", "section", "restore_attempts", "title_hint",
 )
 
-# Garde-fou : une file monstrueuse (une chaine entiere enfilee par erreur) ne
-# doit pas faire un fichier de plusieurs mega-octets ni ressusciter des
-# milliers de telechargements au demarrage.
-MAX_ITEMS = 500
-
 # Nombre de reprises avant d'abandonner une entree. Trois laisse sa chance a
 # une panne passagere (coupure reseau, machine eteinte) sans transformer un
 # telechargement qui fait planter l'application en boucle sans fin.
@@ -140,7 +135,7 @@ def save(items: list, reset_attempts: bool = False) -> None:
     session. L'application s'est arrêtée normalement, donc aucune entrée n'est
     suspecte — leurs compteurs de reprise repartent de zéro.
     """
-    entrees = [to_dict(i) for i in items if is_restorable(i)][:MAX_ITEMS]
+    entrees = [to_dict(i) for i in items if is_restorable(i)]
     if reset_attempts:
         for entree in entrees:
             entree["restore_attempts"] = 0
@@ -171,7 +166,7 @@ def load() -> list[dict]:
 
     propres = []
     abandonnees = 0
-    for entree in donnees[:MAX_ITEMS]:
+    for entree in donnees:
         if not isinstance(entree, dict) or not entree.get("url"):
             continue
         # On ne garde que les champs connus : un fichier venu d'une version

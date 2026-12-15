@@ -6,18 +6,18 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: app/core/downloader.py:550
+#: app/core/downloader.py:552
 msgid ""
 "\n"
 "\n"
 "Pays autorisés, tels que le site les annonce : {countries}."
 msgstr ""
 
-#: app/ui/main_window.py:2967
+#: app/ui/main_window.py:2968
 msgid "  - {title} (analyse)"
 msgstr ""
 
-#: app/ui/main_window.py:2964
+#: app/ui/main_window.py:2965
 msgid "  - {title} ({percent} %)"
 msgstr ""
 
@@ -25,19 +25,19 @@ msgstr ""
 msgid " et "
 msgstr ""
 
-#: app/core/downloader.py:546
+#: app/core/downloader.py:548
 msgid " et {n} autres"
 msgstr ""
 
-#: app/ui/main_window.py:2007
+#: app/ui/main_window.py:2013
 msgid "&Aide"
 msgstr ""
 
-#: app/ui/main_window.py:1867
+#: app/ui/main_window.py:1873
 msgid "&Ajouter URL...\tCtrl+N"
 msgstr ""
 
-#: app/ui/main_window.py:1962
+#: app/ui/main_window.py:1968
 msgid "&Annonces vocales des téléchargements\tCtrl+Shift+A"
 msgstr ""
 
@@ -45,7 +45,7 @@ msgstr ""
 msgid "&Annuler"
 msgstr ""
 
-#: app/ui/main_window.py:1995
+#: app/ui/main_window.py:2001
 msgid "&Contacter le support / Faire une suggestion"
 msgstr ""
 
@@ -53,35 +53,35 @@ msgstr ""
 msgid "&Copier l'URL"
 msgstr ""
 
-#: app/ui/main_window.py:1909
+#: app/ui/main_window.py:1915
 msgid "&Fichier"
 msgstr ""
 
-#: app/ui/main_window.py:1978
+#: app/ui/main_window.py:1984
 msgid "&Guide d'utilisation\tF1"
 msgstr ""
 
-#: app/ui/main_window.py:1970
+#: app/ui/main_window.py:1976
 msgid "&Historique...\tCtrl+H"
 msgstr ""
 
-#: app/ui/main_window.py:1891
+#: app/ui/main_window.py:1897
 msgid "&Importer une liste d'URLs..."
 msgstr ""
 
-#: app/ui/main_window.py:1896
+#: app/ui/main_window.py:1902
 msgid "&Ouvrir le dossier de destination\tCtrl+O"
 msgstr ""
 
-#: app/ui/main_window.py:1922
+#: app/ui/main_window.py:1928
 msgid "&Pause / Reprendre\tSpace"
 msgstr ""
 
-#: app/ui/main_window.py:1901
+#: app/ui/main_window.py:1907
 msgid "&Préférences...\tCtrl+P"
 msgstr ""
 
-#: app/ui/main_window.py:1906
+#: app/ui/main_window.py:1912
 msgid "&Quitter\tAlt+F4"
 msgstr ""
 
@@ -89,23 +89,23 @@ msgstr ""
 msgid "&Re-télécharger"
 msgstr ""
 
-#: app/ui/main_window.py:1887
+#: app/ui/main_window.py:1893
 msgid "&Rechercher...\tCtrl+F"
 msgstr ""
 
-#: app/ui/main_window.py:1943
+#: app/ui/main_window.py:1949
 msgid "&Réessayer\tF2"
 msgstr ""
 
-#: app/ui/main_window.py:1957
+#: app/ui/main_window.py:1963
 msgid "&Surveiller le presse-papiers\tCtrl+Shift+V"
 msgstr ""
 
-#: app/ui/main_window.py:1938
+#: app/ui/main_window.py:1944
 msgid "&Tout sélectionner\tCtrl+A"
 msgstr ""
 
-#: app/ui/main_window.py:1973
+#: app/ui/main_window.py:1979
 msgid "&Téléchargements"
 msgstr ""
 
@@ -113,7 +113,7 @@ msgstr ""
 msgid "&Vider l'historique"
 msgstr ""
 
-#: app/ui/main_window.py:1930
+#: app/ui/main_window.py:1936
 msgid "&Vider la liste\tShift+Delete"
 msgstr ""
 
@@ -129,7 +129,7 @@ msgstr ""
 msgid "0 sélectionné(s)"
 msgstr ""
 
-#: app/ui/main_window.py:2071
+#: app/ui/main_window.py:2077
 msgid "0 téléchargement(s)"
 msgstr ""
 
@@ -165,15 +165,15 @@ msgstr ""
 msgid "512 Ko/s"
 msgstr ""
 
-#: app/ui/main_window.py:528
+#: app/ui/main_window.py:552
 msgid "A&bonnements ({n} nouveautés)..."
 msgstr ""
 
-#: app/ui/main_window.py:530
+#: app/ui/main_window.py:554
 msgid "A&bonnements..."
 msgstr ""
 
-#: app/ui/main_window.py:1883
+#: app/ui/main_window.py:1889
 msgid "A&bonnements...\tCtrl+B"
 msgstr ""
 
@@ -194,17 +194,17 @@ msgstr ""
 msgid "Abonnements"
 msgstr ""
 
-#: app/ui/main_window.py:1721
+#: app/ui/main_window.py:1727
 msgid ""
 "Acceptez les conditions de YouTube dans le navigateur, puis cliquez sur « "
 "J'ai terminé »."
 msgstr ""
 
-#: app/ui/main_window.py:738
+#: app/ui/main_window.py:776
 msgid "Access Media Converter introuvable"
 msgstr ""
 
-#: app/ui/main_window.py:734
+#: app/ui/main_window.py:772
 msgid ""
 "Access Media Converter n'a pas été trouvé sur cet ordinateur.\n"
 "\n"
@@ -254,15 +254,15 @@ msgstr ""
 msgid "Adresse du site :"
 msgstr ""
 
-#: app/ui/contact_dialog.py:48 app/ui/report_dialog.py:70
+#: app/ui/contact_dialog.py:48 app/ui/report_dialog.py:72
 msgid "Adresse email"
 msgstr ""
 
-#: app/ui/report_dialog.py:156
+#: app/ui/report_dialog.py:158
 msgid "Adresse email requise"
 msgstr ""
 
-#: app/core/subscriptions.py:199 app/core/subscriptions.py:203
+#: app/core/subscriptions.py:198 app/core/subscriptions.py:202
 msgid "Adresse injoignable : {error}"
 msgstr ""
 
@@ -286,11 +286,11 @@ msgstr ""
 msgid "Adresse à suivre :"
 msgstr ""
 
-#: app/ui/main_window.py:1971
+#: app/ui/main_window.py:1977
 msgid "Afficher l'historique des téléchargements"
 msgstr ""
 
-#: app/ui/main_window.py:1983
+#: app/ui/main_window.py:1989
 msgid "Afficher la liste des raccourcis clavier"
 msgstr ""
 
@@ -298,11 +298,11 @@ msgstr ""
 msgid "Ajout direct du média intercepté…"
 msgstr ""
 
-#: app/ui/main_window.py:2013
+#: app/ui/main_window.py:2019
 msgid "Ajouter URL"
 msgstr ""
 
-#: app/ui/main_window.py:2013
+#: app/ui/main_window.py:2019
 msgid "Ajouter URL (Ctrl+N)"
 msgstr ""
 
@@ -314,7 +314,7 @@ msgstr ""
 msgid "Ajouter le média sélectionné à la file de téléchargement"
 msgstr ""
 
-#: app/ui/main_window.py:1868
+#: app/ui/main_window.py:1874
 msgid "Ajouter un ou plusieurs URLs à télécharger"
 msgstr ""
 
@@ -326,7 +326,7 @@ msgstr ""
 msgid "Ajouté à la file de téléchargement."
 msgstr ""
 
-#: app/ui/main_window.py:2507
+#: app/ui/main_window.py:2509
 msgid "Ajouté à la file."
 msgstr ""
 
@@ -362,11 +362,11 @@ msgstr ""
 msgid "Annoncer vocalement les nouveautés"
 msgstr ""
 
-#: app/ui/main_window.py:3124
+#: app/ui/main_window.py:3128
 msgid "Annonces de téléchargement activées."
 msgstr ""
 
-#: app/ui/main_window.py:3126
+#: app/ui/main_window.py:3130
 msgid "Annonces de téléchargement désactivées."
 msgstr ""
 
@@ -374,11 +374,11 @@ msgstr ""
 msgid "Annonces vocales des téléchargements"
 msgstr ""
 
-#: app/ui/main_window.py:1926
+#: app/ui/main_window.py:1932
 msgid "Annu&ler\tDelete"
 msgstr ""
 
-#: app/ui/main_window.py:256 app/ui/playlist_harvest_dialog.py:86
+#: app/ui/main_window.py:255 app/ui/playlist_harvest_dialog.py:86
 msgid "Annulation en cours…"
 msgstr ""
 
@@ -387,32 +387,32 @@ msgstr ""
 #: app/ui/contact_dialog.py:81 app/ui/format_dialog.py:75
 #: app/ui/guided_login_dialog.py:87 app/ui/guided_login_dialog.py:88
 #: app/ui/login_required_dialog.py:59 app/ui/login_required_dialog.py:60
-#: app/ui/main_window.py:1703 app/ui/main_window.py:2017
-#: app/ui/main_window.py:2421 app/ui/playlist_dialog.py:159
-#: app/ui/playlist_harvest_dialog.py:44 app/ui/report_dialog.py:93
-#: app/ui/report_dialog.py:94 app/ui/settings_dialog.py:171
+#: app/ui/main_window.py:1709 app/ui/main_window.py:2023
+#: app/ui/main_window.py:2430 app/ui/playlist_dialog.py:159
+#: app/ui/playlist_harvest_dialog.py:44 app/ui/report_dialog.py:95
+#: app/ui/report_dialog.py:96 app/ui/settings_dialog.py:171
 #: app/ui/subscription_search_dialog.py:73 app/ui/subscriptions_dialog.py:217
 #: app/ui/subscriptions_dialog.py:92
 msgid "Annuler"
 msgstr ""
 
-#: app/ui/main_window.py:2017
+#: app/ui/main_window.py:2023
 msgid "Annuler (Suppr)"
 msgstr ""
 
-#: app/ui/main_window.py:2810
+#: app/ui/main_window.py:2817
 msgid "Annuler ce téléchargement ?"
 msgstr ""
 
-#: app/ui/main_window.py:243
+#: app/ui/main_window.py:242
 msgid "Annuler la mise à jour"
 msgstr ""
 
-#: app/ui/main_window.py:1931
+#: app/ui/main_window.py:1937
 msgid "Annuler tous les téléchargements et vider la liste"
 msgstr ""
 
-#: app/core/downloader.py:1717 app/core/downloader.py:1720
+#: app/core/downloader.py:1749 app/core/downloader.py:1752
 msgid "Annulé par l'utilisateur"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgstr ""
 msgid "Aperçu — {title}"
 msgstr ""
 
-#: app/ui/main_window.py:2980
+#: app/ui/main_window.py:2981
 msgid ""
 "Après la pause anti-robot, un seul téléchargement à la fois, le temps de "
 "vérifier que le site répond de nouveau."
@@ -467,7 +467,7 @@ msgstr ""
 msgid "Aucun cookie à supprimer."
 msgstr ""
 
-#: app/ui/main_window.py:2777
+#: app/ui/main_window.py:2784
 msgid "Aucun des téléchargements sélectionnés n'est en cours."
 msgstr ""
 
@@ -475,7 +475,11 @@ msgstr ""
 msgid "Aucun emplacement enregistré pour cette entrée."
 msgstr ""
 
-#: app/core/subscriptions.py:428
+#: app/core/downloader.py:1668
+msgid "Aucun fichier de sous-titres disponible dans les langues demandées."
+msgstr ""
+
+#: app/core/subscriptions.py:427
 msgid "Aucun flux n'a été trouvé à cette adresse."
 msgstr ""
 
@@ -486,7 +490,7 @@ msgid ""
 "Installez Google Chrome, Microsoft Edge ou Brave."
 msgstr ""
 
-#: app/core/browser.py:121
+#: app/core/browser.py:122
 msgid ""
 "Aucun navigateur compatible trouvé.\n"
 "Installez Google Chrome, Microsoft Edge ou Brave."
@@ -496,7 +500,7 @@ msgstr ""
 msgid "Aucun résultat supplémentaire."
 msgstr ""
 
-#: app/ui/main_window.py:2233 app/ui/main_window.py:2234
+#: app/ui/main_window.py:2239 app/ui/main_window.py:2240
 msgid "Aucun résultat trouvé."
 msgstr ""
 
@@ -509,23 +513,23 @@ msgstr ""
 msgid "Aucun résumé disponible."
 msgstr ""
 
-#: app/ui/main_window.py:2889
+#: app/ui/main_window.py:2882 app/ui/main_window.py:2900
 msgid "Aucun téléchargement en erreur dans la sélection."
 msgstr ""
 
-#: app/ui/main_window.py:2028
+#: app/ui/main_window.py:2034
 msgid ""
 "Aucun téléchargement pour le moment.\r\n"
 "\r\n"
 "Ajoutez une URL via le menu Fichier, collez-la depuis le presse-papiers, glissez-déposez du texte sur cette fenêtre, ou utilisez la recherche pour trouver des médias."
 msgstr ""
 
-#: app/ui/main_window.py:2750 app/ui/main_window.py:2804
-#: app/ui/main_window.py:2872
+#: app/ui/main_window.py:2757 app/ui/main_window.py:2811
+#: app/ui/main_window.py:2878
 msgid "Aucun téléchargement sélectionné."
 msgstr ""
 
-#: app/ui/main_window.py:2835
+#: app/ui/main_window.py:2842
 msgid "Aucun téléchargement terminé dans la liste."
 msgstr ""
 
@@ -533,27 +537,27 @@ msgstr ""
 msgid "Aucune"
 msgstr ""
 
-#: app/ui/main_window.py:3078
+#: app/ui/main_window.py:3079
 msgid "Aucune URL dans le presse-papiers."
 msgstr ""
 
-#: app/ui/main_window.py:3030
+#: app/ui/main_window.py:3031
 msgid "Aucune URL détectée"
 msgstr ""
 
-#: app/ui/main_window.py:3077
+#: app/ui/main_window.py:3078 app/ui/main_window.py:3096
 msgid "Aucune URL valide dans le presse-papiers."
 msgstr ""
 
-#: app/core/subscriptions.py:218
+#: app/core/subscriptions.py:217
 msgid "Aucune adresse indiquée."
 msgstr ""
 
-#: app/ui/main_window.py:2546
+#: app/ui/main_window.py:2550
 msgid "Aucune information disponible."
 msgstr ""
 
-#: app/ui/main_window.py:3206
+#: app/ui/main_window.py:3211
 msgid "Aucune mise à jour disponible"
 msgstr ""
 
@@ -594,7 +598,7 @@ msgstr ""
 msgid "Aucune sélection"
 msgstr ""
 
-#: app/core/subscriptions.py:356
+#: app/core/subscriptions.py:355
 msgid "Aucune vidéo n'a été trouvée dans cette collection Arte."
 msgstr ""
 
@@ -636,8 +640,8 @@ msgstr ""
 msgid "Auteur"
 msgstr ""
 
-#: app/ui/history_dialog.py:185 app/ui/main_window.py:1108
-#: app/ui/main_window.py:3518 app/ui/search_dialog.py:342
+#: app/ui/history_dialog.py:185 app/ui/main_window.py:3519
+#: app/ui/search_dialog.py:342
 msgid "Auto"
 msgstr ""
 
@@ -702,29 +706,29 @@ msgstr ""
 msgid "Catégorie à parcourir :"
 msgstr ""
 
-#: app/core/downloader.py:862
+#: app/core/downloader.py:867
 msgid ""
 "Ce contenu nécessite que vous soyez connecté au site (vidéo réservée aux "
 "adultes, privée ou réservée aux membres)."
 msgstr ""
 
-#: app/core/subscriptions.py:297
+#: app/core/subscriptions.py:296
 msgid "Ce document n'est pas un flux RSS ou Atom."
 msgstr ""
 
-#: app/ui/main_window.py:442
+#: app/ui/main_window.py:455
 msgid "Ce fichier était déjà dans votre dossier de téléchargements."
 msgstr ""
 
-#: app/ui/main_window.py:445
+#: app/ui/main_window.py:458
 msgid "Ce fichier était déjà téléchargé."
 msgstr ""
 
-#: app/core/subscriptions.py:257
+#: app/core/subscriptions.py:256
 msgid "Ce flux contient une déclaration non autorisée."
 msgstr ""
 
-#: app/core/subscriptions.py:301
+#: app/core/subscriptions.py:300
 msgid "Ce flux ne contient aucune entrée exploitable."
 msgstr ""
 
@@ -743,11 +747,11 @@ msgstr ""
 msgid "Ce site ne permet que la recherche par mots-clés."
 msgstr ""
 
-#: app/ui/main_window.py:2757 app/ui/main_window.py:2758
+#: app/ui/main_window.py:2764 app/ui/main_window.py:2765
 msgid "Ce téléchargement n'est pas en cours."
 msgstr ""
 
-#: app/ui/main_window.py:2413
+#: app/ui/main_window.py:2422
 msgid ""
 "Cette URL contient une vidéo et une playlist.\n"
 "\n"
@@ -755,7 +759,7 @@ msgid ""
 "ou uniquement cette vidéo ?"
 msgstr ""
 
-#: app/ui/main_window.py:2345
+#: app/ui/main_window.py:2351
 msgid ""
 "Cette fonction ouvre un navigateur dédié à DownAccess pour vous\n"
 "connecter à un site (par exemple YouTube).\n"
@@ -768,7 +772,7 @@ msgid ""
 "Note : les contenus protégés par DRM (Netflix, Disney+, Prime Video…) ne sont pas pris en charge."
 msgstr ""
 
-#: app/ui/main_window.py:1600
+#: app/ui/main_window.py:1606
 msgid ""
 "Cette playlist contient {total} vidéos, mais YouTube n'en rend que {got} accessibles directement.\n"
 "\n"
@@ -779,14 +783,14 @@ msgstr ""
 msgid "Cette source ne peut pas être suivie."
 msgstr ""
 
-#: app/core/downloader.py:824
+#: app/core/downloader.py:829
 msgid ""
 "Cette vidéo est protégée contre la copie (DRM).\n"
 "\n"
 "DownAccess ne peut pas la télécharger, et aucun réglage n'y changera rien : c'est une protection posée par le site. Les plateformes par abonnement (Netflix, Disney+, Prime Video) et certaines vidéos de france.tv sont dans ce cas."
 msgstr ""
 
-#: app/core/downloader.py:437
+#: app/core/downloader.py:439
 msgid ""
 "Cette vidéo est protégée contre la copie (DRM).\n"
 "\n"
@@ -797,21 +801,21 @@ msgid ""
 "Pour l'image, aucun réglage n'y changera rien : c'est une protection posée par le site. M6, les plateformes par abonnement (Netflix, Disney+, Prime Video) et certaines vidéos de france.tv sont dans ce cas."
 msgstr ""
 
-#: app/core/downloader.py:918
+#: app/core/downloader.py:923
 msgid ""
 "Cette vidéo n'est pas accessible.\n"
 "\n"
 "Elle a sans doute été retirée par son auteur, rendue privée, ou réservée à certains pays. Vérifiez qu'elle s'ouvre normalement dans votre navigateur : si elle ne s'y ouvre pas non plus, DownAccess ne peut rien y faire."
 msgstr ""
 
-#: app/core/downloader.py:532
+#: app/core/downloader.py:534
 msgid ""
 "Cette vidéo n'est pas disponible dans votre pays.\n"
 "\n"
 "Son auteur en a réservé l'accès à une liste de pays qui n'inclut pas le vôtre. C'est une restriction posée sur le site : aucun réglage de DownAccess ne peut l'ouvrir."
 msgstr ""
 
-#: app/core/downloader.py:932
+#: app/core/downloader.py:937
 msgid ""
 "Cette vidéo n'est pas encore en ligne.\n"
 "\n"
@@ -844,11 +848,11 @@ msgstr ""
 msgid "Champ requis"
 msgstr ""
 
-#: app/ui/main_window.py:2147
+#: app/ui/main_window.py:2153
 msgid "Chargement de la catégorie {category}…"
 msgstr ""
 
-#: app/ui/main_window.py:2149
+#: app/ui/main_window.py:2155
 msgid "Chargement de {category} sur {site}…"
 msgstr ""
 
@@ -857,11 +861,11 @@ msgstr ""
 msgid "Chargement…"
 msgstr ""
 
-#: app/ui/main_window.py:1892
+#: app/ui/main_window.py:1898
 msgid "Charger un fichier texte contenant une URL par ligne"
 msgstr ""
 
-#: app/core/subscriptions.py:113 app/ui/search_dialog.py:50
+#: app/core/subscriptions.py:112 app/ui/search_dialog.py:50
 msgid "Chaîne"
 msgstr ""
 
@@ -923,7 +927,7 @@ msgid ""
 " celle à télécharger."
 msgstr ""
 
-#: app/ui/main_window.py:2675
+#: app/ui/main_window.py:2679
 msgid "Choix de piste audio annulé."
 msgstr ""
 
@@ -953,7 +957,7 @@ msgstr ""
 msgid "Codec vidéo"
 msgstr ""
 
-#: app/core/subscriptions.py:115
+#: app/core/subscriptions.py:114
 msgid "Collection Arte"
 msgstr ""
 
@@ -961,15 +965,15 @@ msgstr ""
 msgid "Collections Arte"
 msgstr ""
 
-#: app/ui/main_window.py:1919
+#: app/ui/main_window.py:1925
 msgid "Combien de téléchargements tournent, attendent ou ont échoué"
 msgstr ""
 
-#: app/ui/report_dialog.py:80
+#: app/ui/report_dialog.py:82
 msgid "Commentaire"
 msgstr ""
 
-#: app/ui/report_dialog.py:74
+#: app/ui/report_dialog.py:76
 msgid "Commentaire (optionnel) :"
 msgstr ""
 
@@ -981,12 +985,12 @@ msgstr ""
 msgid "Confirmation"
 msgstr ""
 
-#: app/ui/history_dialog.py:167 app/ui/main_window.py:2856
+#: app/ui/history_dialog.py:167 app/ui/main_window.py:2862
 #: app/ui/subscriptions_dialog.py:514
 msgid "Confirmer"
 msgstr ""
 
-#: app/ui/main_window.py:2815
+#: app/ui/main_window.py:2822
 msgid "Confirmer l'annulation"
 msgstr ""
 
@@ -1010,7 +1014,7 @@ msgstr ""
 msgid "Connexion guidée"
 msgstr ""
 
-#: app/ui/main_window.py:1209
+#: app/ui/main_window.py:1211
 msgid "Connexion insuffisante"
 msgstr ""
 
@@ -1018,11 +1022,11 @@ msgstr ""
 msgid "Connexion nécessaire"
 msgstr ""
 
-#: app/ui/main_window.py:1159
+#: app/ui/main_window.py:1161
 msgid "Connexion nécessaire pour télécharger cette vidéo {site}."
 msgstr ""
 
-#: app/ui/main_window.py:2355
+#: app/ui/main_window.py:2361
 msgid "Connexion à un site — Comment ça marche"
 msgstr ""
 
@@ -1038,7 +1042,7 @@ msgstr ""
 msgid "Connexion à {site}"
 msgstr ""
 
-#: app/ui/main_window.py:1238
+#: app/ui/main_window.py:1240
 msgid "Connexion à {site} mémorisée."
 msgstr ""
 
@@ -1072,7 +1076,7 @@ msgstr ""
 msgid "Copier tout"
 msgstr ""
 
-#: app/ui/main_window.py:1963
+#: app/ui/main_window.py:1969
 msgid ""
 "Couper ou rétablir les annonces « Téléchargement démarré » et « "
 "Téléchargement terminé »"
@@ -1086,7 +1090,7 @@ msgstr ""
 msgid "Culture pop"
 msgstr ""
 
-#: app/ui/main_window.py:806
+#: app/ui/main_window.py:844
 msgid ""
 "D'autres téléchargements échouent pour la même raison. Ils sont marqués en "
 "erreur dans la liste, sans nouvelle fenêtre."
@@ -1104,15 +1108,15 @@ msgstr ""
 msgid "Dernière vérification"
 msgstr ""
 
-#: app/ui/main_window.py:1952
+#: app/ui/main_window.py:1958
 msgid "Descen&dre dans la file\tAlt+Down"
 msgstr ""
 
-#: app/ui/report_dialog.py:116
+#: app/ui/report_dialog.py:118
 msgid "Diagnostic en cours."
 msgstr ""
 
-#: app/ui/report_dialog.py:115 app/ui/report_dialog.py:117
+#: app/ui/report_dialog.py:117 app/ui/report_dialog.py:119
 msgid "Diagnostic en cours…"
 msgstr ""
 
@@ -1128,16 +1132,16 @@ msgstr ""
 msgid "Dossier de destination :"
 msgstr ""
 
-#: app/ui/main_window.py:952
+#: app/ui/main_window.py:990
 msgid "Dossier de téléchargement introuvable : la file est en attente."
 msgstr ""
 
 #: app/ui/history_dialog.py:120 app/ui/history_dialog.py:127
-#: app/ui/main_window.py:957
+#: app/ui/main_window.py:995
 msgid "Dossier introuvable"
 msgstr ""
 
-#: app/ui/main_window.py:3387
+#: app/ui/main_window.py:3397
 msgid ""
 "DownAccess\n"
 "\n"
@@ -1147,11 +1151,11 @@ msgid ""
 "Propulsé par yt-dlp et ffmpeg."
 msgstr ""
 
-#: app/ui/main_window.py:3202
+#: app/ui/main_window.py:3207
 msgid "DownAccess est à jour. Version {version}."
 msgstr ""
 
-#: app/ui/main_window.py:1714
+#: app/ui/main_window.py:1720
 msgid ""
 "DownAccess ouvre YouTube dans son navigateur.\n"
 "\n"
@@ -1176,10 +1180,18 @@ msgid ""
 "Inutile de fermer le navigateur vous-même, DownAccess s'en charge."
 msgstr ""
 
-#: app/ui/main_window.py:1240
+#: app/ui/main_window.py:1242
 msgid ""
 "DownAccess se souviendra de votre connexion à {site} pour les prochaines "
 "vidéos."
+msgstr ""
+
+#: app/ui/report_dialog.py:54
+msgid ""
+"DownAccess va réessayer le téléchargement. Le rapport contient votre email, votre commentaire, les domaines concernés, les erreurs, le format, les codes HTTP, les compteurs de la file et des informations techniques sur le système et le lecteur d’écran. Le journal complet et les adresses des autres téléchargements ne sont pas joints.\n"
+"\n"
+"URL : {url}\n"
+"Site : {site}"
 msgstr ""
 
 #: app/ui/update_dialog.py:61
@@ -1190,7 +1202,7 @@ msgstr ""
 msgid "Durée"
 msgstr ""
 
-#: app/ui/main_window.py:1914
+#: app/ui/main_window.py:1920
 msgid "Dé&marrer\tF5"
 msgstr ""
 
@@ -1214,47 +1226,43 @@ msgstr ""
 msgid "Délai entre deux téléchargements (secondes) :"
 msgstr ""
 
-#: app/ui/main_window.py:2988
+#: app/ui/main_window.py:2989
 msgid "Délai entre deux téléchargements : {count} secondes"
 msgstr ""
 
-#: app/ui/main_window.py:2724
-msgid "Démarrage de la file disponible en Phase 2."
-msgstr ""
-
-#: app/ui/main_window.py:3625
+#: app/ui/main_window.py:3587
 msgid "Démarrage de {count} téléchargement en attente."
 msgstr ""
 
-#: app/ui/main_window.py:3623
+#: app/ui/main_window.py:3585
 msgid "Démarrage de {count} téléchargements en attente."
 msgstr ""
 
-#: app/ui/main_window.py:2015
+#: app/ui/main_window.py:2021
 msgid "Démarrer"
 msgstr ""
 
-#: app/ui/main_window.py:2015
+#: app/ui/main_window.py:2021
 msgid "Démarrer (F5)"
 msgstr ""
 
-#: app/ui/main_window.py:1915
+#: app/ui/main_window.py:1921
 msgid "Démarrer les téléchargements en attente"
 msgstr ""
 
-#: app/ui/main_window.py:1953
+#: app/ui/main_window.py:1959
 msgid "Déplacer l'item sélectionné vers le bas"
 msgstr ""
 
-#: app/ui/main_window.py:1949
+#: app/ui/main_window.py:1955
 msgid "Déplacer l'item sélectionné vers le haut"
 msgstr ""
 
-#: app/ui/main_window.py:2943
+#: app/ui/main_window.py:2944
 msgid "Déplacé vers le bas."
 msgstr ""
 
-#: app/ui/main_window.py:2942
+#: app/ui/main_window.py:2943
 msgid "Déplacé vers le haut."
 msgstr ""
 
@@ -1262,7 +1270,7 @@ msgstr ""
 msgid "Détail"
 msgstr ""
 
-#: app/ui/main_window.py:1958
+#: app/ui/main_window.py:1964
 msgid "Détecter automatiquement les URLs copiées"
 msgstr ""
 
@@ -1290,7 +1298,7 @@ msgstr ""
 msgid "En attente"
 msgstr ""
 
-#: app/ui/main_window.py:2968
+#: app/ui/main_window.py:2731 app/ui/main_window.py:2969
 msgid "En attente : {count}"
 msgstr ""
 
@@ -1302,7 +1310,7 @@ msgstr ""
 msgid "En cours"
 msgstr ""
 
-#: app/ui/main_window.py:2955
+#: app/ui/main_window.py:2730 app/ui/main_window.py:2956
 msgid "En cours : {count}"
 msgstr ""
 
@@ -1372,7 +1380,7 @@ msgstr ""
 msgid "Envoyer le message"
 msgstr ""
 
-#: app/ui/main_window.py:1996
+#: app/ui/main_window.py:2002
 msgid "Envoyer un message, une suggestion ou signaler un problème"
 msgstr ""
 
@@ -1392,8 +1400,8 @@ msgstr ""
 #: app/ui/download_list.py:33 app/ui/guided_login_dialog.py:135
 #: app/ui/guided_login_dialog.py:175 app/ui/history_dialog.py:113
 #: app/ui/history_dialog.py:155 app/ui/login_dialog.py:217
-#: app/ui/login_dialog.py:239 app/ui/main_window.py:2228
-#: app/ui/main_window.py:2540 app/ui/search_dialog.py:468
+#: app/ui/login_dialog.py:239 app/ui/main_window.py:2234
+#: app/ui/main_window.py:2544 app/ui/search_dialog.py:468
 #: app/ui/settings_dialog.py:983
 msgid "Erreur"
 msgstr ""
@@ -1402,8 +1410,8 @@ msgstr ""
 msgid "Erreur : {error}"
 msgstr ""
 
-#: app/core/error_reporter.py:183 app/core/error_reporter.py:185
-#: app/core/error_reporter.py:225 app/core/error_reporter.py:227
+#: app/core/error_reporter.py:193 app/core/error_reporter.py:195
+#: app/core/error_reporter.py:235 app/core/error_reporter.py:237
 msgid "Erreur HTTP {code}."
 msgstr ""
 
@@ -1411,15 +1419,15 @@ msgstr ""
 msgid "Erreur d'aperçu"
 msgstr ""
 
-#: app/ui/main_window.py:3017
+#: app/ui/main_window.py:3018
 msgid "Erreur de lecture"
 msgstr ""
 
-#: app/ui/main_window.py:3258
+#: app/ui/main_window.py:3264
 msgid "Erreur de mise à jour"
 msgstr ""
 
-#: app/ui/main_window.py:2227
+#: app/ui/main_window.py:2233
 msgid ""
 "Erreur de recherche :\n"
 "\n"
@@ -1430,20 +1438,20 @@ msgstr ""
 msgid "Erreur de téléchargement"
 msgstr ""
 
-#: app/ui/main_window.py:3236
+#: app/ui/main_window.py:3241
 msgid "Erreur de vérification"
 msgstr ""
 
-#: app/core/error_reporter.py:178 app/core/error_reporter.py:221
-#: app/core/updater.py:214
+#: app/core/error_reporter.py:188 app/core/error_reporter.py:231
+#: app/core/updater.py:206
 msgid "Erreur inconnue."
 msgstr ""
 
-#: app/core/downloader.py:2365
+#: app/core/downloader.py:2408
 msgid "Erreur incrustation : {error}"
 msgstr ""
 
-#: app/ui/main_window.py:2225
+#: app/ui/main_window.py:2231
 msgid "Erreur lors de la recherche."
 msgstr ""
 
@@ -1453,15 +1461,15 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: app/ui/main_window.py:3255
+#: app/ui/main_window.py:3261
 msgid "Erreur lors du téléchargement de la mise à jour."
 msgstr ""
 
-#: app/ui/main_window.py:834
+#: app/ui/main_window.py:872
 msgid "Erreur lors du téléchargement."
 msgstr ""
 
-#: app/ui/main_window.py:3609
+#: app/ui/main_window.py:3620
 msgid "Erreur yt-dlp"
 msgstr ""
 
@@ -1479,11 +1487,11 @@ msgid ""
 "robot de YouTube sur les longues listes. 0 = aucun délai."
 msgstr ""
 
-#: app/core/downloader.py:702
+#: app/core/downloader.py:707
 msgid "Espace libre sur « {folder} » : {size}."
 msgstr ""
 
-#: app/core/downloader.py:705
+#: app/core/downloader.py:710
 msgid "Espace nécessaire : environ {size}."
 msgstr ""
 
@@ -1495,7 +1503,7 @@ msgstr ""
 msgid "Extension"
 msgstr ""
 
-#: app/ui/main_window.py:1875
+#: app/ui/main_window.py:1881
 msgid "Extraction &guidée...\tCtrl+G"
 msgstr ""
 
@@ -1511,7 +1519,7 @@ msgid ""
 "DRM (Netflix, Disney+, Prime Video) ne sont pas pris en charge."
 msgstr ""
 
-#: app/ui/main_window.py:2321
+#: app/ui/main_window.py:2327
 msgid "Extraction guidée — Comment ça marche"
 msgstr ""
 
@@ -1527,7 +1535,7 @@ msgstr ""
 msgid "Exécutable (*.exe)|*.exe|Tous les fichiers|*"
 msgstr ""
 
-#: app/ui/main_window.py:3152
+#: app/ui/main_window.py:3157
 msgid ""
 "F1               Ouvrir le guide d'utilisation\n"
 "Ctrl+N           Ajouter URL(s)\n"
@@ -1575,8 +1583,8 @@ msgstr ""
 #: app/ui/announcement_dialog.py:42 app/ui/contact_dialog.py:105
 #: app/ui/error_dialog.py:53 app/ui/error_dialog.py:54
 #: app/ui/failure_summary_dialog.py:36 app/ui/failure_summary_dialog.py:37
-#: app/ui/login_dialog.py:157 app/ui/main_window.py:3181
-#: app/ui/player_dialog.py:119 app/ui/report_dialog.py:123
+#: app/ui/login_dialog.py:157 app/ui/main_window.py:3186
+#: app/ui/player_dialog.py:119 app/ui/report_dialog.py:125
 #: app/ui/search_dialog.py:377 app/ui/subscriptions_dialog.py:291
 #: app/ui/transcript_dialog.py:48 app/ui/uge_dialog.py:350
 #: app/ui/warning_dialog.py:41 app/ui/warning_dialog.py:42
@@ -1603,11 +1611,11 @@ msgstr ""
 msgid "Fichier texte (*.txt)|*.txt"
 msgstr ""
 
-#: app/core/app_updater.py:275
+#: app/core/app_updater.py:289
 msgid "Fichier téléchargé trop petit ({size} octets) — corrompu ?"
 msgstr ""
 
-#: app/ui/main_window.py:3005
+#: app/ui/main_window.py:3006
 msgid "Fichiers texte (*.txt)|*.txt|Tous les fichiers|*"
 msgstr ""
 
@@ -1627,11 +1635,11 @@ msgstr ""
 msgid "Fin de l'extrait (heures:minutes:secondes) :"
 msgstr ""
 
-#: app/ui/main_window.py:1005
+#: app/ui/main_window.py:1043
 msgid "Fin de la pause : les téléchargements reprennent."
 msgstr ""
 
-#: app/core/subscriptions.py:281
+#: app/core/subscriptions.py:280
 msgid "Flux RSS sans canal."
 msgstr ""
 
@@ -1696,7 +1704,7 @@ msgstr ""
 msgid "Formats"
 msgstr ""
 
-#: app/ui/main_window.py:2553
+#: app/ui/main_window.py:2557
 msgid "Formats non disponibles, téléchargement en qualité auto."
 msgstr ""
 
@@ -1716,7 +1724,7 @@ msgstr ""
 msgid "Français"
 msgstr ""
 
-#: app/ui/main_window.py:1609
+#: app/ui/main_window.py:1615
 msgid "Garder les premières"
 msgstr ""
 
@@ -1724,7 +1732,7 @@ msgstr ""
 msgid "Garder un seul fichier, avec des repères de chapitres dedans"
 msgstr ""
 
-#: app/ui/main_window.py:3381
+#: app/ui/main_window.py:3391
 msgid "Guide d'utilisation"
 msgstr ""
 
@@ -1744,12 +1752,12 @@ msgstr ""
 msgid "Ignorer les chapitres"
 msgstr ""
 
-#: app/core/downloader.py:719
+#: app/core/downloader.py:724
 msgid ""
 "Il n'y a pas assez d'espace libre sur le disque pour télécharger ce fichier."
 msgstr ""
 
-#: app/ui/main_window.py:2851
+#: app/ui/main_window.py:2857
 msgid ""
 "Il y a {count} téléchargement(s) en cours ou en attente.\n"
 "\n"
@@ -1760,7 +1768,7 @@ msgstr ""
 msgid "Illimité"
 msgstr ""
 
-#: app/ui/main_window.py:3004
+#: app/ui/main_window.py:3005
 msgid "Importer une liste d'URLs"
 msgstr ""
 
@@ -1793,7 +1801,7 @@ msgid ""
 "Fermez les éventuelles fenêtres DownAccess restées ouvertes, puis réessayez."
 msgstr ""
 
-#: app/ui/main_window.py:2948
+#: app/ui/main_window.py:2949
 msgid "Impossible de déplacer."
 msgstr ""
 
@@ -1801,21 +1809,21 @@ msgstr ""
 msgid "Impossible de déterminer le domaine du site."
 msgstr ""
 
-#: app/core/app_updater.py:312
+#: app/core/app_updater.py:314 app/core/app_updater.py:335
 msgid "Impossible de finaliser le fichier : {error}"
 msgstr ""
 
-#: app/core/app_updater.py:324
+#: app/core/app_updater.py:353
 msgid "Impossible de lancer l'installeur : {error}"
 msgstr ""
 
-#: app/ui/main_window.py:3016
+#: app/ui/main_window.py:3017
 msgid ""
 "Impossible de lire le fichier :\n"
 "{error}"
 msgstr ""
 
-#: app/core/downloader.py:847
+#: app/core/downloader.py:852
 msgid ""
 "Impossible de lire les cookies de votre navigateur car il est actuellement ouvert.\n"
 "\n"
@@ -1826,24 +1834,24 @@ msgstr ""
 msgid "Impossible de recharger la page."
 msgstr ""
 
-#: app/ui/main_window.py:1028
+#: app/ui/main_window.py:1066
 msgid "Impossible de relancer : données introuvables."
 msgstr ""
 
-#: app/core/app_updater.py:287
+#: app/core/app_updater.py:303
 msgid ""
 "Impossible de récupérer la somme de contrôle (SHA-256) de la nouvelle version.\n"
 "Mise à jour annulée par sécurité — réessayez plus tard."
 msgstr ""
 
-#: app/ui/main_window.py:2539
+#: app/ui/main_window.py:2543
 msgid ""
 "Impossible de récupérer les formats :\n"
 "\n"
 "{error}"
 msgstr ""
 
-#: app/ui/main_window.py:2537
+#: app/ui/main_window.py:2541
 msgid "Impossible de récupérer les formats."
 msgstr ""
 
@@ -1854,7 +1862,7 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: app/ui/main_window.py:1088 app/ui/main_window.py:2878
+#: app/ui/main_window.py:1123 app/ui/main_window.py:2889
 msgid "Impossible de réessayer : données introuvables."
 msgstr ""
 
@@ -1867,18 +1875,18 @@ msgid ""
 "Vérifiez l'adresse, ou essayez celle de la page d'accueil de la chaîne."
 msgstr ""
 
-#: app/ui/main_window.py:3257
+#: app/ui/main_window.py:3263
 msgid ""
 "Impossible de télécharger la mise à jour :\n"
 "\n"
 "{error}"
 msgstr ""
 
-#: app/ui/main_window.py:3231
+#: app/ui/main_window.py:3236
 msgid "Impossible de vérifier la mise à jour."
 msgstr ""
 
-#: app/ui/main_window.py:3235
+#: app/ui/main_window.py:3240
 msgid ""
 "Impossible de vérifier la mise à jour.\n"
 "\n"
@@ -1887,7 +1895,7 @@ msgid ""
 "Vérifiez votre connexion et réessayez."
 msgstr ""
 
-#: app/core/updater.py:172
+#: app/core/updater.py:168
 msgid "Impossible de vérifier la version (connexion indisponible)."
 msgstr ""
 
@@ -1895,7 +1903,7 @@ msgstr ""
 msgid "Inclus dans le conteneur (piste désactivable)"
 msgstr ""
 
-#: app/core/downloader.py:2353
+#: app/core/downloader.py:2396
 msgid "Incrustation des sous-titres échouée : {error}"
 msgstr ""
 
@@ -1911,11 +1919,11 @@ msgstr ""
 msgid "Indiquez l'adresse à suivre."
 msgstr ""
 
-#: app/ui/main_window.py:2005
+#: app/ui/main_window.py:2011
 msgid "Informations sur DownAccess"
 msgstr ""
 
-#: app/ui/main_window.py:215
+#: app/ui/main_window.py:257
 msgid "Installation en cours…"
 msgstr ""
 
@@ -1987,7 +1995,7 @@ msgid ""
 "Cochez l'élément et utilisez « Télécharger la sélection » pour récupérer son contenu."
 msgstr ""
 
-#: app/ui/main_window.py:2312
+#: app/ui/main_window.py:2318
 msgid ""
 "L'extraction guidée ouvre une fenêtre de navigation à côté de DownAccess.\n"
 "\n"
@@ -2003,7 +2011,7 @@ msgstr ""
 msgid "L'information reste toujours visible dans la liste et la barre d'état."
 msgstr ""
 
-#: app/core/app_updater.py:329
+#: app/core/app_updater.py:358
 msgid "L'installeur s'est terminé immédiatement — fichier corrompu ?"
 msgstr ""
 
@@ -2011,14 +2019,14 @@ msgstr ""
 msgid "L'interception sera activée au lancement du navigateur."
 msgstr ""
 
-#: app/core/downloader.py:890
+#: app/core/downloader.py:895
 msgid ""
 "La BBC refuse de fournir ce programme.\n"
 "\n"
 "BBC iPlayer est réservé au Royaume-Uni : depuis un autre pays, le site bloque le téléchargement, et aucun réglage de DownAccess ne peut l'ouvrir. Si vous êtes au Royaume-Uni, vérifiez que le programme se lit encore dans votre navigateur : il a peut-être été retiré."
 msgstr ""
 
-#: app/core/downloader.py:837
+#: app/core/downloader.py:842
 msgid ""
 "La connexion Internet a été perdue pendant le téléchargement.\n"
 "\n"
@@ -2031,7 +2039,7 @@ msgid ""
 "Réessayez, et laissez DownAccess fermer le navigateur lui-même."
 msgstr ""
 
-#: app/ui/main_window.py:1199
+#: app/ui/main_window.py:1201
 msgid "La connexion n'a pas suffi pour télécharger cette vidéo."
 msgstr ""
 
@@ -2057,11 +2065,11 @@ msgid ""
 "appliquer le changement ?"
 msgstr ""
 
-#: app/ui/main_window.py:2845
+#: app/ui/main_window.py:2852
 msgid "La liste est déjà vide."
 msgstr ""
 
-#: app/ui/main_window.py:3608
+#: app/ui/main_window.py:3619
 msgid ""
 "La mise à jour de yt-dlp a échoué :\n"
 "\n"
@@ -2070,7 +2078,7 @@ msgid ""
 "Vérifiez votre connexion et réessayez via Aide → Mettre à jour yt-dlp."
 msgstr ""
 
-#: app/ui/main_window.py:2421
+#: app/ui/main_window.py:2430
 msgid "La playlist"
 msgstr ""
 
@@ -2093,7 +2101,7 @@ msgstr ""
 msgid "La transcription a été copiée dans le presse-papiers."
 msgstr ""
 
-#: app/ui/main_window.py:698
+#: app/ui/main_window.py:736
 msgid ""
 "La transcription de ce média n'a pas pu être obtenue.\n"
 "\n"
@@ -2109,7 +2117,7 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: app/ui/main_window.py:2421
+#: app/ui/main_window.py:2430
 msgid "La vidéo"
 msgstr ""
 
@@ -2119,7 +2127,7 @@ msgid ""
 "catalogue."
 msgstr ""
 
-#: app/ui/report_dialog.py:91 app/ui/report_dialog.py:92
+#: app/ui/report_dialog.py:93 app/ui/report_dialog.py:94
 msgid "Lancer le diagnostic et envoyer"
 msgstr ""
 
@@ -2151,13 +2159,13 @@ msgstr ""
 msgid "Le dossier de destination ne peut pas être vide."
 msgstr ""
 
-#: app/ui/main_window.py:1012
+#: app/ui/main_window.py:1050
 msgid ""
 "Le dossier de téléchargement est de nouveau accessible : les téléchargements"
 " reprennent."
 msgstr ""
 
-#: app/core/downloader.py:678
+#: app/core/downloader.py:683
 msgid ""
 "Le dossier de téléchargement « {folder} » est introuvable.\n"
 "\n"
@@ -2178,7 +2186,7 @@ msgstr ""
 msgid "Le fichier n'existe plus à cet emplacement."
 msgstr ""
 
-#: app/ui/main_window.py:3380
+#: app/ui/main_window.py:3390
 msgid "Le guide d'utilisation est introuvable."
 msgstr ""
 
@@ -2218,11 +2226,11 @@ msgid ""
 "fenêtre."
 msgstr ""
 
-#: app/core/subscriptions.py:195
+#: app/core/subscriptions.py:194
 msgid "Le serveur a répondu {code} ({reason})."
 msgstr ""
 
-#: app/core/downloader.py:297
+#: app/core/downloader.py:299
 msgid ""
 "Le site a interrompu le téléchargement pour vérifier que vous n'êtes pas un robot.\n"
 "\n"
@@ -2231,7 +2239,7 @@ msgid ""
 "Attendez quelques minutes avant de relancer. Si cela se reproduit souvent, réduisez le nombre de téléchargements simultanés dans Préférences > Général."
 msgstr ""
 
-#: app/ui/main_window.py:988
+#: app/ui/main_window.py:1026
 msgid ""
 "Le site a interrompu les téléchargements pour vérifier que vous n'êtes pas un robot. C'est une limite déclenchée par le nombre de téléchargements lancés coup sur coup ; vous connecter n'y changerait rien.\n"
 "\n"
@@ -2240,13 +2248,13 @@ msgid ""
 "Pour reprendre avant la fin de la pause, appuyez sur F5. Si cela se reproduit souvent, réduisez le nombre de téléchargements simultanés dans Préférences > Général."
 msgstr ""
 
-#: app/ui/main_window.py:978
+#: app/ui/main_window.py:1016
 msgid ""
 "Le site demande de vérifier que vous n'êtes pas un robot. Les "
 "téléchargements reprendront seuls dans {count} minutes."
 msgstr ""
 
-#: app/core/downloader.py:878
+#: app/core/downloader.py:883
 msgid ""
 "Le site n'a envoyé aucune donnée pour cette vidéo.\n"
 "\n"
@@ -2260,24 +2268,24 @@ msgid ""
 "C'est en général passager. Vérifiez votre connexion Internet, puis relancez la recherche dans quelques instants."
 msgstr ""
 
-#: app/core/downloader.py:910
+#: app/core/downloader.py:915
 msgid ""
 "Le site ne propose aucune vidéo à télécharger sur cette page.\n"
 "\n"
 "La vidéo n'est peut-être pas encore en ligne, ou n'est plus disponible. Vérifiez qu'elle se lit dans votre navigateur. Si c'est le cas, envoyez un rapport depuis cette fenêtre."
 msgstr ""
 
-#: app/ui/main_window.py:3029
+#: app/ui/main_window.py:3030
 msgid "Le texte déposé ne contient aucune URL valide."
 msgstr ""
 
-#: app/ui/main_window.py:755
+#: app/ui/main_window.py:793
 msgid ""
 "Le téléchargement a finalement réussi : le fichier est dans votre dossier de"
 " téléchargements."
 msgstr ""
 
-#: app/ui/main_window.py:757
+#: app/ui/main_window.py:795
 msgid ""
 "Le téléchargement a finalement réussi. Le fichier est dans votre dossier de "
 "téléchargements."
@@ -2310,7 +2318,7 @@ msgid ""
 "cette fenêtre. Réactivable dans Préférences → Général."
 msgstr ""
 
-#: app/ui/main_window.py:1780
+#: app/ui/main_window.py:1786
 msgid ""
 "Les prochaines playlists seront téléchargées entièrement, sans confirmation."
 msgstr ""
@@ -2326,7 +2334,7 @@ msgstr ""
 msgid "Les sous-titres de ce média sont vides."
 msgstr ""
 
-#: app/core/downloader.py:711
+#: app/core/downloader.py:716
 msgid ""
 "Libérez de l'espace sur ce disque, ou choisissez un autre dossier de "
 "téléchargement dans les Préférences (Ctrl+P)."
@@ -2340,7 +2348,7 @@ msgstr ""
 msgid "Limite de vitesse de téléchargement :"
 msgstr ""
 
-#: app/ui/main_window.py:652
+#: app/ui/main_window.py:690
 msgid "Lire la transcription"
 msgstr ""
 
@@ -2360,7 +2368,7 @@ msgstr ""
 msgid "Liste effacée."
 msgstr ""
 
-#: app/ui/main_window.py:2866 app/ui/main_window.py:2867
+#: app/ui/main_window.py:2872 app/ui/main_window.py:2873
 msgid "Liste vidée."
 msgstr ""
 
@@ -2384,19 +2392,19 @@ msgstr ""
 msgid "Message :"
 msgstr ""
 
-#: app/core/error_reporter.py:219
+#: app/core/error_reporter.py:229
 msgid "Message envoyé. Merci pour votre retour !"
 msgstr ""
 
-#: app/ui/main_window.py:1923
+#: app/ui/main_window.py:1929
 msgid "Mettre en pause ou reprendre le téléchargement sélectionné"
 msgstr ""
 
-#: app/ui/main_window.py:1991
+#: app/ui/main_window.py:1997
 msgid "Mettre à jour &DownAccess"
 msgstr ""
 
-#: app/ui/main_window.py:1987
+#: app/ui/main_window.py:1993
 msgid "Mettre à jour &yt-dlp"
 msgstr ""
 
@@ -2404,11 +2412,11 @@ msgstr ""
 msgid "Mettre à jour maintenant"
 msgstr ""
 
-#: app/ui/main_window.py:3228
+#: app/ui/main_window.py:3233
 msgid "Mise à jour DownAccess {version} reportée."
 msgstr ""
 
-#: app/ui/main_window.py:3269 app/ui/main_window.py:3270
+#: app/ui/main_window.py:3275 app/ui/main_window.py:3276
 msgid "Mise à jour annulée."
 msgstr ""
 
@@ -2416,15 +2424,15 @@ msgstr ""
 msgid "Mise à jour disponible — DownAccess {version}"
 msgstr ""
 
-#: app/ui/main_window.py:1285
+#: app/ui/main_window.py:1287
 msgid "Mise à jour requise"
 msgstr ""
 
-#: app/ui/main_window.py:1275
+#: app/ui/main_window.py:1277
 msgid "Mise à jour requise avant d'envoyer un rapport."
 msgstr ""
 
-#: app/ui/main_window.py:1948
+#: app/ui/main_window.py:1954
 msgid "Mo&nter dans la file\tAlt+Up"
 msgstr ""
 
@@ -2500,7 +2508,7 @@ msgstr ""
 msgid "Ne rien afficher : le nombre apparaît dans le menu Fichier"
 msgstr ""
 
-#: app/ui/main_window.py:1872
+#: app/ui/main_window.py:1878
 msgid "Ne télécharger qu'un passage précis d'une vidéo, entre deux moments"
 msgstr ""
 
@@ -2584,7 +2592,7 @@ msgstr ""
 msgid "Original (sans conversion)"
 msgstr ""
 
-#: app/ui/main_window.py:709 app/ui/main_window.py:723
+#: app/ui/main_window.py:747 app/ui/main_window.py:761
 msgid "Ouverture dans Access Media Converter…"
 msgstr ""
 
@@ -2600,7 +2608,7 @@ msgstr ""
 msgid "Ouvrir"
 msgstr ""
 
-#: app/ui/main_window.py:1703
+#: app/ui/main_window.py:1709
 msgid "Ouvrir YouTube"
 msgstr ""
 
@@ -2612,7 +2620,7 @@ msgstr ""
 msgid "Ouvrir avec Access Media Converter — vidéo"
 msgstr ""
 
-#: app/ui/main_window.py:646
+#: app/ui/main_window.py:684
 msgid "Ouvrir dans Access Media Converter"
 msgstr ""
 
@@ -2624,7 +2632,7 @@ msgstr ""
 msgid "Ouvrir la fenêtre des nouveautés"
 msgstr ""
 
-#: app/ui/main_window.py:2000
+#: app/ui/main_window.py:2006
 msgid "Ouvrir la page GitHub de DownAccess dans le navigateur"
 msgstr ""
 
@@ -2640,11 +2648,11 @@ msgstr ""
 msgid "Ouvrir le dossier de destination quand tout est terminé"
 msgstr ""
 
-#: app/ui/main_window.py:1897
+#: app/ui/main_window.py:1903
 msgid "Ouvrir le dossier de téléchargement dans l'Explorateur"
 msgstr ""
 
-#: app/ui/main_window.py:1979
+#: app/ui/main_window.py:1985
 msgid "Ouvrir le guide d'utilisation dans le navigateur"
 msgstr ""
 
@@ -2652,17 +2660,17 @@ msgstr ""
 msgid "Ouvrir le lien"
 msgstr ""
 
-#: app/ui/main_window.py:1876
+#: app/ui/main_window.py:1882
 msgid ""
 "Ouvrir le navigateur intégré pour détecter les médias sur n'importe quelle "
 "page"
 msgstr ""
 
-#: app/ui/main_window.py:1902
+#: app/ui/main_window.py:1908
 msgid "Ouvrir les préférences"
 msgstr ""
 
-#: app/ui/main_window.py:1880
+#: app/ui/main_window.py:1886
 msgid ""
 "Ouvrir un navigateur pour se connecter à un site et sauvegarder les cookies"
 msgstr ""
@@ -2675,7 +2683,7 @@ msgstr ""
 msgid "Où chercher :"
 msgstr ""
 
-#: app/ui/main_window.py:1999
+#: app/ui/main_window.py:2005
 msgid "Page Git&Hub du projet"
 msgstr ""
 
@@ -2726,12 +2734,12 @@ msgstr ""
 msgid "Parcours des résultats"
 msgstr ""
 
-#: app/ui/main_window.py:2016 app/ui/player_dialog.py:202
+#: app/ui/main_window.py:2022 app/ui/player_dialog.py:202
 #: app/ui/player_dialog.py:236
 msgid "Pause"
 msgstr ""
 
-#: app/ui/main_window.py:2977
+#: app/ui/main_window.py:2978
 msgid ""
 "Pause anti-robot : reprise dans {count} minutes. F5 reprend tout de suite."
 msgstr ""
@@ -2744,11 +2752,11 @@ msgstr ""
 msgid "Pause après une vérification anti-robot (minutes) :"
 msgstr ""
 
-#: app/ui/main_window.py:998
+#: app/ui/main_window.py:1036
 msgid "Pause des téléchargements"
 msgstr ""
 
-#: app/ui/main_window.py:2718
+#: app/ui/main_window.py:2722
 msgid "Pause levée : les téléchargements reprennent."
 msgstr ""
 
@@ -2756,7 +2764,7 @@ msgstr ""
 msgid "Pause."
 msgstr ""
 
-#: app/ui/main_window.py:2016
+#: app/ui/main_window.py:2022
 msgid "Pause/Reprendre (Espace)"
 msgstr ""
 
@@ -2768,7 +2776,7 @@ msgstr ""
 msgid "Piste audio"
 msgstr ""
 
-#: app/ui/main_window.py:2646 app/ui/main_window.py:2648
+#: app/ui/main_window.py:2650 app/ui/main_window.py:2652
 msgid "Piste audio sélectionnée automatiquement : {label}"
 msgstr ""
 
@@ -2776,7 +2784,7 @@ msgstr ""
 msgid "Pistes audio"
 msgstr ""
 
-#: app/ui/main_window.py:2592
+#: app/ui/main_window.py:2596
 msgid "Pistes audio non disponibles, téléchargement standard."
 msgstr ""
 
@@ -2784,11 +2792,11 @@ msgstr ""
 msgid "Playlist"
 msgstr ""
 
-#: app/ui/main_window.py:1581
+#: app/ui/main_window.py:1587
 msgid "Playlist détectée : {title}. {count} vidéos."
 msgstr ""
 
-#: app/ui/main_window.py:1605
+#: app/ui/main_window.py:1611
 msgid "Playlist incomplète"
 msgstr ""
 
@@ -2804,7 +2812,7 @@ msgstr ""
 msgid "Plus tard"
 msgstr ""
 
-#: app/core/subscriptions.py:116
+#: app/core/subscriptions.py:115
 msgid "Podcast"
 msgstr ""
 
@@ -2824,14 +2832,6 @@ msgstr ""
 msgid "Position de lecture"
 msgstr ""
 
-#: app/ui/report_dialog.py:54
-msgid ""
-"Pour générer un rapport complet, DownAccess va relancer le téléchargement en mode diagnostic afin de capturer les logs détaillés de yt-dlp.\n"
-"\n"
-"URL : {url}\n"
-"Site : {site}"
-msgstr ""
-
 #: app/ui/subscriptions_dialog.py:210
 msgid ""
 "Pour rattraper le passé d'une chaîne ou d'un podcast que vous suivez déjà. "
@@ -2844,7 +2844,7 @@ msgid ""
 "DownAccess ne vous signale que ce qui sera publié à partir de maintenant."
 msgstr ""
 
-#: app/ui/main_window.py:1695
+#: app/ui/main_window.py:1701
 msgid ""
 "Pour récupérer la liste complète, DownAccess va ouvrir YouTube dans le navigateur.\n"
 "\n"
@@ -2869,7 +2869,7 @@ msgstr ""
 msgid "Progression du téléchargement"
 msgstr ""
 
-#: app/ui/main_window.py:2055
+#: app/ui/main_window.py:2061
 msgid "Progression du téléchargement actif"
 msgstr ""
 
@@ -2899,7 +2899,7 @@ msgstr ""
 msgid "Précédent"
 msgstr ""
 
-#: app/ui/main_window.py:2697
+#: app/ui/main_window.py:2701
 msgid "Préférences enregistrées."
 msgstr ""
 
@@ -2915,11 +2915,11 @@ msgstr ""
 msgid "Préparation de la lecture…"
 msgstr ""
 
-#: app/ui/main_window.py:408
+#: app/ui/main_window.py:421
 msgid "Préparation du téléchargement…"
 msgstr ""
 
-#: app/ui/main_window.py:2070
+#: app/ui/main_window.py:2076
 msgid "Prêt"
 msgstr ""
 
@@ -2945,19 +2945,19 @@ msgstr ""
 msgid "Question générale"
 msgstr ""
 
-#: app/ui/main_window.py:1907
+#: app/ui/main_window.py:1913
 msgid "Quitter DownAccess"
 msgstr ""
 
-#: app/ui/main_window.py:1982
+#: app/ui/main_window.py:1988
 msgid "Raccourcis cla&vier"
 msgstr ""
 
-#: app/ui/main_window.py:3177
+#: app/ui/main_window.py:3182
 msgid "Raccourcis clavier"
 msgstr ""
 
-#: app/ui/main_window.py:1543
+#: app/ui/main_window.py:1544
 msgid "Rapport d'erreur envoyé."
 msgstr ""
 
@@ -2965,7 +2965,7 @@ msgstr ""
 msgid "Rapport d'erreur. URL : {url}. Site : {site}."
 msgstr ""
 
-#: app/core/error_reporter.py:176
+#: app/core/error_reporter.py:186
 msgid "Rapport envoyé avec succès."
 msgstr ""
 
@@ -2977,7 +2977,7 @@ msgstr ""
 msgid "Recherche :"
 msgstr ""
 
-#: app/ui/main_window.py:2262
+#: app/ui/main_window.py:2268
 msgid "Recherche annulée."
 msgstr ""
 
@@ -2985,11 +2985,11 @@ msgstr ""
 msgid "Recherche de l'adresse du flux…"
 msgstr ""
 
-#: app/ui/main_window.py:2568
+#: app/ui/main_window.py:2572
 msgid "Recherche des pistes audio disponibles."
 msgstr ""
 
-#: app/ui/main_window.py:2567
+#: app/ui/main_window.py:2571
 msgid "Recherche des pistes audio disponibles…"
 msgstr ""
 
@@ -2997,7 +2997,7 @@ msgstr ""
 msgid "Recherche du flux..."
 msgstr ""
 
-#: app/ui/main_window.py:2152
+#: app/ui/main_window.py:2158
 msgid "Recherche en cours : {query}…"
 msgstr ""
 
@@ -3009,7 +3009,7 @@ msgstr ""
 msgid "Recherche impossible"
 msgstr ""
 
-#: app/ui/main_window.py:2153
+#: app/ui/main_window.py:2159
 msgid "Recherche sur {site}…"
 msgstr ""
 
@@ -3026,7 +3026,7 @@ msgstr ""
 msgid "Rechercher des médias"
 msgstr ""
 
-#: app/ui/main_window.py:1888
+#: app/ui/main_window.py:1894
 msgid "Rechercher des vidéos ou musiques sur YouTube, SoundCloud, etc."
 msgstr ""
 
@@ -3071,11 +3071,11 @@ msgstr ""
 msgid "Reprendre les téléchargements non terminés au démarrage"
 msgstr ""
 
-#: app/ui/main_window.py:1127
+#: app/ui/main_window.py:1129
 msgid "Reprise du téléchargement après connexion..."
 msgstr ""
 
-#: app/ui/main_window.py:1128
+#: app/ui/main_window.py:1130
 msgid "Reprise du téléchargement."
 msgstr ""
 
@@ -3083,11 +3083,11 @@ msgstr ""
 msgid "Requête de recherche"
 msgstr ""
 
-#: app/ui/main_window.py:1934
+#: app/ui/main_window.py:1940
 msgid "Ret&irer les terminés\tCtrl+Delete"
 msgstr ""
 
-#: app/ui/main_window.py:1935 app/ui/settings_dialog.py:262
+#: app/ui/main_window.py:1941 app/ui/settings_dialog.py:262
 #: app/ui/settings_dialog.py:263
 msgid "Retirer de la liste les téléchargements terminés"
 msgstr ""
@@ -3100,7 +3100,7 @@ msgstr ""
 msgid "Retour aux résultats"
 msgstr ""
 
-#: app/ui/main_window.py:1760
+#: app/ui/main_window.py:1766
 msgid "Retour aux résultats de recherche."
 msgstr ""
 
@@ -3112,11 +3112,11 @@ msgstr ""
 msgid "Récupération de la playlist"
 msgstr ""
 
-#: app/ui/main_window.py:673
+#: app/ui/main_window.py:711
 msgid "Récupération de la transcription."
 msgstr ""
 
-#: app/ui/main_window.py:672
+#: app/ui/main_window.py:710
 msgid "Récupération de la transcription…"
 msgstr ""
 
@@ -3130,23 +3130,23 @@ msgstr ""
 msgid "Récupération de votre connexion…"
 msgstr ""
 
-#: app/ui/main_window.py:2513
+#: app/ui/main_window.py:2517
 msgid "Récupération des formats disponibles."
 msgstr ""
 
-#: app/ui/main_window.py:2512
+#: app/ui/main_window.py:2516
 msgid "Récupération des formats disponibles…"
 msgstr ""
 
-#: app/ui/main_window.py:1674
+#: app/ui/main_window.py:1680
 msgid "Récupération impossible. Liste partielle affichée."
 msgstr ""
 
-#: app/ui/main_window.py:1608
+#: app/ui/main_window.py:1614
 msgid "Récupérer la liste complète"
 msgstr ""
 
-#: app/ui/main_window.py:1944
+#: app/ui/main_window.py:1950
 msgid "Réessayer le téléchargement échoué sélectionné"
 msgstr ""
 
@@ -3232,7 +3232,7 @@ msgstr ""
 msgid "Sciences"
 msgstr ""
 
-#: app/ui/main_window.py:1879
+#: app/ui/main_window.py:1885
 msgid "Se &connecter à un site..."
 msgstr ""
 
@@ -3252,11 +3252,11 @@ msgstr ""
 msgid "Seulement quand DownAccess est au premier plan"
 msgstr ""
 
-#: app/core/subscriptions.py:222
+#: app/core/subscriptions.py:221
 msgid "Seules les adresses http et https sont acceptées."
 msgstr ""
 
-#: app/ui/main_window.py:2945
+#: app/ui/main_window.py:2946
 msgid "Seuls les téléchargements en attente se déplacent."
 msgstr ""
 
@@ -3304,7 +3304,7 @@ msgstr ""
 msgid "Source"
 msgstr ""
 
-#: app/ui/history_dialog.py:187 app/ui/main_window.py:3520
+#: app/ui/history_dialog.py:187 app/ui/main_window.py:3521
 #: app/ui/settings_dialog.py:162
 msgid "Sous-titres"
 msgstr ""
@@ -3333,7 +3333,7 @@ msgstr ""
 msgid "Suivre"
 msgstr ""
 
-#: app/ui/main_window.py:1884
+#: app/ui/main_window.py:1890
 msgid "Suivre des chaînes et des podcasts, et voir les nouveautés"
 msgstr ""
 
@@ -3353,7 +3353,7 @@ msgstr ""
 msgid "Supprimer le site sélectionné"
 msgstr ""
 
-#: app/ui/main_window.py:1927
+#: app/ui/main_window.py:1933
 msgid "Supprimer le téléchargement sélectionné"
 msgstr ""
 
@@ -3372,7 +3372,7 @@ msgid ""
 "Vous serez déconnecté de ce site."
 msgstr ""
 
-#: app/ui/main_window.py:2823
+#: app/ui/main_window.py:2830
 msgid "Supprimé."
 msgstr ""
 
@@ -3382,11 +3382,11 @@ msgid ""
 "sans afficher de dialogue."
 msgstr ""
 
-#: app/ui/main_window.py:3107 app/ui/main_window.py:3108
+#: app/ui/main_window.py:3111 app/ui/main_window.py:3112
 msgid "Surveillance du presse-papiers activée."
 msgstr ""
 
-#: app/ui/main_window.py:3111 app/ui/main_window.py:3112
+#: app/ui/main_window.py:3115 app/ui/main_window.py:3116
 msgid "Surveillance du presse-papiers désactivée."
 msgstr ""
 
@@ -3394,7 +3394,7 @@ msgstr ""
 msgid "Sélection"
 msgstr ""
 
-#: app/ui/main_window.py:2562
+#: app/ui/main_window.py:2566
 msgid "Sélection de format annulée."
 msgstr ""
 
@@ -3406,7 +3406,7 @@ msgstr ""
 msgid "Sélection vide"
 msgstr ""
 
-#: app/ui/main_window.py:1939
+#: app/ui/main_window.py:1945
 msgid "Sélectionner tous les téléchargements de la liste"
 msgstr ""
 
@@ -3446,11 +3446,11 @@ msgstr ""
 msgid "Taille est."
 msgstr ""
 
-#: app/ui/main_window.py:185 app/ui/main_window.py:224
+#: app/ui/main_window.py:185 app/ui/main_window.py:223
 msgid "Temps restant estimé : calcul en cours…"
 msgstr ""
 
-#: app/ui/main_window.py:235
+#: app/ui/main_window.py:234
 msgid "Temps restant estimé : {duree}"
 msgstr ""
 
@@ -3458,7 +3458,7 @@ msgstr ""
 msgid "Terminé"
 msgstr ""
 
-#: app/ui/main_window.py:2969
+#: app/ui/main_window.py:2970
 msgid "Terminés : {done}, déjà présents : {already}, en erreur : {error}"
 msgstr ""
 
@@ -3492,7 +3492,7 @@ msgstr ""
 msgid "Toujours"
 msgstr ""
 
-#: app/ui/main_window.py:1610
+#: app/ui/main_window.py:1616
 msgid "Toujours récupérer automatiquement (ne plus demander)"
 msgstr ""
 
@@ -3522,7 +3522,7 @@ msgstr ""
 msgid "Traitement des chapitres"
 msgstr ""
 
-#: app/ui/main_window.py:413
+#: app/ui/main_window.py:426
 msgid "Traitement du fichier en cours…"
 msgstr ""
 
@@ -3544,15 +3544,15 @@ msgid ""
 "{path}"
 msgstr ""
 
-#: app/ui/main_window.py:703
+#: app/ui/main_window.py:741
 msgid "Transcription indisponible"
 msgstr ""
 
-#: app/ui/main_window.py:696
+#: app/ui/main_window.py:734
 msgid "Transcription indisponible."
 msgstr ""
 
-#: app/ui/main_window.py:689
+#: app/ui/main_window.py:727
 msgid "Transcription prête."
 msgstr ""
 
@@ -3589,15 +3589,15 @@ msgstr ""
 msgid "Téléchargement de DownAccess {version}…"
 msgstr ""
 
-#: app/ui/main_window.py:3245
+#: app/ui/main_window.py:3250
 msgid "Téléchargement de la mise à jour… {percent} %"
 msgstr ""
 
-#: app/ui/main_window.py:1765
+#: app/ui/main_window.py:1771
 msgid "Téléchargement de playlist annulé."
 msgstr ""
 
-#: app/ui/main_window.py:394
+#: app/ui/main_window.py:407
 msgid "Téléchargement démarré : {title}."
 msgstr ""
 
@@ -3605,23 +3605,23 @@ msgstr ""
 msgid "Téléchargement en cours…"
 msgstr ""
 
-#: app/ui/main_window.py:2768 app/ui/main_window.py:2769
+#: app/ui/main_window.py:2775 app/ui/main_window.py:2776
 msgid "Téléchargement mis en pause."
 msgstr ""
 
-#: app/ui/main_window.py:1041
+#: app/ui/main_window.py:1075
 msgid "Téléchargement relancé en MP3."
 msgstr ""
 
-#: app/ui/main_window.py:2876
+#: app/ui/main_window.py:2887
 msgid "Téléchargement relancé."
 msgstr ""
 
-#: app/ui/main_window.py:2763 app/ui/main_window.py:2764
+#: app/ui/main_window.py:2770 app/ui/main_window.py:2771
 msgid "Téléchargement repris."
 msgstr ""
 
-#: app/ui/main_window.py:2822
+#: app/ui/main_window.py:2829
 msgid "Téléchargement supprimé de la liste."
 msgstr ""
 
@@ -3629,27 +3629,23 @@ msgstr ""
 msgid "Téléchargement terminé : {filename} ({size_mb:.1f} Mo)"
 msgstr ""
 
-#: app/ui/main_window.py:1245 app/ui/main_window.py:1246
+#: app/ui/main_window.py:1247 app/ui/main_window.py:1248
 msgid "Téléchargement terminé avec avertissement."
 msgstr ""
 
-#: app/ui/main_window.py:448 app/ui/main_window.py:449
+#: app/ui/main_window.py:461 app/ui/main_window.py:462
 msgid "Téléchargement terminé."
-msgstr ""
-
-#: app/ui/main_window.py:217
-msgid "Téléchargement terminé. Installation en cours."
 msgstr ""
 
 #: app/ui/search_dialog.py:664
 msgid "Téléchargement volumineux"
 msgstr ""
 
-#: app/core/app_updater.py:252
+#: app/core/app_updater.py:275
 msgid "Téléchargement échoué : {error}"
 msgstr ""
 
-#: app/ui/main_window.py:3534
+#: app/ui/main_window.py:3535
 msgid "Téléchargements en cours — DownAccess"
 msgstr ""
 
@@ -3665,7 +3661,7 @@ msgstr ""
 msgid "Téléchargements simultanés :"
 msgstr ""
 
-#: app/ui/main_window.py:2984
+#: app/ui/main_window.py:2985
 msgid "Téléchargements simultanés : {count}"
 msgstr ""
 
@@ -3682,7 +3678,7 @@ msgstr ""
 msgid "Télécharger ce format"
 msgstr ""
 
-#: app/ui/main_window.py:1988
+#: app/ui/main_window.py:1994
 msgid "Télécharger et installer la dernière version de yt-dlp"
 msgstr ""
 
@@ -3711,7 +3707,7 @@ msgstr ""
 msgid "Télécharger les sous-titres avec ce média"
 msgstr ""
 
-#: app/ui/main_window.py:1871
+#: app/ui/main_window.py:1877
 msgid "Télécharger un &extrait...\tCtrl+E"
 msgstr ""
 
@@ -3723,11 +3719,11 @@ msgstr ""
 msgid "URL"
 msgstr ""
 
-#: app/ui/main_window.py:2505
+#: app/ui/main_window.py:2507
 msgid "URL ajoutée : {url}"
 msgstr ""
 
-#: app/ui/main_window.py:2479
+#: app/ui/main_window.py:2502
 msgid ""
 "URL ajoutée. Le téléchargement démarrera après la mise à jour de yt-dlp."
 msgstr ""
@@ -3736,16 +3732,12 @@ msgstr ""
 msgid "URL copiée"
 msgstr ""
 
-#: app/ui/main_window.py:3147
+#: app/ui/main_window.py:3152
 msgid "URL détectée et ajoutée : {url}"
 msgstr ""
 
-#: app/ui/main_window.py:2477
+#: app/ui/main_window.py:2499
 msgid "URL en file d'attente — mise à jour yt-dlp en cours…"
-msgstr ""
-
-#: app/ui/main_window.py:3083
-msgid "URL ignorée (domaine seul) : {url}"
 msgstr ""
 
 #: app/ui/add_url_dialog.py:219
@@ -3775,7 +3767,7 @@ msgid ""
 "vidéos une par une."
 msgstr ""
 
-#: app/ui/main_window.py:1278
+#: app/ui/main_window.py:1280
 msgid ""
 "Une version plus récente de DownAccess est disponible (version {version}).\n"
 "\n"
@@ -3784,7 +3776,7 @@ msgid ""
 "Voulez-vous mettre à jour maintenant ?"
 msgstr ""
 
-#: app/ui/main_window.py:1700
+#: app/ui/main_window.py:1706
 msgid "Une étape dans le navigateur"
 msgstr ""
 
@@ -3842,7 +3834,7 @@ msgstr ""
 msgid "Veuillez saisir au moins une URL."
 msgstr ""
 
-#: app/ui/report_dialog.py:151
+#: app/ui/report_dialog.py:153
 msgid ""
 "Veuillez saisir une adresse email valide pour que nous puissions vous répondre.\n"
 "\n"
@@ -3863,7 +3855,7 @@ msgstr ""
 msgid "Vider tout l'historique ? Cette action est irréversible."
 msgstr ""
 
-#: app/ui/main_window.py:2855
+#: app/ui/main_window.py:2861
 msgid "Vider toute la liste ?"
 msgstr ""
 
@@ -3876,7 +3868,7 @@ msgstr ""
 msgid "Vidéo MP4 (H.264)"
 msgstr ""
 
-#: app/ui/main_window.py:2418
+#: app/ui/main_window.py:2427
 msgid "Vidéo ou playlist ?"
 msgstr ""
 
@@ -3912,11 +3904,11 @@ msgstr ""
 msgid "Votre adresse email (obligatoire pour recevoir une réponse) :"
 msgstr ""
 
-#: app/core/downloader.py:730
+#: app/core/downloader.py:735
 msgid "Votre disque est plein : le téléchargement n'a pas pu être enregistré."
 msgstr ""
 
-#: app/ui/report_dialog.py:67
+#: app/ui/report_dialog.py:69
 msgid "Votre email (obligatoire, pour qu'on puisse vous répondre) :"
 msgstr ""
 
@@ -3933,7 +3925,7 @@ msgid ""
 "Le téléchargement peut prendre beaucoup de temps et d'espace disque. Continuer ?"
 msgstr ""
 
-#: app/ui/main_window.py:242
+#: app/ui/main_window.py:241
 msgid "Voulez-vous vraiment annuler la mise à jour en cours ?"
 msgstr ""
 
@@ -3971,14 +3963,14 @@ msgid ""
 "{n} publications déjà en ligne vous attendent : ouvrez « Voir les nouveautés » pour choisir."
 msgstr ""
 
-#: app/ui/main_window.py:3205
+#: app/ui/main_window.py:3210
 msgid ""
 "Vous utilisez déjà la dernière version de DownAccess.\n"
 "\n"
 "Version actuelle : {version}"
 msgstr ""
 
-#: app/ui/main_window.py:1202
+#: app/ui/main_window.py:1204
 msgid ""
 "Vous êtes connecté, mais cette vidéo {site} n'a pas pu être téléchargée.\n"
 "\n"
@@ -3987,33 +3979,37 @@ msgid ""
 "Voulez-vous réessayer de vous connecter ?"
 msgstr ""
 
-#: app/core/app_updater.py:301
+#: app/core/app_updater.py:324
 msgid ""
 "Vérification d'intégrité échouée : le fichier téléchargé ne correspond pas\n"
 "à la somme de contrôle officielle. Mise à jour annulée par sécurité."
 msgstr ""
 
-#: app/ui/main_window.py:3192
+#: app/ui/main_window.py:3197
 msgid "Vérification de la mise à jour DownAccess…"
 msgstr ""
 
-#: app/ui/main_window.py:3193
+#: app/ui/main_window.py:3198
 msgid "Vérification de la mise à jour."
 msgstr ""
 
-#: app/ui/main_window.py:3339
+#: app/ui/main_window.py:2727 app/ui/main_window.py:3349
 msgid "Vérification de la version yt-dlp…"
 msgstr ""
 
-#: app/ui/main_window.py:1261
+#: app/ui/main_window.py:1263
 msgid "Vérification de la version."
 msgstr ""
 
-#: app/ui/main_window.py:1260
+#: app/ui/main_window.py:1262
 msgid "Vérification de la version…"
 msgstr ""
 
-#: app/ui/main_window.py:3340
+#: app/ui/main_window.py:215
+msgid "Vérification du fichier téléchargé…"
+msgstr ""
+
+#: app/ui/main_window.py:3350
 msgid "Vérification en cours."
 msgstr ""
 
@@ -4032,7 +4028,7 @@ msgid ""
 "Abonnements."
 msgstr ""
 
-#: app/ui/main_window.py:1992
+#: app/ui/main_window.py:1998
 msgid "Vérifier et installer la dernière version de DownAccess"
 msgstr ""
 
@@ -4040,19 +4036,19 @@ msgstr ""
 msgid "Vérifier maintenant"
 msgstr ""
 
-#: app/core/updater.py:252
+#: app/core/updater.py:249
 msgid "Wheel {project} introuvable sur PyPI."
 msgstr ""
 
-#: app/ui/main_window.py:1713
+#: app/ui/main_window.py:1719
 msgid "YouTube dans le navigateur"
 msgstr ""
 
-#: app/ui/main_window.py:1692
+#: app/ui/main_window.py:1698
 msgid "YouTube demande d'accepter ses conditions pour récupérer la playlist."
 msgstr ""
 
-#: app/ui/main_window.py:1151
+#: app/ui/main_window.py:1153
 msgid "ce site"
 msgstr ""
 
@@ -4091,7 +4087,7 @@ msgstr ""
 msgid "ffmpeg trouvé."
 msgstr ""
 
-#: app/core/downloader.py:2216
+#: app/core/downloader.py:2259
 msgid "fin"
 msgstr ""
 
@@ -4103,7 +4099,7 @@ msgstr ""
 msgid "inconnue"
 msgstr ""
 
-#: app/core/subscriptions.py:120
+#: app/core/subscriptions.py:119
 msgid "jamais"
 msgstr ""
 
@@ -4139,48 +4135,48 @@ msgstr ""
 msgid "une playlist complète"
 msgstr ""
 
-#: app/ui/main_window.py:3600
+#: app/ui/main_window.py:3611
 msgid ""
 "yt-dlp a été installé avec succès.\n"
 "\n"
 "Version : {version}"
 msgstr ""
 
-#: app/ui/main_window.py:3592
+#: app/ui/main_window.py:3603
 msgid ""
 "yt-dlp a été mis à jour avec succès.\n"
 "\n"
 "Nouvelle version : {version}"
 msgstr ""
 
-#: app/ui/main_window.py:3584
+#: app/ui/main_window.py:3595
 msgid ""
 "yt-dlp est déjà à jour.\n"
 "\n"
 "Version actuelle : {version}"
 msgstr ""
 
-#: app/ui/main_window.py:3582
+#: app/ui/main_window.py:3593
 msgid "yt-dlp est à jour. Version {version}."
 msgstr ""
 
-#: app/ui/main_window.py:3601
+#: app/ui/main_window.py:3612
 msgid "yt-dlp installé"
 msgstr ""
 
-#: app/ui/main_window.py:3598
+#: app/ui/main_window.py:3609
 msgid "yt-dlp installé. Version {version}."
 msgstr ""
 
-#: app/ui/main_window.py:3593
+#: app/ui/main_window.py:3604
 msgid "yt-dlp mis à jour"
 msgstr ""
 
-#: app/ui/main_window.py:3590
+#: app/ui/main_window.py:3601
 msgid "yt-dlp mis à jour. Version {version}."
 msgstr ""
 
-#: app/ui/main_window.py:3585
+#: app/ui/main_window.py:3596
 msgid "yt-dlp à jour"
 msgstr ""
 
@@ -4216,7 +4212,7 @@ msgstr ""
 msgid "{count} médias détectés."
 msgstr ""
 
-#: app/ui/main_window.py:2304
+#: app/ui/main_window.py:2310
 msgid "{count} résultat ajouté à la file."
 msgstr ""
 
@@ -4224,7 +4220,7 @@ msgstr ""
 msgid "{count} résultat trouvé."
 msgstr ""
 
-#: app/ui/main_window.py:2302
+#: app/ui/main_window.py:2308
 msgid "{count} résultats ajoutés à la file."
 msgstr ""
 
@@ -4252,11 +4248,11 @@ msgstr ""
 msgid "{count} sélectionnés."
 msgstr ""
 
-#: app/ui/main_window.py:3637
+#: app/ui/main_window.py:3634
 msgid "{count} téléchargement(s)"
 msgstr ""
 
-#: app/ui/main_window.py:3531
+#: app/ui/main_window.py:3532
 msgid ""
 "{count} téléchargement(s) en cours.\n"
 "\n"
@@ -4265,7 +4261,7 @@ msgid ""
 "Voulez-vous vraiment quitter ?"
 msgstr ""
 
-#: app/ui/main_window.py:3497
+#: app/ui/main_window.py:3498
 msgid "{count} téléchargement(s) repris de la session précédente."
 msgstr ""
 
@@ -4273,56 +4269,56 @@ msgstr ""
 msgid "{count} téléchargements"
 msgstr ""
 
-#: app/ui/main_window.py:1554
+#: app/ui/main_window.py:1555
 msgid "{count} téléchargements en échec"
 msgstr ""
 
-#: app/ui/main_window.py:2782
+#: app/ui/main_window.py:2789
 msgid "{count} téléchargements mis en pause."
 msgstr ""
 
-#: app/ui/main_window.py:799
+#: app/ui/main_window.py:837
 msgid ""
 "{count} téléchargements ont échoué pour la même raison ({site}). Ils sont "
 "marqués dans la liste."
 msgstr ""
 
-#: app/core/error_summary.py:68 app/ui/main_window.py:933
+#: app/core/error_summary.py:68 app/ui/main_window.py:971
 msgid "{count} téléchargements ont échoué."
 msgstr ""
 
-#: app/ui/main_window.py:2887
+#: app/ui/main_window.py:2898
 msgid "{count} téléchargements relancés."
 msgstr ""
 
-#: app/ui/main_window.py:2787
+#: app/ui/main_window.py:2794
 msgid "{count} téléchargements repris."
 msgstr ""
 
-#: app/ui/main_window.py:2812
+#: app/ui/main_window.py:2819
 msgid ""
 "{count} téléchargements sont en cours ou en attente.\n"
 "\n"
 "Les annuler et retirer les {total} éléments sélectionnés ?"
 msgstr ""
 
-#: app/ui/main_window.py:2743
+#: app/ui/main_window.py:2750
 msgid "{count} téléchargements sélectionnés."
 msgstr ""
 
-#: app/ui/main_window.py:2838
+#: app/ui/main_window.py:2845
 msgid "{count} téléchargements terminés retirés de la liste."
 msgstr ""
 
-#: app/ui/main_window.py:1814
+#: app/ui/main_window.py:1820
 msgid "{count} vidéo(s) de « {title} » ajoutée(s) à la file."
 msgstr ""
 
-#: app/ui/main_window.py:1816
+#: app/ui/main_window.py:1822 app/ui/main_window.py:534
 msgid "{count} vidéos ajoutées à la file."
 msgstr ""
 
-#: app/ui/main_window.py:2825
+#: app/ui/main_window.py:2832
 msgid "{count} éléments retirés de la liste."
 msgstr ""
 
@@ -4330,23 +4326,23 @@ msgstr ""
 msgid "{downloads} — {cause}"
 msgstr ""
 
-#: app/ui/main_window.py:230
+#: app/ui/main_window.py:229
 msgid "{hours} h {minutes} min"
 msgstr ""
 
-#: app/ui/main_window.py:232
+#: app/ui/main_window.py:231
 msgid "{minutes} min {seconds} s"
 msgstr ""
 
-#: app/core/downloader.py:695 app/ui/format_dialog.py:175
+#: app/core/downloader.py:700 app/ui/format_dialog.py:175
 msgid "{n:.0f} Ko"
 msgstr ""
 
-#: app/core/downloader.py:694 app/ui/format_dialog.py:173
+#: app/core/downloader.py:699 app/ui/format_dialog.py:173
 msgid "{n:.0f} Mo"
 msgstr ""
 
-#: app/core/downloader.py:692 app/ui/format_dialog.py:171
+#: app/core/downloader.py:697 app/ui/format_dialog.py:171
 msgid "{n:.1f} Go"
 msgstr ""
 
@@ -4370,15 +4366,15 @@ msgstr ""
 msgid "{n} avertissements ont été réactivés."
 msgstr ""
 
-#: app/ui/main_window.py:618
+#: app/ui/main_window.py:656
 msgid "{n} nouveautés dans vos abonnements (Ctrl+B)."
 msgstr ""
 
-#: app/ui/main_window.py:621
+#: app/ui/main_window.py:659
 msgid "{n} nouveautés dans vos abonnements."
 msgstr ""
 
-#: app/ui/main_window.py:615
+#: app/ui/main_window.py:653
 msgid "{n} nouveautés de vos abonnements ajoutées à la file."
 msgstr ""
 
@@ -4410,7 +4406,7 @@ msgstr ""
 msgid "{n} épisodes"
 msgstr ""
 
-#: app/ui/main_window.py:234
+#: app/ui/main_window.py:233
 msgid "{seconds} s"
 msgstr ""
 
@@ -4422,7 +4418,7 @@ msgstr ""
 msgid "{shown} sur {total} résultats"
 msgstr ""
 
-#: app/ui/main_window.py:2243
+#: app/ui/main_window.py:2249
 msgid "{site} — {category}"
 msgstr ""
 
@@ -4447,11 +4443,11 @@ msgid ""
 "Si vous répondez Non, l'abonnement est quand même créé : les {n} publications vous seront proposées et vous choisirez."
 msgstr ""
 
-#: app/ui/main_window.py:2004
+#: app/ui/main_window.py:2010
 msgid "À &propos de DownAccess"
 msgstr ""
 
-#: app/ui/main_window.py:3393
+#: app/ui/main_window.py:3403
 msgid "À propos de DownAccess"
 msgstr ""
 
@@ -4459,11 +4455,11 @@ msgstr ""
 msgid "Échec"
 msgstr ""
 
-#: app/ui/main_window.py:1545
+#: app/ui/main_window.py:1546
 msgid "Échec de l'envoi du rapport."
 msgstr ""
 
-#: app/ui/main_window.py:3606
+#: app/ui/main_window.py:3617
 msgid "Échec de la mise à jour de yt-dlp."
 msgstr ""
 
@@ -4471,11 +4467,11 @@ msgstr ""
 msgid "Émissions"
 msgstr ""
 
-#: app/ui/main_window.py:1918
+#: app/ui/main_window.py:1924
 msgid "État de la &file...\tCtrl+I"
 msgstr ""
 
-#: app/ui/main_window.py:2994
+#: app/ui/main_window.py:2995
 msgid "État de la file — DownAccess"
 msgstr ""
 

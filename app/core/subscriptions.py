@@ -36,9 +36,8 @@ from app.core.i18n import _translate as _
 
 _log = logging.getLogger("downaccess.subscriptions")
 
-# Au-dela, on ne garde que les plus recents : un abonnement suivi pendant des
-# annees ferait sinon enfler le fichier de configuration sans fin.
-MAX_SEEN_IDS = 500
+# Conserver tous les identifiants vus. Un plafond fixe ferait tourner
+# indéfiniment les anciennes publications des flux plus longs que ce plafond.
 
 # Un flux honnete pese quelques dizaines de kilo-octets. Le plafond protege
 # d'un serveur qui repondrait un fichier enorme.
@@ -461,7 +460,7 @@ def create(url: str, title: str = "", format_spec: str = "",
         added_at=now,
         last_checked=now,
         seen_ids=([] if catch_up
-                  else [e.entry_id for e in entries][:MAX_SEEN_IDS]),
+                  else [e.entry_id for e in entries]),
     )
 
 
@@ -482,8 +481,6 @@ def mark_seen(sub: Subscription, entries: list[FeedEntry]) -> None:
         if entry.entry_id not in known:
             sub.seen_ids.append(entry.entry_id)
             known.add(entry.entry_id)
-    if len(sub.seen_ids) > MAX_SEEN_IDS:
-        del sub.seen_ids[:-MAX_SEEN_IDS]
 
 
 def touch(sub: Subscription) -> None:
@@ -508,6 +505,24 @@ def checked_today(subs: list[Subscription]) -> bool:
         if vu.date() == aujourdhui:
             return True
     return False
+
+
+def merge_check(checked: list[Subscription], fresh: dict) -> tuple[list[Subscription], dict]:
+    """Fusion sur le fil UI après le relevé, sans écraser les choix faits entre-temps."""
+    current = load()
+    previous = {s.sub_id: s for s in checked}
+    pending = {}
+    for sub in current:
+        old = previous.get(sub.sub_id)
+        if not old or old.feed_url != sub.feed_url:
+            continue
+        if old.last_checked > sub.last_checked:
+            sub.last_checked = old.last_checked
+        seen = set(sub.seen_ids)
+        entries = [e for e in fresh.get(sub.sub_id, []) if e.entry_id not in seen]
+        if entries:
+            pending[sub.sub_id] = entries
+    return current, pending
 
 
 def check_all(subs: list[Subscription]) -> tuple[dict[str, list[FeedEntry]], list[str]]:

@@ -342,6 +342,9 @@ class TestRoutageAuDemarrage:
         def _enqueue_url(self, url, fmt, **kw):
             self.enfilees.append((url, fmt))
 
+        def _save_queue_now(self):
+            self.sauvegarde = list(self.enfilees)
+
         def _update_subscriptions_label(self, n):
             self.compteur = n
 
@@ -381,6 +384,7 @@ class TestRoutageAuDemarrage:
         self._appel(faux, [sub], {"s1": self._entrees(2)}, monkeypatch)
         assert [f for _u, f in faux.enfilees] == ["mp3", "mp3"]
         assert faux.compteur == 0
+        assert faux.sauvegarde == faux.enfilees
         assert sub.seen_ids == ["id0", "id1"]      # marque vu : pas deux fois
 
     def test_format_de_l_abonnement_absent_suit_les_preferences(self, appdata,

@@ -52,9 +52,11 @@ class ReportDialog(wx.Dialog):
 
         # Explication
         intro = _(
-            "Pour générer un rapport complet, DownAccess va relancer le "
-            "téléchargement en mode diagnostic afin de capturer les logs "
-            "détaillés de yt-dlp.\n\n"
+            "DownAccess va réessayer le téléchargement. Le rapport contient votre "
+            "email, votre commentaire, les domaines concernés, les erreurs, le format, "
+            "les codes HTTP, les compteurs de la file et des informations techniques "
+            "sur le système et le lecteur d’écran. Le journal complet et les adresses "
+            "des autres téléchargements ne sont pas joints.\n\n"
             "URL : {url}\n"
             "Site : {site}"
         ).format(url=self._url or "—", site=self._site or "—")

@@ -549,7 +549,7 @@ class TestPauseAntiRobot:
         from app.core.downloader import BotCheckError
         faux.erreurs["https://a/1"] = BotCheckError(self.BRUT)
         j = Journal()
-        q, ev = self._file(j)
+        q, _ev = self._file(j)
         q.add("https://a/1")
         assert attendre(lambda: q.is_bot_paused)
         q.cancel_all()

@@ -114,12 +114,32 @@ class TestAllerRetourDisque:
                           encoding="utf-8")
         assert len(queue_store.load()) == 1
 
-    def test_file_monstrueuse_bornee(self, appdata):
-        """Une chaine entiere enfilee par erreur ne doit pas ressusciter des
-        milliers de telechargements a chaque demarrage."""
-        queue_store.save([item(url=f"https://a/{i}")
-                          for i in range(queue_store.MAX_ITEMS + 50)])
-        assert len(queue_store.load()) == queue_store.MAX_ITEMS
+    def test_grande_file_conservee_dans_l_ordre(self, appdata):
+        urls = [f"https://a/{i}" for i in range(1300)]
+        queue_store.save([item(url=url) for url in urls])
+        assert [e["url"] for e in queue_store.load()] == urls
+
+
+class TestVerification:
+    def test_attente_persistante_annulable_et_reprise_unique(self, appdata, monkeypatch):
+        from app.core.queue_manager import QueueManager
+        from unittest.mock import Mock
+        q = QueueManager({}, Mock(), Mock(), Mock(), Mock(), Mock())
+        worker = Mock()
+        monkeypatch.setattr(threading, "Thread", worker)
+        q.set_updating(True)
+        a = q.add("https://a/1")
+        q.add("https://a/2", section=(1, 10), subtitles_override=False)
+        q.cancel(a)
+        worker.assert_not_called()
+        queue_store.save(q.unfinished(), reset_attempts=True)
+        entree, = queue_store.load()
+        assert entree["url"] == "https://a/2"
+        assert entree["section"] == (1, 10)
+        assert entree["subtitles_override"] is False
+        assert q.set_updating(False) == 1
+        assert q.set_updating(False) == 0
+        worker.return_value.start.assert_called_once()
 
 
 class TestCeQueLaFileRendACConserver:
