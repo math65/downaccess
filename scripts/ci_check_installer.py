@@ -285,6 +285,13 @@ def main() -> int:
         return 1
     ok(f"Installe dans {install_dir}")
     check_windows_version(exe)
+    notices = install_dir / "_internal" / "licenses"
+    for filename in ("LICENSE", "GPL-3.txt", "QuickJS-ng.txt", "ffmpeg_version.txt", "qjs_version.txt"):
+        if not (notices / filename).is_file():
+            raise CheckFailed(f"Notice absente : {filename}")
+    if not (notices / "python").is_dir():
+        raise CheckFailed("Notices des dépendances Python absentes")
+    ok("Notices et versions des composants installées")
 
     bundled = (install_dir / "_internal" / "ytdlp_bundled.txt").read_text(
         encoding="utf-8").strip()

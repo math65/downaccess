@@ -34,9 +34,6 @@ class FausseListe:
     def error_item(self, dl_id):
         self.en_erreur.append(dl_id)
 
-    def SetFocus(self):
-        pass
-
     def get_title(self, dl_id):
         return f"Titre {dl_id}"
 
@@ -53,6 +50,7 @@ class FausseFenetre:
     def __init__(self, idle=False):
         self.settings = dict(DEFAULTS)
         self.download_list = FausseListe()
+        self.focus_retabli = False
         self._progress = {}
         self._gauge_dl_id = None
         self._error_bursts = {}
@@ -62,6 +60,9 @@ class FausseFenetre:
         self._dl_data = {}
         self.statuts = []
         self.dialogues = []
+
+    def _focus_queue(self):
+        self.focus_retabli = True
 
     def set_status(self, message):
         self.statuts.append(message)
@@ -264,6 +265,7 @@ class TestBilanDeFinDeFile:
         faux._flush_failures_if_idle()
         assert len(bilans) == 1 and sans_fenetre_d_erreur == []
         assert "20" in bilans[0]
+        assert faux.focus_retabli
         # La cause la plus frequente d'abord.
         assert bilans[0].index("Video retiree") < bilans[0].index("403")
         # Deja montre : un second signal de file vide ne le rouvre pas.

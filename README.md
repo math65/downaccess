@@ -97,4 +97,4 @@ app/
 
 ## Licence
 
-MIT
+Le code de DownAccess est sous [licence MIT](LICENSE). Les [composants tiers](licenses/README.txt) conservent leurs licences respectives. Leurs notices se trouvent dans `_internal/licenses` après installation.

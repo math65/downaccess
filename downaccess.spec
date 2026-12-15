@@ -62,6 +62,22 @@ version_file.write_text(
     encoding="utf-8",
 )
 
+# Regrouper les notices livrées par les paquets sans charger leurs
+# métadonnées au démarrage (en particulier celles de yt-dlp).
+license_files = [
+    ('LICENSE', 'licenses'),
+    ('licenses/*.txt', 'licenses'),
+    ('assets/ffmpeg_version.txt', 'licenses'),
+    ('assets/qjs_version.txt', 'licenses'),
+    (str(YTDLP_STAMP), 'licenses'),
+]
+for dist in importlib.metadata.distributions():
+    for item in dist.files or ():
+        if not item.parts[0].endswith('.dist-info') or '..' in item.parts:
+            continue
+        if 'licenses' in item.parts or item.name.upper().startswith(('LICENSE', 'COPYING', 'NOTICE')):
+            license_files.append((str(dist.locate_file(item)), str(Path('licenses/python') / item.parent)))
+
 a = Analysis(
     ['main.py'],
     pathex=['.'],
@@ -69,7 +85,7 @@ a = Analysis(
         (str(FFMPEG_EXE), '.'),   # → _internal/ffmpeg.exe dans le bundle
         (str(QJS_EXE), '.'),      # → _internal/qjs.exe dans le bundle
     ],
-    datas=LOCALE_DATAS + DOC_DATAS + STAMP_DATAS,
+    datas=LOCALE_DATAS + DOC_DATAS + STAMP_DATAS + license_files,
     hiddenimports=[
         # wxPython
         'wx',

@@ -7,6 +7,7 @@ Usage :
 Source : https://github.com/yt-dlp/FFmpeg-Builds
 Build   : ffmpeg-master-latest-win64-gpl (statique, GPL, Windows x64)
 """
+import hashlib
 import io
 import sys
 import zipfile
@@ -66,8 +67,8 @@ def main() -> int:
                 candidates = [n for n in names
                               if n.endswith(f"/bin/{binary_name}") or n == f"bin/{binary_name}"]
                 if not candidates:
-                    print(f"  {binary_name} introuvable dans l'archive, ignore.")
-                    continue
+                    print(f"  {binary_name} introuvable dans l'archive.")
+                    return 1
                 src = candidates[0]
                 data = zf.read(src)
                 out_path.write_bytes(data)
@@ -82,6 +83,8 @@ def main() -> int:
     VERSION_FILE.write_text(
         f"source=yt-dlp/FFmpeg-Builds\n"
         f"build=ffmpeg-master-latest-win64-gpl\n"
+        f"archive_path={src}\n"
+        f"sha256={hashlib.sha256(data).hexdigest()}\n"
         f"updated={now}\n",
         encoding="utf-8",
     )

@@ -59,9 +59,6 @@ class FausseListe:
     def get_title(self, dl_id):
         return ""
 
-    def SetFocus(self):
-        pass
-
 
 class FausseFile:
     """File deja vide : un seul echec, pas de rafale."""
@@ -72,6 +69,7 @@ class FausseFenetre:
     def __init__(self):
         self.settings = dict(DEFAULTS)
         self.download_list = FausseListe()
+        self.focus_retabli = False
         self._progress = {}
         self._gauge_dl_id = None
         self._dl_data = {"d1": {"url": "https://www.m6.fr/emission",
@@ -82,6 +80,9 @@ class FausseFenetre:
         self._error_bursts = {}
         self._deferred_failures = []
         self._queue = FausseFile()
+
+    def _focus_queue(self):
+        self.focus_retabli = True
 
     def set_status(self, message):
         self.statuts.append(message)
@@ -163,6 +164,7 @@ class TestOffreDansLaFenetreDErreur:
     def test_le_clic_relance_en_mp3(self, monkeypatch):
         faux, _o = afficher(monkeypatch, drm_locked_video_message(), clic="audio")
         assert faux.enfilees == [("https://www.m6.fr/emission", "mp3")]
+        assert faux.focus_retabli
         assert faux.download_list.retires == ["d1"], (
             "l'item echoue laisse la place a la relance")
         assert faux.rapports == []
