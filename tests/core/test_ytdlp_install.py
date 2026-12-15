@@ -13,6 +13,7 @@ Les tests utilisent un faux wheel minimal, construit en memoire (hors ligne).
 
 import io
 import sys
+import threading
 import zipfile
 
 import pytest
@@ -179,6 +180,23 @@ class TestActivation:
 
 
 class TestReinstallation:
+    def test_dossier_impossible_a_creer_signale_la_fin(self, appdata, monkeypatch):
+        # Un fichier à la place du dossier fait échouer mkdir avant l'installation.
+        target = updater.get_ytdlp_dir()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.touch()
+        monkeypatch.setattr(updater, "get_latest_version", lambda: FAKE_VERSION)
+        done = threading.Event()
+        results = []
+
+        def on_done(status, info):
+            results.append(status)
+            done.set()
+
+        updater.check_and_update(on_done=on_done)
+        assert done.wait(5)
+        assert results == ["error"]
+
     def test_copie_incomplete_reinstallee_meme_a_jour(self, ytdlp_dir, monkeypatch):
         """Meme version que PyPI, mais incomplete : on reinstalle (avant, l'app
         la declarait « a jour » et restait cassee indefiniment)."""
@@ -193,7 +211,7 @@ class TestReinstallation:
         monkeypatch.setattr(updater, "_inject_path", lambda d: installed.append(d))
 
         results = []
-        done = __import__("threading").Event()
+        done = threading.Event()
 
         def on_done(status, info):
             results.append((status, info))
@@ -269,7 +287,7 @@ class TestSolveurEjs:
         monkeypatch.setattr(updater, "get_latest_version", lambda: FAKE_VERSION)
 
         results = []
-        done = __import__("threading").Event()
+        done = threading.Event()
 
         def on_done(status, info):
             results.append((status, info))
@@ -297,7 +315,7 @@ class TestSolveurEjs:
         monkeypatch.setattr(updater, "_download_wheel", hors_ligne)
 
         results = []
-        done = __import__("threading").Event()
+        done = threading.Event()
 
         def on_done(status, info):
             results.append((status, info))

@@ -6,6 +6,7 @@ import sys
 import time
 import uuid
 import webbrowser
+from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -328,7 +329,8 @@ class MainWindow(wx.Frame):
         self._gauge_dl_id: str | None = None
         # Mise à jour yt-dlp en cours au démarrage → bloquer les téléchargements
         self._updater_running: bool = True
-        self._pending_downloads: list[tuple[str, str, str | None, str | None, str | None]] = []
+        self.mi_update_ydl.Enable(False)
+        self._pending_downloads: list[Callable[[], None]] = []
         # Nouveautes d'abonnements relevees au demarrage, en attente que
         # l'utilisateur ouvre la fenetre (Ctrl+B).
         self._pending_new_items: dict = {}
@@ -1079,6 +1081,7 @@ class MainWindow(wx.Frame):
             entry.url,
             format_spec=entry.format_spec or "auto",
             format_id=entry.format_id,
+            title_hint=entry.title or None,
         )
 
     def _retry_with_cookies(self, download_id: str) -> None:
@@ -2470,39 +2473,44 @@ class MainWindow(wx.Frame):
             if url is None:
                 return
 
-        # Si la mise à jour yt-dlp est en cours, mettre en attente
+        # Garder l'ajout complet en mémoire, y compris les options de la
+        # fenêtre. La reprise ne redemande pas le choix vidéo ou playlist.
+        def add_to_queue() -> None:
+            dl_id = self._queue.add(url, format_spec=format_spec, format_id=format_id,
+                                    audio_groups=audio_groups,
+                                    prefetched_info=prefetched_info,
+                                    referer=referer, cookies=cookies,
+                                    playlist_title=playlist_title,
+                                    playlist_number=playlist_number,
+                                    skip_info=skip_info,
+                                    subtitles_override=subtitles_override,
+                                    section=section,
+                                    title_hint=title_hint)
+            self.download_list.add_item(dl_id, url, site="—",
+                                        fmt=self._format_label(format_spec, track_label))
+            # Stocker pour retry et rapport d'erreur
+            self._dl_data[dl_id] = {
+                "url": url, "format_spec": format_spec, "format_id": format_id,
+                "audio_groups": audio_groups, "track_label": track_label,
+                "referer": referer, "cookies": cookies, "site": "",
+                "playlist_title": playlist_title, "playlist_number": playlist_number,
+                "title_hint": title_hint,
+            }
+            self._dl_data["__last_fmt__"] = format_spec
+            self.set_count(self.download_list.count())
+            self.set_status(_("URL ajoutée : {url}").format(url=url))
+
         if self._updater_running:
-            self._pending_downloads.append(
-                (url, format_spec, format_id, playlist_title, title_hint))
+            self._pending_downloads.append(add_to_queue)
             self.set_status(_("URL en file d'attente — mise à jour yt-dlp en cours…"))
-            speech.speak(
-                _("URL ajoutée. Le téléchargement démarrera après la mise à jour de yt-dlp."),
-                interrupt=False,
-            )
+            if announce:
+                speech.speak(
+                    _("URL ajoutée. Le téléchargement démarrera après la mise à jour de yt-dlp."),
+                    interrupt=False,
+                )
             return
-        dl_id = self._queue.add(url, format_spec=format_spec, format_id=format_id,
-                                audio_groups=audio_groups,
-                                prefetched_info=prefetched_info,
-                                referer=referer, cookies=cookies,
-                                playlist_title=playlist_title,
-                                playlist_number=playlist_number,
-                                skip_info=skip_info,
-                                subtitles_override=subtitles_override,
-                                section=section,
-                                title_hint=title_hint)
-        self.download_list.add_item(dl_id, url, site="—",
-                                    fmt=self._format_label(format_spec, track_label))
-        # Stocker pour retry et rapport d'erreur
-        self._dl_data[dl_id] = {
-            "url": url, "format_spec": format_spec, "format_id": format_id,
-            "audio_groups": audio_groups, "track_label": track_label,
-            "referer": referer, "cookies": cookies, "site": "",
-            "playlist_title": playlist_title, "playlist_number": playlist_number,
-            "title_hint": title_hint,
-        }
-        self._dl_data["__last_fmt__"] = format_spec
-        self.set_count(self.download_list.count())
-        self.set_status(_("URL ajoutée : {url}").format(url=url))
+
+        add_to_queue()
         if announce:
             speech.speak(_("Ajouté à la file."), interrupt=False)
 
@@ -3336,6 +3344,9 @@ class MainWindow(wx.Frame):
             self.check_app_update_at_startup()
 
     def _on_update_ytdlp(self, _event) -> None:
+        if self._updater_running:
+            return
+        self._updater_running = True
         self.set_status(_("Vérification de la version yt-dlp…"))
         speech.speak(_("Vérification en cours."))
         self.mi_update_ydl.Enable(False)
@@ -3573,10 +3584,23 @@ class MainWindow(wx.Frame):
         self.mi_update_ydl.Enable(True)
         self._updater_running = False
 
-        if not from_menu:
-            # Démarrage : complètement silencieux, on débloque juste les téléchargements
-            return
+        # La vérification au démarrage reste silencieuse, mais les demandes
+        # en attente doivent repartir dans tous les cas, même après un échec.
+        if from_menu:
+            self._show_ytdlp_update_result(status, info)
 
+        pending, self._pending_downloads = self._pending_downloads, []
+        if pending:
+            n = len(pending)
+            if n > 1:
+                msg = _("Démarrage de {count} téléchargements en attente.").format(count=n)
+            else:
+                msg = _("Démarrage de {count} téléchargement en attente.").format(count=n)
+            speech.speak(msg, interrupt=False)
+            for add_to_queue in pending:
+                add_to_queue()
+
+    def _show_ytdlp_update_result(self, status: str, info: str) -> None:
         # Déclenchement manuel depuis le menu
         if status == "up_to_date":
             self.set_status(_("yt-dlp est à jour. Version {version}.").format(version=info))
@@ -3613,20 +3637,6 @@ class MainWindow(wx.Frame):
 
         # Remettre le focus sur la liste pour NVDA (déféré pour laisser wx nettoyer les modaux)
         wx.CallAfter(self.download_list.SetFocus)
-
-        # Démarrer les téléchargements mis en attente pendant la mise à jour
-        if self._pending_downloads:
-            pending = self._pending_downloads[:]
-            self._pending_downloads.clear()
-            n = len(pending)
-            if n > 1:
-                msg = _("Démarrage de {count} téléchargements en attente.").format(count=n)
-            else:
-                msg = _("Démarrage de {count} téléchargement en attente.").format(count=n)
-            speech.speak(msg, interrupt=False)
-            for url, fmt, fid, plt, hint in pending:
-                self._enqueue_url(url, fmt, fid, playlist_title=plt,
-                                  title_hint=hint)
 
     def set_status(self, message: str) -> None:
         """Met à jour le premier panneau de la barre de statut (lu par NVDA)."""

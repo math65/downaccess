@@ -154,7 +154,7 @@ def check_and_update(on_done=None) -> None:
       - ("installed", version)   → installé pour la première fois
       - ("error",     message)   → échec
     """
-    def _run():
+    def _check() -> tuple[str, str]:
         target = get_ytdlp_dir()
         first_install = not target.exists()
 
@@ -164,13 +164,8 @@ def check_and_update(on_done=None) -> None:
         if latest is None:
             # Pas de connexion ou erreur PyPI
             if current:
-                # yt-dlp est là, on peut continuer sans mise à jour
-                if on_done:
-                    on_done("up_to_date", current)
-            else:
-                if on_done:
-                    on_done("error", _("Impossible de vérifier la version (connexion indisponible)."))
-            return
+                return "up_to_date", current
+            return "error", _("Impossible de vérifier la version (connexion indisponible).")
 
         # Comparaison numerique (pas lexicographique) : les versions nightly
         # '2026.6.30.234726.dev0' doivent se comparer composant par composant,
@@ -184,43 +179,45 @@ def check_and_update(on_done=None) -> None:
             # yt-dlp est a jour, mais son solveur l'est-il ? Repare les copies
             # installees avant que l'updater ne s'occupe de yt-dlp-ejs.
             _ensure_ejs_quietly(target)
-            if on_done:
-                on_done("up_to_date", current)
-            return
+            return "up_to_date", current
 
         # Installation ou mise à jour nécessaire
         target.mkdir(parents=True, exist_ok=True)
+        if getattr(sys, "frozen", False):
+            # En frozen (PyInstaller), sys.executable == DownAccess.exe :
+            # lancer "DownAccess.exe -m pip ..." ne lance PAS pip, ça relance
+            # l'application (boucle de demarrage + instances multiples). On
+            # telecharge et extrait directement le wheel yt-dlp (zip pur Python).
+            _install_wheel(target, latest)
+        else:
+            # --pre + version exacte : force le nightly (pip sans --pre
+            # installerait le stable et bouclerait a chaque demarrage).
+            result = subprocess.run(
+                [
+                    sys.executable, "-m", "pip", "install", "--pre",
+                    f"yt-dlp=={latest}",
+                    "--target", str(target),
+                    "--quiet", "--no-warn-script-location",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            if result.returncode != 0:
+                raise RuntimeError(result.stderr.strip() or _("Erreur inconnue."))
+        _inject_path(target)
+        _cleanup_old_dist_info(target, latest)
+        _ensure_ejs_quietly(target)
+        return ("installed" if first_install else "updated"), latest
+
+    def _run():
+        # La file attend ce signal même si la vérification échoue avant
+        # l'installation (par exemple, dossier AppData inaccessible).
         try:
-            if getattr(sys, "frozen", False):
-                # En frozen (PyInstaller), sys.executable == DownAccess.exe :
-                # lancer "DownAccess.exe -m pip ..." ne lance PAS pip, ça relance
-                # l'application (boucle de demarrage + instances multiples). On
-                # telecharge et extrait directement le wheel yt-dlp (zip pur Python).
-                _install_wheel(target, latest)
-            else:
-                # --pre + version exacte : force le nightly (pip sans --pre
-                # installerait le stable et bouclerait a chaque demarrage).
-                result = subprocess.run(
-                    [
-                        sys.executable, "-m", "pip", "install", "--pre",
-                        f"yt-dlp=={latest}",
-                        "--target", str(target),
-                        "--quiet", "--no-warn-script-location",
-                    ],
-                    capture_output=True,
-                    text=True,
-                )
-                if result.returncode != 0:
-                    raise RuntimeError(result.stderr.strip() or _("Erreur inconnue."))
-            _inject_path(target)
-            _cleanup_old_dist_info(target, latest)
-            _ensure_ejs_quietly(target)
-            status = "installed" if first_install else "updated"
-            if on_done:
-                on_done(status, latest)
+            status, info = _check()
         except Exception as exc:
-            if on_done:
-                on_done("error", str(exc))
+            status, info = "error", str(exc)
+        if on_done:
+            on_done(status, info)
 
     threading.Thread(target=_run, daemon=True).start()
 
