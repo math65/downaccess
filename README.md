@@ -1,7 +1,10 @@
 # DownAccess
 
-Téléchargeur vidéo et audio Windows, **100 % accessible NVDA**.
-Équivalent de [Downie](https://software.charliemonroe.net/downie/) pour macOS.
+Téléchargeur vidéo et audio pour Windows 64 bits, conçu pour le clavier et les lecteurs d’écran NVDA et JAWS.
+
+[Télécharger la version stable](https://github.com/math65/downaccess/releases/latest) · [Guide en français](docs/guide.md) · [English user guide](docs/guide.en.md)
+
+Ouvrez **DownAccess-Setup.exe** et suivez les étapes de l’assistant. L’installation se fait dans votre compte Windows, sans droits administrateur. Pour vérifier votre version, ouvrez le menu **Aide** puis **À propos de DownAccess**.
 
 ---
 
@@ -20,11 +23,9 @@ Téléchargeur vidéo et audio Windows, **100 % accessible NVDA**.
 
 ## Accessibilité NVDA
 
-DownAccess est conçu pour être 100 % utilisable avec NVDA :
-
 - Contrôles wxPython natifs (MSAA / UIA)
 - Annonces vocales via [accessible_output2](https://github.com/accessibleapps/accessible_output2) (pas de notifications Windows)
-- Jalons de progression annoncés (25 / 50 / 75 %)
+- Barre de progression native, avec annonces selon les réglages de NVDA
 - Ordre Tab logique sur tous les dialogues
 - Cases à cocher natives dans les listes (ListCtrl + EnableCheckBoxes)
 - Raccourcis clavier complets
@@ -38,7 +39,10 @@ DownAccess est conçu pour être 100 % utilisable avec NVDA :
 | `Ctrl+G` | Extraction guidée (navigateur intégré) |
 | `Ctrl+V` | Coller URL depuis le presse-papiers |
 | `Ctrl+Shift+V` | Activer/désactiver la surveillance du presse-papiers |
-| `F5` | Démarrer la file |
+| `Ctrl+B` | Gérer les abonnements |
+| `Ctrl+H` | Consulter l’historique |
+| `Ctrl+I` | Consulter l’état de la file |
+| `F5` | Démarrer la file ou lever la pause anti-robot |
 | `Espace` | Pause / Reprendre |
 | `Suppr` | Annuler / Supprimer |
 | `F2` | Réessayer |
@@ -50,13 +54,13 @@ DownAccess est conçu pour être 100 % utilisable avec NVDA :
 
 ## Installation (développement)
 
-**Prérequis :** [UV](https://docs.astral.sh/uv/) (gestionnaire de paquets Python). UV installe automatiquement la bonne version de Python (3.14, cf. `.python-version`).
+**Prérequis :** Windows 64 bits et [UV](https://docs.astral.sh/uv/) (gestionnaire de paquets Python). UV installe automatiquement la bonne version de Python (3.14, cf. `.python-version`).
 
 ```bash
-git clone https://github.com/votre-compte/downaccess.git
+git clone https://github.com/math65/downaccess.git
 cd downaccess
 
-uv sync               # crée .venv + installe toutes les dépendances (lock reproductible)
+uv sync --frozen      # crée .venv + installe toutes les dépendances (lock reproductible)
 uv run python main.py # lance l'application
 ```
 

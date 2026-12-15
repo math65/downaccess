@@ -388,7 +388,7 @@ wheels = [
 
 [[package]]
 name = "downaccess"
-version = "0.1.23"
+version = "0.2.12"
 source = { virtual = "." }
 dependencies = [
     { name = "accessible-output2" },

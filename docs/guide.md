@@ -433,7 +433,7 @@ La file se présente sous la forme d'un tableau natif, parfaitement lu par NVDA 
 
 #### Note d'accessibilité
 
-Quand un téléchargement est ajouté, sa ligne est automatiquement sélectionnée : votre lecteur d'écran l'annonce aussitôt. Pour parcourir le tableau, utilisez les flèches Haut et Bas pour passer d'une ligne à l'autre : votre lecteur d'écran lit la ligne entière. Les flèches Gauche et Droite détaillent ensuite la ligne, une colonne à la fois : votre lecteur d'écran annonce par exemple « Statut : Terminé » ou « Taille : 1,2 Go ». Sur une nouvelle ligne, la flèche Droite repart du titre et la flèche Gauche commence par la dernière colonne. Sous la liste, une barre de progression suit le téléchargement actif et la barre de statut, en bas de la fenêtre, affiche les messages importants.
+Un ajout automatique ou en lot conserve votre sélection si la liste contient déjà des éléments. Pour parcourir le tableau, utilisez les flèches Haut et Bas pour passer d'une ligne à l'autre : votre lecteur d'écran lit la ligne entière. Les flèches Gauche et Droite détaillent ensuite la ligne, une colonne à la fois : votre lecteur d'écran annonce par exemple « Statut : Terminé » ou « Taille : 1,2 Go ». Sur une nouvelle ligne, la flèche Droite repart du titre et la flèche Gauche commence par la dernière colonne. Sous la liste, une barre de progression suit le téléchargement actif et la barre de statut, en bas de la fenêtre, affiche les messages importants.
 
 #### Les statuts possibles
 
@@ -594,6 +594,8 @@ Ce dernier point mérite un mot. Si vous vous êtes abonné sans cocher le rattr
 Enregistrer ne perd rien : DownAccess garde la mémoire de ce que vous avez déjà vu (sauf, bien sûr, si vous demandez le rattrapage). C'est tout l'intérêt de modifier plutôt que de se désabonner puis de se réabonner, ce qui vous ferait tout reproposer.
 
 ### Voir les nouveautés
+
+Si un ancien abonnement avait atteint la limite de 500 épisodes mémorisés, la première liste de nouveautés peut inclure des épisodes anciens. DownAccess vous laisse vérifier la sélection avant de reprendre le téléchargement automatique. Décochez les épisodes déjà récupérés, ou choisissez de tout marquer comme vu si vous avez déjà tout téléchargé.
 
 Au lancement, DownAccess relève discrètement vos abonnements. Rien ne s'affiche, rien ne vous interrompt : le nombre de nouveautés apparaît simplement dans l'entrée de menu, qui devient par exemple **Abonnements (3 nouveautés)...**. Tout ce comportement se règle dans les préférences, onglet **Abonnements** : vous pouvez demander que la fenêtre des nouveautés s'ouvre directement au démarrage, vous les faire annoncer vocalement, espacer le relevé à une fois par jour, ou le désactiver.
 
@@ -929,6 +931,8 @@ Une fois vos réglages terminés, choisissez **Enregistrer** pour les conserver,
 
 ## Mises à jour
 
+Pour connaître la version installée, ouvrez le menu **Aide**, puis **À propos de DownAccess**. Pendant une mise à jour, le focus se place sur le bouton **Annuler**. Vous pouvez encore annuler pendant la vérification du fichier, jusqu’au lancement de l’installeur.
+
 DownAccess se maintient à jour tout seul. Vous n'avez normalement rien à faire : l'application et son moteur de téléchargement (yt-dlp) vérifient les nouvelles versions au démarrage, en silence. Ce chapitre vous explique ce qui se passe automatiquement et comment lancer une vérification vous-même si vous le souhaitez.
 
 Deux éléments se mettent à jour séparément :
@@ -1091,6 +1095,8 @@ DownAccess respecte plusieurs principes qui garantissent une expérience fluide 
 Quand vous lancez DownAccess et que la liste est vide, le focus se place sur un message d'accueil. Votre lecteur d'écran le lit directement : il vous rappelle comment ajouter une URL (par le menu Fichier, en la collant depuis le presse-papiers, en faisant un glisser-déposer de texte sur la fenêtre, ou en utilisant la recherche).
 
 #### La barre de progression
+
+NVDA peut annoncer les pourcentages, émettre des bips ou rester silencieux selon vos réglages. Pour connaître l’état de la file à tout moment, appuyez sur **Ctrl+I**. Dans la liste, vous pouvez également utiliser les commandes de tableau de NVDA, **Ctrl+Alt+flèches**, pour lire les cellules.
 
 La progression du téléchargement en cours est affichée dans une barre dédiée, lisible par votre lecteur d'écran. Vous n'avez pas besoin d'annonces vocales répétées : il vous suffit de consulter cette barre quand vous le souhaitez. Si vous sélectionnez un autre téléchargement dans la liste, la barre suit celui que vous avez choisi.
 

@@ -22,7 +22,7 @@ Prérequis :
 
 Étapes (ordre important — la version DOIT être bumpée AVANT le build,
 sinon l'auto-update boucle car l'exe contiendrait l'ancienne version) :
-  1. Bumpe la version dans app/version.py et installer/downaccess.iss
+  1. Synchronise la version de l’application, du projet et de l’installeur
   2. Lance scripts/build.py (PyInstaller + smoke test)
   3. Lance Inno Setup → installer_output/DownAccess-Setup.exe
   4. Calcule SHA-256 de l'installeur → DownAccess-Setup.exe.sha256
@@ -39,6 +39,8 @@ ROOT         = Path(__file__).parent.parent
 EXE          = ROOT / "dist" / "DownAccess" / "DownAccess.exe"
 VERSION_PY   = ROOT / "app" / "version.py"
 ISS_FILE     = ROOT / "installer" / "downaccess.iss"
+PROJECT      = ROOT / "pyproject.toml"
+LOCKFILE     = ROOT / "uv.lock"
 INSTALLER    = ROOT / "installer_output" / "DownAccess-Setup.exe"
 SHA_FILE     = ROOT / "installer_output" / "DownAccess-Setup.exe.sha256"
 BUILD_PY     = ROOT / "scripts" / "build.py"
@@ -171,6 +173,33 @@ def _tag_exists(tag: str) -> bool:
     return r.returncode == 0
 
 
+def _valid_version(version: str) -> bool:
+    # Les ressources Windows stockent chaque composante sur 16 bits.
+    return bool(re.fullmatch(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}", version)
+                and all(int(part) <= 65535 for part in version.split(".")))
+
+
+def _version_files(version: str) -> dict[Path, str]:
+    """Prépare toutes les modifications avant d'écrire. Ne pas résoudre les
+    dépendances de nouveau ni changer les versions des autres paquets."""
+    if not _valid_version(version):
+        raise ValueError(f"Version invalide : {version}")
+    contents = {}
+    for path, prefix in (
+        (VERSION_PY, '__version__ = '),
+        (ISS_FILE, '#define DownAccessVersion '),
+        (PROJECT, '[project]\nname = "downaccess"\nversion = '),
+        (LOCKFILE, '[[package]]\nname = "downaccess"\nversion = '),
+    ):
+        pattern = rf'^{re.escape(prefix)}"[0-9.]+"'
+        content, count = re.subn(pattern, f'{prefix}"{version}"',
+                                 path.read_text(encoding="utf-8"), flags=re.MULTILINE)
+        if count != 1:
+            raise ValueError(f"Version absente ou ambiguë dans {path.name}")
+        contents[path] = content
+    return contents
+
+
 def precheck(version: str) -> int:
     """Refuse une publication mal preparee AVANT de construire quoi que ce soit.
 
@@ -179,7 +208,7 @@ def precheck(version: str) -> int:
     version etait pousse, puis `gh release create` echouait.
     """
     step(f"Controle prealable de la version {version}...")
-    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+    if not _valid_version(version):
         print(f"  ERR Version invalide : '{version}' (attendu : 0.2.9)")
         return 1
     if _tag_exists(f"v{version}"):
@@ -191,7 +220,7 @@ def precheck(version: str) -> int:
     for rn in (ROOT / "RELEASE_NOTES.md", ROOT / "RELEASE_NOTES.en.md"):
         if rn.exists():
             first = rn.read_text(encoding="utf-8").strip().splitlines()[:1]
-            if not first or f"DownAccess {version}" not in first[0]:
+            if first != [f"## DownAccess {version}"]:
                 print(f"  ERR {rn.name} ne commence pas par « ## DownAccess {version} » :"
                       " notes de version pas a jour ?")
                 return 1
@@ -203,15 +232,9 @@ def build(version: str) -> int:
     """Bump, build PyInstaller, installeur et SHA-256. Ne publie rien."""
     # 1. Bumper version AVANT le build (l'exe doit contenir la nouvelle version)
     step(f"Bump version -> {version}...")
-    content = VERSION_PY.read_text(encoding="utf-8")
-    content = re.sub(r'__version__\s*=\s*"[^"]+"', f'__version__ = "{version}"', content)
-    VERSION_PY.write_text(content, encoding="utf-8")
-    ok(f"app/version.py -> {version}")
-
-    content = ISS_FILE.read_text(encoding="utf-8")
-    content = re.sub(r'AppVersion=[\d.]+', f'AppVersion={version}', content)
-    ISS_FILE.write_text(content, encoding="utf-8")
-    ok(f"installer/downaccess.iss -> {version}")
+    for path, content in _version_files(version).items():
+        path.write_text(content, encoding="utf-8")
+        ok(f"{path.name} -> {version}")
 
     # 2. Build (PyInstaller + smoke test)
     step("Build PyInstaller...")
@@ -253,6 +276,14 @@ def publish(version: str) -> int:
 
     if precheck(version):
         return 1
+    versions = _version_files(version)
+    for path, expected in versions.items():
+        if path.read_text(encoding="utf-8") != expected:
+            print(f"  ERR {path.name} ne correspond pas à la version {version}")
+            return 1
+    if SHA_FILE.read_text(encoding="utf-8").strip() != f"{_file_sha256(INSTALLER)}  {INSTALLER.name}":
+        print("  ERR L'installeur et son empreinte ne correspondent pas.")
+        return 1
 
     # Les notes AVANT le commit de version : en repli sur git log, elles
     # listent les commits depuis le dernier tag.
@@ -265,7 +296,7 @@ def publish(version: str) -> int:
     ok("Release notes generees")
 
     step("Commit et push...")
-    run(["git", "add", str(VERSION_PY), str(ISS_FILE)], cwd=ROOT)
+    run(["git", "add", *map(str, versions)], cwd=ROOT)
     # Version deja bumpee et commitee a la main : rien a commiter, et
     # `git commit` echouerait (code 1).
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
@@ -300,6 +331,9 @@ def main() -> int:
         return 1
 
     version = args[0].lstrip("v")
+    if not _valid_version(version):
+        print(f"  ERR Version invalide : {version}")
+        return 1
     if "--check" in flags:
         return precheck(version)
     # Publication complete depuis le PC : controler avant de construire.

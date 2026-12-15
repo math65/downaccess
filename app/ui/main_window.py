@@ -36,6 +36,7 @@ def _classify_search_entry(entry: dict, site_prefix: str) -> str:
         return "channel"
     return "video"
 
+from app.version import __version__
 from app.core import queue_store
 from app.core import settings as cfg
 from app.core import speech
@@ -203,9 +204,9 @@ class _AppDownloadDialog(wx.Frame):
         """Enregistre la fonction à appeler pour demander l'annulation."""
         self._cancel_handler = handler
 
-    def focus_gauge(self) -> None:
-        """Donne le focus à la gauge pour que NVDA suive la progression."""
-        self._gauge.SetFocus()
+    def focus_cancel(self) -> None:
+        """NVDA suit la jauge sans focus. Laisser Annuler accessible au clavier."""
+        self._btn_cancel.SetFocus()
 
     def update(self, percent: float) -> None:
         pct = int(min(max(percent, 0), 100))
@@ -522,7 +523,7 @@ class MainWindow(wx.Frame):
 
         if result == wx.ID_CANCEL:
             # « Plus tard » : rien n'est marque, tout ressortira au prochain releve.
-            wx.CallAfter(self.download_list.SetFocus)
+            wx.CallAfter(self._focus_queue)
             return
 
         default_fmt = self.settings.get("post_processing", "auto")
@@ -546,7 +547,7 @@ class MainWindow(wx.Frame):
         subs_mod.save(subs_list)
         self._pending_new_items = {}
         self._update_subscriptions_label(0)
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
 
     def _update_subscriptions_label(self, count: int) -> None:
         """Affiche le nombre de nouveautes directement dans l'entree de menu :
@@ -707,7 +708,7 @@ class MainWindow(wx.Frame):
 
         self.download_list.PopupMenu(menu)
         menu.Destroy()
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
 
     def _on_show_transcript(self, url: str, title: str) -> None:
         """Recupere les sous-titres du media et les affiche en texte lisible.
@@ -740,7 +741,7 @@ class MainWindow(wx.Frame):
         dlg = TranscriptDialog(self, title, text, language)
         dlg.ShowModal()
         dlg.Destroy()
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
 
     def _on_transcript_failed(self, message: str) -> None:
         self.set_status(_("Transcription indisponible."))
@@ -751,7 +752,7 @@ class MainWindow(wx.Frame):
               "refuse parfois temporairement.\n\nDétail : {error}").format(
                   error=message[:300]),
             _("Transcription indisponible"), wx.OK | wx.ICON_INFORMATION, self)
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
 
     def _on_open_in_amc(self, filepath: str) -> None:
         """Ouvre le fichier dans Access Media Converter, ou guide l'installation."""
@@ -759,7 +760,7 @@ class MainWindow(wx.Frame):
             self.set_status(_("Ouverture dans Access Media Converter…"))
         else:
             self._prompt_amc_not_installed()
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
 
     def _maybe_handoff_to_amc(self, dl_data: dict) -> None:
         """Si le téléchargement a été fait en mode « Ouvrir avec AMC », passe le
@@ -990,7 +991,7 @@ class MainWindow(wx.Frame):
                 echecs[0].download_id, error_summary.report_summary(groupes),
                 groups=groupes)
         else:
-            wx.CallAfter(self.download_list.SetFocus)
+            wx.CallAfter(self._focus_queue)
 
     def _on_queue_held(self, folder: str) -> None:
         """Le dossier de telechargement est introuvable : la file s'arrete.
@@ -1085,7 +1086,7 @@ class MainWindow(wx.Frame):
         options.pop("format_id", None)
         self._enqueue_url(data["url"], "mp3", **options)
         self.set_status(_("Téléchargement relancé en MP3."))
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
 
     def _log_history(self, dl_data: dict, status: str, error: str = "") -> None:
         """Enregistre une entrée d'historique pour ce téléchargement."""
@@ -1178,7 +1179,7 @@ class MainWindow(wx.Frame):
         if wants:
             self._open_guided_login(download_id)
         else:
-            wx.CallAfter(self.download_list.SetFocus)
+            wx.CallAfter(self._focus_queue)
 
     def _open_guided_login(self, download_id: str) -> None:
         """Ouvre le dialogue de connexion guidée (minimal) sur le site, puis
@@ -1203,7 +1204,7 @@ class MainWindow(wx.Frame):
             self._propose_remember_cookie_site(url)
             self._retry_with_cookies(download_id)
         else:
-            wx.CallAfter(self.download_list.SetFocus)
+            wx.CallAfter(self._focus_queue)
 
     def _login_failed_after_attempt(self, download_id: str) -> None:
         """La connexion a été faite mais le téléchargement échoue toujours :
@@ -1228,7 +1229,7 @@ class MainWindow(wx.Frame):
         if retry:
             self._open_guided_login(download_id)
         else:
-            wx.CallAfter(self.download_list.SetFocus)
+            wx.CallAfter(self._focus_queue)
 
     def _propose_remember_cookie_site(self, url: str) -> None:
         """Après une connexion réussie, mémorise le site silencieusement :
@@ -1304,7 +1305,7 @@ class MainWindow(wx.Frame):
         if do_update:
             self._on_update_app(None)
         else:
-            wx.CallAfter(self.download_list.SetFocus)
+            wx.CallAfter(self._focus_queue)
 
     def _diagnostic_rerun(self, url, format_spec, format_id, referer, cookies,
                           error_message, stop_evt, pause_evt, data=None):
@@ -2693,7 +2694,7 @@ class MainWindow(wx.Frame):
                 )
             else:
                 self.set_status(_("Choix de piste audio annulé."))
-                wx.CallAfter(self.download_list.SetFocus)
+                wx.CallAfter(self._focus_queue)
 
     def _on_open_folder(self, _event) -> None:
         self._open_download_folder()
@@ -3012,7 +3013,7 @@ class MainWindow(wx.Frame):
                                wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
 
     def _on_import_urls(self, _event) -> None:
         """Importe un fichier texte contenant des URLs (une par ligne)."""
@@ -3235,7 +3236,7 @@ class MainWindow(wx.Frame):
                 self._app_dl_progress_dlg = _AppDownloadDialog(self, info)
                 self._app_dl_progress_dlg.Show()
                 self._app_dl_progress_dlg.Raise()
-                self._app_dl_progress_dlg.focus_gauge()
+                self._app_dl_progress_dlg.focus_cancel()
                 update_started = True
                 cancel_handler = app_updater.download_and_install(
                     new_version=info,
@@ -3260,7 +3261,7 @@ class MainWindow(wx.Frame):
             )
         # Ne pas voler le focus au dialogue de progression s'il vient d'ouvrir
         if not update_started:
-            wx.CallAfter(self.download_list.SetFocus)
+            wx.CallAfter(self._focus_queue)
 
     def _on_app_dl_progress(self, percent: float, eta_seconds: int | None = None) -> None:
         self.set_status(_("Téléchargement de la mise à jour… {percent} %").format(percent=int(percent)))
@@ -3279,6 +3280,7 @@ class MainWindow(wx.Frame):
             _("Impossible de télécharger la mise à jour :\n\n{error}").format(error=message),
             _("Erreur de mise à jour"), wx.OK | wx.ICON_ERROR, self,
         )
+        wx.CallAfter(self._focus_queue)
 
     def _on_app_dl_cancelled(self) -> None:
         """Le téléchargement de la mise à jour a été annulé par l'utilisateur :
@@ -3290,7 +3292,7 @@ class MainWindow(wx.Frame):
             self._app_dl_progress_dlg = None
         self.set_status(_("Mise à jour annulée."))
         speech.speak(_("Mise à jour annulée."))
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
 
     def check_app_update_at_startup(self) -> None:
         """Vérification silencieuse au démarrage — annonce seulement si mise à jour dispo."""
@@ -3411,14 +3413,14 @@ class MainWindow(wx.Frame):
     def _on_about(self, _event) -> None:
         wx.MessageBox(
             _(
-                "DownAccess\n\n"
-                "Téléchargeur vidéo/audio Windows,\n"
-                "entièrement accessible avec NVDA.\n\n"
+                "DownAccess {version}\n\n"
+                "Téléchargeur vidéo et audio pour Windows, conçu pour NVDA.\n\n"
                 "Propulsé par yt-dlp et ffmpeg."
-            ),
+            ).format(version=__version__),
             _("À propos de DownAccess"),
-            wx.OK | wx.ICON_INFORMATION,
+            wx.OK | wx.ICON_INFORMATION, self,
         )
+        wx.CallAfter(self._focus_queue)
 
     # ------------------------------------------------------------------
     # Conservation de la file (queue.json)
@@ -3643,8 +3645,8 @@ class MainWindow(wx.Frame):
                 self,
             )
 
-        # Remettre le focus sur la liste pour NVDA (déféré pour laisser wx nettoyer les modaux)
-        wx.CallAfter(self.download_list.SetFocus)
+        # Attendre la fermeture des fenêtres modales avant de rétablir le focus.
+        wx.CallAfter(self._focus_queue)
 
     def set_status(self, message: str) -> None:
         """Met à jour le premier panneau de la barre de statut (lu par NVDA)."""

@@ -35,6 +35,7 @@ class FausseFenetre:
         self._queue.add.side_effect = ("un", "deux")
         self._dl_data = {}
         self.download_list = Mock()
+        self._focus_queue = Mock()
         self.mi_update_ydl = Mock()
         self.set_status = Mock()
         self.set_count = Mock()

@@ -3,6 +3,7 @@
 Spec PyInstaller pour DownAccess.
 Build : uv run pyinstaller downaccess.spec  (ou : uv run python scripts/build.py)
 """
+import runpy
 import sys
 from pathlib import Path
 
@@ -50,6 +51,16 @@ YTDLP_STAMP = Path('build') / 'ytdlp_bundled.txt'
 YTDLP_STAMP.parent.mkdir(parents=True, exist_ok=True)
 YTDLP_STAMP.write_text(importlib.metadata.version('yt-dlp'), encoding='utf-8')
 STAMP_DATAS = [(str(YTDLP_STAMP), '.')]   # -> _internal/ytdlp_bundled.txt
+
+# Même version dans les propriétés Windows et dans l'application.
+app_version = runpy.run_path("app/version.py")["__version__"]
+version_file = Path("build/version_info.txt")
+version_file.write_text(
+    Path("version_info.txt").read_text(encoding="utf-8").format(
+        version=app_version, version_tuple=app_version.replace(".", ", ")
+    ),
+    encoding="utf-8",
+)
 
 a = Analysis(
     ['main.py'],
@@ -122,7 +133,7 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     # icon='assets/icon.ico',  # Décommenter quand l'icône sera créée
-    version='version_info.txt',
+    version=str(version_file.resolve()),
 )
 
 coll = COLLECT(

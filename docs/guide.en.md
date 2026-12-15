@@ -433,7 +433,7 @@ The queue appears as a native table, fully read by NVDA and JAWS. Each row corre
 
 #### Accessibility note
 
-When a download is added, its row is automatically selected: your screen reader announces it right away. To move through the table, use the Up and Down arrows to go from one row to another: your screen reader reads the whole row. The Left and Right arrows then go through the row one column at a time: your screen reader says, for example, "Status: Finished" or "Size: 1.2 GB". On a new row, Right arrow starts again from the title and Left arrow starts with the last column. Below the list, a progress bar tracks the active download, and the status bar at the bottom of the window shows important messages.
+Automatic and batch additions keep your current selection when the queue already contains items. To move through the table, use the Up and Down arrows to go from one row to another: your screen reader reads the whole row. The Left and Right arrows then go through the row one column at a time: your screen reader says, for example, "Status: Finished" or "Size: 1.2 GB". On a new row, Right arrow starts again from the title and Left arrow starts with the last column. Below the list, a progress bar tracks the active download, and the status bar at the bottom of the window shows important messages.
 
 #### The possible statuses
 
@@ -592,6 +592,8 @@ That last point deserves a word. If you subscribed without ticking catch-up, ear
 Saving loses nothing: DownAccess keeps track of what you have already seen (unless, of course, you ask for the catch-up). That is the point of changing a subscription rather than unfollowing and following again, which would offer you everything all over.
 
 ### Seeing what is new
+
+If an older subscription reached the limit of 500 remembered episodes, the first list of new items may include older episodes. DownAccess lets you review the selection before automatic downloads resume. Untick any episodes you already have, or choose **Mark all as seen** if you have them all.
 
 At startup, DownAccess quietly checks your subscriptions. Nothing appears, nothing interrupts you: the number of new items simply shows up in the menu entry, which becomes for example **Subscriptions (3 new)...**. All of this is configurable in the preferences, **Subscriptions** tab: you can ask for the new items window to open straight away at startup, have new items announced out loud, space the check out to once a day, or turn it off.
 
@@ -929,6 +931,8 @@ Once your settings are done, choose **Save** to keep them, or **Cancel** to clos
 
 ## Updates
 
+To check your installed version, open **Help**, then **About DownAccess**. During an update, focus moves to the **Cancel** button. You can still cancel while the file is being verified, until the installer starts.
+
 DownAccess keeps itself up to date on its own. You normally have nothing to do: the application and its download engine (yt-dlp) check for new versions at startup, silently. This chapter explains what happens automatically and how to run a check yourself if you wish.
 
 Two components are updated separately:
@@ -1091,6 +1095,8 @@ DownAccess follows several principles that guarantee a smooth experience with a 
 When you launch DownAccess and the list is empty, the focus is placed on a welcome message. Your screen reader reads it directly: it reminds you how to add a URL (through the File menu, by pasting it from the clipboard, by dragging and dropping text onto the window, or by using the search).
 
 #### The progress bar
+
+Depending on your settings, NVDA may speak percentages, beep, or remain silent. Press **Ctrl+I** at any time for the queue status. You can also use NVDA’s table commands, **Ctrl+Alt+arrow keys**, to read individual cells in the list.
 
 The progress of the current download is shown in a dedicated bar that your screen reader can read. You don't need repeated spoken announcements: you simply check this bar whenever you like. If you select a different download in the list, the bar follows the one you chose.
 

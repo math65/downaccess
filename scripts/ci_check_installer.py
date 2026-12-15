@@ -26,6 +26,8 @@ Avant cela, le ffmpeg installe est essaye pour de bon (fusion image + son,
 conversion en MP3) : le runner telecharge le ffmpeg le plus recent a chaque
 build, et « le fichier existe » ne dit pas qu'il fonctionne.
 """
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -38,6 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from app.core.updater import _version_key, is_install_complete
+from app.version import __version__
 
 STARTED = "yt-dlp effectif"
 START_TIMEOUT = 120    # s : premier lancement d'un exe PyInstaller + antivirus
@@ -129,6 +132,21 @@ def wait_ytdlp_complete(proc: subprocess.Popen, ytdlp_dir: Path) -> None:
     raise CheckFailed(f"yt-dlp toujours incomplet dans AppData apres {UPDATE_TIMEOUT} s")
 
 
+def check_windows_version(path: Path) -> None:
+    """Lire les propriétés du binaire lui-même, comme l'Explorateur."""
+    result = subprocess.run([
+        "powershell", "-NoProfile", "-Command",
+        "$v = (Get-Item -LiteralPath $env:DA_BINARY -ErrorAction Stop).VersionInfo; "
+        "$v.FileMajorPart,$v.FileMinorPart,$v.FileBuildPart,$v.FilePrivatePart -join '.'; "
+        "$v.ProductMajorPart,$v.ProductMinorPart,$v.ProductBuildPart,$v.ProductPrivatePart -join '.'",
+    ], env=dict(os.environ, DA_BINARY=str(path)), capture_output=True, text=True)
+    expected = f"{__version__}.0"
+    if result.returncode or result.stdout.splitlines() != [expected, expected]:
+        raise CheckFailed(f"{path.name} : versions Windows attendues {expected}, "
+                          f"obtenu {result.stdout!r} {result.stderr!r}")
+    ok(f"{path.name} : fichier et produit {expected}")
+
+
 def installed_version(ytdlp_dir: Path) -> str:
     versions = []
     for dist_info in ytdlp_dir.glob("yt_dlp-*.dist-info"):
@@ -188,6 +206,57 @@ def run_scenario(name: str, exe: Path, appdata: Path, body) -> None:
         kill_all()
 
 
+def check_upgrade(setup: Path, work: Path) -> None:
+    """Essai 1.0.0 uniquement, dans le profil jetable du runner Windows."""
+    step("4. Mise à niveau de la dernière 0.x vers la 1.0.0")
+    previous = work / "DownAccess-0.2.12.exe"
+    subprocess.run([
+        "curl.exe", "--fail", "--location", "--silent", "--show-error", "--retry", "2",
+        "--max-time", "180", "--output", str(previous),
+        "https://github.com/math65/downaccess/releases/download/v0.2.12/DownAccess-Setup.exe",
+    ], check=True)
+    with previous.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if digest != "c83c259d88080a036d4b70ddfbea5af965f13ce956c745f63a9e9c75b0d12a90":
+        raise CheckFailed("Empreinte de la 0.2.12 incorrecte")
+
+    folder = work / "upgrade"
+    profile = work / "appdata-upgrade"
+    data = profile / "DownAccess"
+    data.mkdir(parents=True)
+    fixtures = {
+        "settings.json": {"post_processing": "mp3", "subscriptions_check_on_start": False},
+        "history.json": {"version": 1, "entries": [
+            {"title": "Épisode témoin", "url": "https://example.org/1.mp3"}]},
+        "subscriptions.json": {"version": 1, "subscriptions": [
+            {"sub_id": "podcast", "title": "Journal", "seen_ids": ["1", "2"]}]},
+    }
+    for name, payload in fixtures.items():
+        (data / name).write_text(json.dumps(payload), encoding="utf-8")
+
+    exe = folder / "DownAccess.exe"
+    for package in (previous, setup):
+        subprocess.run([
+            str(package), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", f"/DIR={folder}",
+        ], check=True, timeout=180, env=dict(os.environ, APPDATA=str(profile)))
+        time.sleep(5)
+        kill_all()
+        if not exe.is_file():
+            raise CheckFailed(f"Installation impossible : {package.name}")
+        if package == previous:
+            before = hashlib.sha256(exe.read_bytes()).digest()
+        elif hashlib.sha256(exe.read_bytes()).digest() == before:
+            raise CheckFailed("L'exécutable n'a pas été remplacé")
+        run_scenario(f"Démarrage après {package.name}", exe, profile,
+                     lambda proc: wait_started(proc, profile))
+    check_windows_version(exe)
+    for name, expected in fixtures.items():
+        actual = json.loads((data / name).read_text(encoding="utf-8"))
+        if any(actual.get(key) != value for key, value in expected.items()):
+            raise CheckFailed(f"Données perdues après mise à niveau : {name}")
+    ok("0.2.12 → 1.0.0 : préférences, historique et abonnements conservés")
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__)
@@ -199,6 +268,7 @@ def main() -> int:
     install_dir = work / "app"
 
     step(f"Installation silencieuse de {setup.name}...")
+    check_windows_version(setup)
     kill_all()
     r = subprocess.run([
         str(setup), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
@@ -214,6 +284,7 @@ def main() -> int:
         print(f"  ERR installation echouee (code {r.returncode})")
         return 1
     ok(f"Installe dans {install_dir}")
+    check_windows_version(exe)
 
     bundled = (install_dir / "_internal" / "ytdlp_bundled.txt").read_text(
         encoding="utf-8").strip()
@@ -265,6 +336,9 @@ def main() -> int:
     run_scenario("3. Mise a jour interrompue (bug 0.2.8)", exe, broken, scenario_broken)
 
     print("\nOK  L'installeur demarre dans les 3 scenarios.")
+    if (__version__ == "1.0.0" and os.environ.get("GITHUB_ACTIONS") == "true"
+            and os.environ.get("PUBLIER") == "false"):
+        check_upgrade(setup, work)
     return 0
 
 

@@ -1,6 +1,6 @@
 [project]
 name = "downaccess"
-version = "0.1.23"            # informatif ; la version réelle vit dans app/version.py
+version = "0.2.12"  # synchronisée par scripts/release.py
 requires-python = ">=3.11"
 dependencies = [
     "wxPython>=4.2.0",
