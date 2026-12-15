@@ -341,9 +341,11 @@ class TestRoutageAuDemarrage:
 
         def _enqueue_url(self, url, fmt, **kw):
             self.enfilees.append((url, fmt))
+            return True
 
         def _save_queue_now(self):
             self.sauvegarde = list(self.enfilees)
+            return True
 
         def _update_subscriptions_label(self, n):
             self.compteur = n
@@ -386,6 +388,19 @@ class TestRoutageAuDemarrage:
         assert faux.compteur == 0
         assert faux.sauvegarde == faux.enfilees
         assert sub.seen_ids == ["id0", "id1"]      # marque vu : pas deux fois
+
+    def test_ancien_plafond_propose_sans_telecharger(self, appdata, monkeypatch):
+        sub = abonnement(sub_id="s1", auto_download=True, review_legacy_feed=True)
+        faux = self.Fausse()
+        self._appel(faux, [sub], {"s1": self._entrees(3)}, monkeypatch)
+        assert not faux.enfilees and faux.compteur == 3
+
+    def test_echec_ecriture_file_garde_episode_non_vu(self, appdata, monkeypatch):
+        sub = abonnement(sub_id="s1", auto_download=True)
+        faux = self.Fausse()
+        faux._save_queue_now = lambda: False
+        self._appel(faux, [sub], {"s1": self._entrees(1)}, monkeypatch)
+        assert not sub.seen_ids
 
     def test_format_de_l_abonnement_absent_suit_les_preferences(self, appdata,
                                                                 monkeypatch):

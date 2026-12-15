@@ -422,6 +422,9 @@ class MainWindow(wx.Frame):
             return
         # Phase de post-traitement (fusion/conversion ffmpeg) : statut « Traitement »
         if prog.status == "processing":
+            self._progress[prog.download_id] = 100.0
+            if self._gauge_dl_id in (None, prog.download_id):
+                self._update_gauge(prog.download_id, 100.0)
             self.download_list.set_status(prog.download_id, STATUS_PROCESSING)
             self.set_status(_("Traitement du fichier en cours…"))
             return
@@ -487,7 +490,7 @@ class MainWindow(wx.Frame):
         finally:
             dlg.Destroy()
             self._editing_subscriptions = False
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
         if self._deferred_check is not None:
             result, self._deferred_check = self._deferred_check, None
             self._merge_startup_check(*result)
@@ -529,7 +532,8 @@ class MainWindow(wx.Frame):
             self._enqueue_url(entry.url, fmt or default_fmt,
                               title_hint=entry.title, announce=len(chosen) == 1)
         if chosen:
-            self._save_queue_now()
+            if not self._save_queue_now():
+                return
             if len(chosen) > 1:
                 speech.speak(_("{count} vidéos ajoutées à la file.").format(count=len(chosen)))
 
@@ -601,7 +605,11 @@ class MainWindow(wx.Frame):
         if self._editing_subscriptions:
             self._deferred_check = fresh, checked
             return
+        if self._queue_save_frozen:
+            return
         current, pending = subs_mod.merge_check(checked, fresh)
+        if not current:
+            return
         try:
             subs_mod.save(current)
         except OSError:
@@ -613,6 +621,7 @@ class MainWindow(wx.Frame):
 
         by_id = {s.sub_id: s for s in subs_list}
         auto_count = 0
+        auto_entries = []
         manual: dict = {}
         default_fmt = self.settings.get("post_processing", "auto")
         if default_fmt == "none":
@@ -622,17 +631,20 @@ class MainWindow(wx.Frame):
             sub = by_id.get(sub_id)
             if sub is None:
                 continue
-            if sub.auto_download:
+            if sub.auto_download and not sub.review_legacy_feed:
+                accepted = []
                 for entry in entries:
-                    self._enqueue_url(entry.url, sub.format_spec or default_fmt,
-                                      title_hint=entry.title, announce=False)
-                    auto_count += 1
-                subs_mod.mark_seen(sub, entries)
+                    if self._enqueue_url(entry.url, sub.format_spec or default_fmt,
+                                         title_hint=entry.title, announce=False):
+                        accepted.append(entry)
+                auto_count += len(accepted)
+                auto_entries.append((sub, accepted))
             else:
                 manual[sub_id] = entries
-        if auto_count:
-            # Sauvegarder la file avant d'inscrire les épisodes comme vus.
-            self._save_queue_now()
+        if auto_count and self._save_queue_now():
+            # En cas d'échec d'écriture, garder les nouveautés pour le prochain relevé.
+            for sub, accepted in auto_entries:
+                subs_mod.mark_seen(sub, accepted)
             try:
                 subs_mod.save(subs_list)
             except OSError:
@@ -1105,7 +1117,7 @@ class MainWindow(wx.Frame):
         dlg = HistoryDialog(self, on_redownload=self._on_history_redownload)
         dlg.ShowModal()
         dlg.Destroy()
-        wx.CallAfter(self.download_list.SetFocus)
+        wx.CallAfter(self._focus_queue)
 
     def _on_history_redownload(self, entry: HistoryEntry) -> None:
         """Callback : ré-ajoute une entrée de l'historique à la queue."""
@@ -1330,8 +1342,9 @@ class MainWindow(wx.Frame):
         recovered = {"ok": False, "filepath": ""}
 
         def _diag_progress(p):
-            if p.filepath and (p.status in ("located", "already_downloaded")
-                               or (p.status == "finished" and not recovered["filepath"])):
+            if p.filepath and p.status in ("located", "already_downloaded"):
+                recovered["filepath"] = p.filepath
+            elif p.filepath and p.status == "finished" and not recovered["filepath"]:
                 recovered["filepath"] = p.filepath
 
         try:
@@ -1361,7 +1374,8 @@ class MainWindow(wx.Frame):
             pass
 
         verbose = log[0] if log else ""
-        if not recovered["ok"] or not recovered["filepath"]:
+        if (not recovered["ok"] or not recovered["filepath"]
+                or ".da-tmp" in Path(recovered["filepath"]).parts):
             return verbose, None
 
         # Qualifier honnetement l'erreur d'origine plutot que de supposer
@@ -1539,7 +1553,8 @@ class MainWindow(wx.Frame):
                 )
 
             def _on_sent(success: bool, msg: str):
-                report_dlg.set_done(success, msg)
+                if report_dlg:
+                    report_dlg.set_done(success, msg)
                 if success:
                     self.set_status(_("Rapport d'erreur envoyé."))
                 else:
@@ -1563,6 +1578,7 @@ class MainWindow(wx.Frame):
         )
         report_dlg.ShowModal()
         report_dlg.Destroy()
+        wx.CallAfter(self._focus_queue)
 
     def _on_dl_playlist(self, info: DownloadInfo) -> None:
         """Playlist détectée — supprimer l'item placeholder puis, selon le cas,
@@ -3436,7 +3452,7 @@ class MainWindow(wx.Frame):
         self._queue_save_timer = wx.CallLater(self._QUEUE_SAVE_DELAY_MS,
                                               self._save_queue_now)
 
-    def _save_queue_now(self, clean_exit: bool = False) -> None:
+    def _save_queue_now(self, clean_exit: bool = False) -> bool:
         """Écrit la file conservée. Ne lève jamais : rien ici ne doit
         interrompre un téléchargement ni empêcher la fermeture.
 
@@ -3444,15 +3460,15 @@ class MainWindow(wx.Frame):
         des reprises, qui ne doit mesurer que les fins brutales.
         """
         if self._queue_save_frozen:
-            return
+            return False
         try:
             if self.settings.get("resume_queue_on_start", True):
-                queue_store.save(self._queue.unfinished(),
-                                 reset_attempts=clean_exit)
-            else:
-                queue_store.clear()
+                return queue_store.save(self._queue.unfinished(), reset_attempts=clean_exit)
+            queue_store.clear()
+            return True
         except Exception as exc:
             _log.warning("File non conservee : %s", exc)
+            return False
 
     def _stop_queue_save_timer(self) -> None:
         if self._queue_save_timer is not None:
@@ -3497,6 +3513,11 @@ class MainWindow(wx.Frame):
             self.set_status(
                 _("{count} téléchargement(s) repris de la session précédente.")
                 .format(count=len(repris)))
+
+    def _focus_queue(self) -> None:
+        """Après une fenêtre modale, ne jamais cibler la liste masquée."""
+        if self and self.IsActive():
+            (self.download_list if self.download_list.count() else self.lbl_empty).SetFocus()
 
     def _initial_focus(self) -> None:
         """Focus au lancement : la liste si la file a repris, sinon le message.

@@ -386,6 +386,8 @@ class SubscriptionsDialog(wx.Dialog):
         threading.Thread(target=worker, daemon=True).start()
 
     def _on_add_done(self, sub, en_attente: int = 0) -> None:
+        if not self:
+            return
         self._set_busy(False)
 
         # Deja suivi : sans ce garde-fou, chaque nouveaute serait proposee (ou
@@ -440,6 +442,8 @@ class SubscriptionsDialog(wx.Dialog):
         self.lst.SetFocus()
 
     def _on_add_failed(self, message: str) -> None:
+        if not self:
+            return
         self._set_busy(False)
         wx.MessageBox(
             _("Impossible de suivre cette adresse.\n\n{error}\n\nVérifiez "
@@ -493,6 +497,7 @@ class SubscriptionsDialog(wx.Dialog):
             # Oublier ce qui a ete vu suffit : la prochaine verification
             # considere tout le flux comme nouveau.
             sub.seen_ids = []
+            sub.review_legacy_feed = False
         subs.save(self._subs)
         self._fill_list()
         self.lst.Select(idx)
@@ -546,6 +551,8 @@ class SubscriptionsDialog(wx.Dialog):
         threading.Thread(target=worker, daemon=True).start()
 
     def _on_check_done(self, fresh: dict, errors: list) -> None:
+        if not self:
+            return  # La fenêtre a été fermée pendant la requête.
         subs.save(self._subs)
         self._set_busy(False)
         self._fill_list()

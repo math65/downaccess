@@ -232,3 +232,10 @@ def test_deplacer_garde_une_seule_selection(frame):
     f = FausseFenetre(frame, {"a": STATUS_PENDING, "b": STATUS_PENDING})
     f.download_list.move_item_up("b")
     assert f.download_list.get_selected_ids() == ["b"]
+
+
+def test_ajout_automatique_preserve_la_selection(frame):
+    f = FausseFenetre(frame, {"a": STATUS_PENDING, "b": STATUS_PENDING})
+    f.selectionner("a")
+    f.download_list.add_item("c", "Nouvel épisode", "test", select=False)
+    assert f.download_list.get_selected_ids() == ["a"]

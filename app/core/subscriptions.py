@@ -106,6 +106,9 @@ class Subscription:
     added_at: str = ""
     last_checked: str = ""
     seen_ids: list[str] = field(default_factory=list)
+    # Les anciennes versions perdaient les identifiants au-delà de 500.
+    # Proposer la première relève ambiguë avant tout téléchargement en masse.
+    review_legacy_feed: bool = False
 
     def kind_label(self) -> str:
         if self.kind == KIND_YOUTUBE:
@@ -146,6 +149,8 @@ def load() -> list[Subscription]:
         if not isinstance(item, dict):
             continue
         sub = Subscription(**{k: v for k, v in item.items() if k in valid})
+        if "review_legacy_feed" not in item and len(sub.seen_ids) == 500:
+            sub.review_legacy_feed = True
         if not sub.sub_id:
             sub.sub_id = str(uuid.uuid4())
         out.append(sub)
@@ -476,6 +481,8 @@ def check(sub: Subscription) -> list[FeedEntry]:
 
 
 def mark_seen(sub: Subscription, entries: list[FeedEntry]) -> None:
+    if entries:
+        sub.review_legacy_feed = False
     known = set(sub.seen_ids)
     for entry in entries:
         if entry.entry_id not in known:

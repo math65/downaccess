@@ -97,7 +97,7 @@ def to_dict(item) -> dict:
     return donnees
 
 
-def _ecrire(entrees: list[dict]) -> None:
+def _ecrire(entrees: list[dict]) -> bool:
     """Écrit le fichier de file, ou l'efface si rien à conserver. Ne lève jamais.
 
     Écriture atomique : le contenu part dans un fichier temporaire voisin, puis
@@ -107,8 +107,12 @@ def _ecrire(entrees: list[dict]) -> None:
     """
     if not entrees:
         clear()
-        return
-    cible = _store_file()
+        return True
+    try:
+        cible = _store_file()
+    except OSError as exc:
+        _log.warning("Dossier de la file inaccessible : %s", exc)
+        return False
     temporaire = cible.with_suffix(".json.tmp")
     try:
         with open(temporaire, "w", encoding="utf-8") as fh:
@@ -117,15 +121,17 @@ def _ecrire(entrees: list[dict]) -> None:
             os.fsync(fh.fileno())
         os.replace(temporaire, cible)
         _log.debug("File conservee : %d telechargement(s)", len(entrees))
+        return True
     except OSError as exc:
         _log.warning("File non conservee : %s", exc)
         try:
             temporaire.unlink()
         except OSError:
             pass
+        return False
 
 
-def save(items: list, reset_attempts: bool = False) -> None:
+def save(items: list, reset_attempts: bool = False) -> bool:
     """Écrit les téléchargements non terminés. Ne lève jamais.
 
     Appelée à chaque modification de la file : une erreur d'écriture ne doit
@@ -139,7 +145,7 @@ def save(items: list, reset_attempts: bool = False) -> None:
     if reset_attempts:
         for entree in entrees:
             entree["restore_attempts"] = 0
-    _ecrire(entrees)
+    return _ecrire(entrees)
 
 
 def load() -> list[dict]:

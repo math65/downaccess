@@ -103,6 +103,7 @@ class ReportDialog(wx.Dialog):
         self.btn_cancel.Bind(wx.EVT_BUTTON, lambda _e: self.EndModal(wx.ID_CANCEL))
 
         self.SetSizer(self._sizer)
+        self._sizer.SetSizeHints(self)
 
     # ------------------------------------------------------------------
     # Transitions d'état

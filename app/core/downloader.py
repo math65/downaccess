@@ -246,9 +246,9 @@ class DownloadInfo:
     raw_formats: list = field(default_factory=list)
     is_playlist: bool = False
     playlist_entries: list = field(default_factory=list)
-    playlist_options: dict = field(default_factory=dict)
     playlist_count: int = 0   # total réel annoncé par YouTube (peut dépasser
                               # len(playlist_entries) si yt-dlp est plafonné)
+    playlist_options: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -1824,7 +1824,9 @@ class Downloader:
         re-emettrait ~99 % toutes les 0,5 s et masquerait le statut « Traitement »
         pendant toute la fusion d'un gros fichier)."""
         def pp_hook(d: dict) -> None:
-            if d.get("status") == "started":
+            # La préparation du titre et des sous-titres précède le média.
+            if (d.get("status") == "started" and not hook_state.get("processing")
+                    and d.get("info_dict", {}).get("filepath")):
                 hook_state["processing"] = True
                 on_progress(DownloadProgress(
                     download_id=download_id,

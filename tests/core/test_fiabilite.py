@@ -127,3 +127,13 @@ def test_rapport_sans_autres_adresses_ni_journal(monkeypatch):
     assert fin.wait(5)
     assert b"downaccess.log" not in requetes[0]
     assert b"commentaire" in requetes[0]
+
+
+def test_conversion_annoncee_une_fois_apres_la_preparation():
+    progres = []
+    hook = Downloader({})._make_pp_hook("item", progres.append, {})
+    hook({"status": "started", "info_dict": {"title": "Titre du flux"}})
+    assert not progres
+    for _i in range(2):
+        hook({"status": "started", "info_dict": {"filepath": "audio.wav"}})
+    assert [p.status for p in progres] == ["processing"]

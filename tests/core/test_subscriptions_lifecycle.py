@@ -193,6 +193,17 @@ class TestPersistance:
         assert recharge[0].auto_download is True
         assert recharge[0].seen_ids == sub.seen_ids
 
+    def test_ancienne_limite_pas_de_telechargement_massif(self, appdata):
+        ancien = {"sub_id": "s1", "seen_ids": [str(i) for i in range(500)]}
+        subs._store_file().write_text(json.dumps({"subscriptions": [ancien]}), encoding="utf-8")
+        sub, = subs.load()
+        assert sub.review_legacy_feed
+        subs.mark_seen(sub, [subs.FeedEntry(entry_id="501")])
+        subs.save([sub])
+        assert not subs.load()[0].review_legacy_feed
+        subs.save([abonnement(seen_ids=ancien["seen_ids"])])
+        assert not subs.load()[0].review_legacy_feed
+
     def test_fichier_absent(self, appdata):
         assert subs.load() == []
 
