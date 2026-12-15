@@ -51,7 +51,7 @@ DownAccess installs in just a few seconds, with no technical knowledge required.
 
 The **ffmpeg conversion software is already included** in the installation. There is nothing else to install: DownAccess is ready to use from the very first launch.
 
-#### Accessibility note
+#### Using the installer with the keyboard
 
 The installation wizard is a standard Windows wizard. Move through it with the Tab key and confirm each step with the Next button, then Install. The default button is always announced by your screen reader.
 
@@ -80,7 +80,7 @@ Three menus bring together all the actions:
 
 Just below the menus, a text toolbar (no icon-only buttons) offers the most common actions: **Add URL**, **Start**, **Pause** and **Cancel**. Each button has a readable label and reminds you of its keyboard shortcut.
 
-#### The download list
+#### Overview of the download queue
 
 This is the heart of the application: the list of all your downloads, each showing the title, the site, the format and the status (waiting, in progress, paused, completed or error). As long as no download has been added, this area shows a welcome message explaining how to get started.
 
@@ -92,9 +92,9 @@ Below the list, a progress bar tracks the current download and shows its title.
 
 At the very bottom of the window, the status bar shows on the left a short status message (for example "Ready", "URL added" or "Download complete") and on the right the number of downloads in the queue.
 
-#### Accessibility note
+#### Where focus returns after a dialog
 
-After each dialog box, the focus automatically returns to the download list. You can move through this list with the Up and Down arrow keys, and your screen reader announces the status of each item. Spoken announcements only trigger if a screen reader is active.
+When you close a dialog, focus returns to the download list or the welcome message if the queue is empty. You can move through this list with the Up and Down arrow keys, and your screen reader announces the status of each item. Spoken announcements only trigger if a screen reader is active.
 
 ## Adding downloads
 
@@ -431,7 +431,7 @@ The queue appears as a native table, fully read by NVDA and JAWS. Each row corre
 - **Progress**: a percentage that increases during the download, up to 100%.
 - **Size**: the size of the file, filled in during or after the download.
 
-#### Accessibility note
+#### Reading rows and columns with the keyboard
 
 Automatic and batch additions keep your current selection when the queue already contains items. To move through the table, use the Up and Down arrows to go from one row to another: your screen reader reads the whole row. The Left and Right arrows then go through the row one column at a time: your screen reader says, for example, "Status: Finished" or "Size: 1.2 GB". On a new row, Right arrow starts again from the title and Left arrow starts with the last column. Below the list, a progress bar tracks the active download, and the status bar at the bottom of the window shows important messages.
 
@@ -954,7 +954,7 @@ You then have two options:
 - **Update now**: DownAccess downloads the new version, checks that it is complete and authentic, then starts the installation. The application closes during the installation and **reopens automatically** when it is done. You don't have to do anything.
 - **Later**: the update is postponed. You keep using the current version, and the offer will reappear at the next startup.
 
-> **Accessibility note:** in the update window, the focus is placed directly on the release notes. Your screen reader reads them, and you can browse them with the arrow keys before choosing a button. The download progress is announced in the status bar.
+> **Accessibility note:** in the update window, the focus is placed directly on the release notes. Your screen reader reads them, and you can browse them with the arrow keys before choosing a button. A native progress bar shows the download progress.
 
 ### Updating DownAccess manually
 
@@ -988,7 +988,7 @@ A window then confirms the result:
 
 > **Good to know:** updating yt-dlp is often the first thing to try if a site suddenly stops working. A recent version of the engine regularly fixes this kind of blockage.
 
-### In summary
+### Update summary
 
 - You have nothing to do: everything updates automatically at startup.
 - When a new version of DownAccess exists, a window offers it to you; choose **Update now** and the application reinstalls itself, then reopens on its own.
@@ -1068,7 +1068,7 @@ The application checks that the email address is present and valid, and that the
 
 > Good to know: your email address is remembered for future submissions, so you don't have to retype it every time.
 
-### In summary
+### Choosing between an error report and a support message
 
 - A download fails? Choose **Send an error report** in the error window.
 - DownAccess first checks that you are up to date, then asks for your email and an optional comment.

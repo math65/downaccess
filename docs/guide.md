@@ -51,7 +51,7 @@ DownAccess s'installe en quelques secondes, sans connaissances techniques.
 
 Le logiciel de conversion **ffmpeg est déjà inclus** dans l'installation. Vous n'avez rien d'autre à installer : DownAccess est prêt à l'emploi dès le premier lancement.
 
-#### Note d'accessibilité
+#### Parcourir l’assistant d’installation au clavier
 
 L'assistant d'installation est un assistant Windows standard. Parcourez-le avec la touche Tab et validez chaque étape avec le bouton Suivant, puis Installer. Le bouton par défaut est toujours annoncé par votre lecteur d'écran.
 
@@ -80,7 +80,7 @@ Trois menus regroupent toutes les actions :
 
 Juste sous les menus, une barre d'outils en texte (sans icône seule) propose les actions les plus courantes : **Ajouter URL**, **Démarrer**, **Pause** et **Annuler**. Chaque bouton porte un libellé lisible et rappelle son raccourci clavier.
 
-#### La liste des téléchargements
+#### Aperçu de la file de téléchargement
 
 C'est le cœur de l'application : la liste de tous vos téléchargements, avec pour chacun le titre, le site, le format et l'état (en attente, en cours, en pause, terminé ou en erreur). Tant qu'aucun téléchargement n'a été ajouté, cette zone affiche un message d'accueil qui vous explique comment commencer.
 
@@ -92,9 +92,9 @@ Sous la liste, une barre de progression suit le téléchargement en cours et aff
 
 Tout en bas de la fenêtre, la barre de statut affiche à gauche un court message d'état (par exemple « Prêt », « URL ajoutée » ou « Téléchargement terminé ») et à droite le nombre de téléchargements dans la file.
 
-#### Note d'accessibilité
+#### Retour du focus après une fenêtre de dialogue
 
-Après chaque fenêtre de dialogue, le focus revient automatiquement sur la liste des téléchargements. Vous pouvez parcourir cette liste avec les flèches Haut et Bas, et votre lecteur d'écran annonce l'état de chaque élément. Les annonces vocales ne se déclenchent que si un lecteur d'écran est actif.
+Quand vous fermez une fenêtre de dialogue, le focus revient à la liste des téléchargements ou au message d’accueil si la file est vide. Vous pouvez parcourir cette liste avec les flèches Haut et Bas, et votre lecteur d'écran annonce l'état de chaque élément. Les annonces vocales ne se déclenchent que si un lecteur d'écran est actif.
 
 ## Ajouter des téléchargements
 
@@ -431,7 +431,7 @@ La file se présente sous la forme d'un tableau natif, parfaitement lu par NVDA 
 - **Progression** : un pourcentage qui augmente pendant le téléchargement, jusqu'à 100 %.
 - **Taille** : la taille du fichier, renseignée pendant ou après le téléchargement.
 
-#### Note d'accessibilité
+#### Lire une ligne ou une colonne au clavier
 
 Un ajout automatique ou en lot conserve votre sélection si la liste contient déjà des éléments. Pour parcourir le tableau, utilisez les flèches Haut et Bas pour passer d'une ligne à l'autre : votre lecteur d'écran lit la ligne entière. Les flèches Gauche et Droite détaillent ensuite la ligne, une colonne à la fois : votre lecteur d'écran annonce par exemple « Statut : Terminé » ou « Taille : 1,2 Go ». Sur une nouvelle ligne, la flèche Droite repart du titre et la flèche Gauche commence par la dernière colonne. Sous la liste, une barre de progression suit le téléchargement actif et la barre de statut, en bas de la fenêtre, affiche les messages importants.
 
@@ -954,7 +954,7 @@ Vous avez alors deux possibilités :
 - **Mettre à jour maintenant** : DownAccess télécharge la nouvelle version, vérifie qu'elle est complète et authentique, puis lance l'installation. L'application se ferme le temps de l'installation et **se rouvre automatiquement** à la fin. Vous n'avez aucune manipulation à faire.
 - **Plus tard** : la mise à jour est reportée. Vous continuez à utiliser la version actuelle, et la proposition réapparaîtra au prochain démarrage.
 
-> **Note d'accessibilité :** dans la fenêtre de mise à jour, le focus est placé directement sur les notes de version. Votre lecteur d'écran les lit, et vous pouvez les parcourir avec les flèches avant de choisir un bouton. La progression du téléchargement est annoncée dans la barre de statut.
+> **Note d'accessibilité :** dans la fenêtre de mise à jour, le focus est placé directement sur les notes de version. Votre lecteur d'écran les lit, et vous pouvez les parcourir avec les flèches avant de choisir un bouton. Une barre de progression native indique l’avancement du téléchargement.
 
 ### Mettre à jour DownAccess manuellement
 
@@ -988,7 +988,7 @@ Une fenêtre vous confirme alors le résultat :
 
 > **À savoir :** mettre à jour yt-dlp est souvent la première chose à essayer si un site cesse soudainement de fonctionner. Une version récente du moteur corrige régulièrement ce genre de blocage.
 
-### En résumé
+### Récapitulatif des mises à jour
 
 - Vous n'avez rien à faire : tout se met à jour automatiquement au démarrage.
 - Quand une nouvelle version de DownAccess existe, une fenêtre vous le propose ; choisissez **Mettre à jour maintenant** et l'application se réinstalle puis se rouvre seule.
@@ -1068,7 +1068,7 @@ L'application vérifie que l'adresse email est présente et valide, et que le me
 
 > Bon à savoir : votre adresse email est mémorisée pour les prochains envois, vous n'avez donc pas à la retaper à chaque fois.
 
-### En résumé
+### Choisir entre un rapport et un message au support
 
 - Un téléchargement échoue ? Choisissez **Envoyer un rapport d'erreur** dans la fenêtre d'erreur.
 - DownAccess vérifie d'abord que vous êtes à jour, puis vous demande votre email et un commentaire facultatif.
